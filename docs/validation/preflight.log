@@ -1,0 +1,106 @@
+Repository: /home/lavy/codex-p/trisense-kernel
+Running kernel: 7.0.0-30-generic
+Architecture: x86_64
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+Build tools:
+/usr/bin/gcc
+/usr/bin/make
+/usr/bin/python3
+/usr/bin/patch
+/usr/sbin/modinfo
+/usr/bin/nm
+/usr/bin/readelf
+/usr/bin/strings
+/usr/bin/sha256sum
+/usr/bin/rg
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GNU Make 4.3
+go version go1.22.1 linux/amd64
+
+KDIR: /usr/src/linux-headers-7.0.0-30-generic
+#define UTS_RELEASE "7.0.0-30-generic"
+#define UTS_UBUNTU_RELEASE_ABI 30
+
+Relevant target configuration:
+#define CONFIG_CRYPTO_LIB_CHACHA_ARCH 1
+#define CONFIG_MODULE_SIG_KEY_TYPE_RSA 1
+#define CONFIG_CRYPTO_LIB_AES_ARCH 1
+#define CONFIG_CRYPTO_LIB_CHACHA 1
+#define CONFIG_CRYPTO_LIB_BLAKE2B_MODULE 1
+#define CONFIG_CRYPTO_LIB_GF128MUL 1
+#define CONFIG_CRYPTO_LIB_POLY1305_RSIZE 11
+#define CONFIG_CRYPTO_LIB_SM3_MODULE 1
+#define CONFIG_CRYPTO_LIB_MLDSA_MODULE 1
+#define CONFIG_MODULES 1
+#define CONFIG_CRYPTO_LIB_SHA256 1
+#define CONFIG_CRYPTO_LIB_BLAKE2S_ARCH 1
+#define CONFIG_MODULE_SIG_HASH "sha512"
+#define CONFIG_CRYPTO_LIB_ARC4_MODULE 1
+#define CONFIG_SECURITY_LOCKDOWN_LSM 1
+#define CONFIG_CRYPTO_LIB_POLY1305_ARCH 1
+#define CONFIG_MODVERSIONS 1
+#define CONFIG_CRYPTO_LIB_SHA512 1
+#define CONFIG_CRYPTO_LIB_POLYVAL_ARCH 1
+#define CONFIG_CRYPTO_LIB_POLYVAL_MODULE 1
+#define CONFIG_CRYPTO_LIB_SHA1_ARCH 1
+#define CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE 1
+#define CONFIG_CRYPTO_LIB_UTILS 1
+#define CONFIG_MODULE_SIG_SHA512 1
+#define CONFIG_CRYPTO_LIB_POLY1305_GENERIC 1
+#define CONFIG_CRYPTO_LIB_CURVE25519_MODULE 1
+#define CONFIG_CRYPTO_LIB_CHACHA20POLY1305 1
+#define CONFIG_CRYPTO_LIB_SHA512_ARCH 1
+#define CONFIG_CRYPTO_LIB_CURVE25519_ARCH 1
+#define CONFIG_MODULE_SIG 1
+#define CONFIG_MODULE_SIG_FORMAT 1
+#define CONFIG_CRYPTO_LIB_SHA1 1
+#define CONFIG_CRYPTO_LIB_DES_MODULE 1
+#define CONFIG_CRYPTO_LIB_POLY1305 1
+#define CONFIG_CRYPTO_LIB_NH_ARCH 1
+#define CONFIG_MODULE_SIG_ALL 1
+#define CONFIG_DST_CACHE 1
+#define CONFIG_CRYPTO_LIB_MD5 1
+#define CONFIG_CRYPTO_LIB_SHA3 1
+#define CONFIG_CRYPTO_LIB_AESGCM 1
+#define CONFIG_CRYPTO_LIB_SHA256_ARCH 1
+#define CONFIG_CRYPTO_LIB_CURVE25519_GENERIC 1
+#define CONFIG_MODULE_SIG_KEY "certs/signing_key.pem"
+#define CONFIG_CRYPTO_LIB_NH_MODULE 1
+#define CONFIG_CRYPTO_LIB_AES 1
+
+Privileges (no elevation attempted):
+uid=1000(lavy) gid=1000(lavy) groups=1000(lavy),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),984(docker)
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+Seccomp:	0
+Seccomp_filters:	0
+modules_disabled: 0
+lockdown: [none] integrity confidentiality
+Secure Boot: EFI interface absent; firmware state unavailable (legacy boot observed)
+Virtualization: vmware
+Container: none
+
+Native WireGuard metadata for running kernel (read only):
+/lib/modules/7.0.0-30-generic/kernel/drivers/net/wireguard/wireguard.ko.zst
+udp_tunnel,ip6_udp_tunnel,libcurve25519
+Native WireGuard: not loaded
+CAP_SYS_MODULE: False
+CAP_NET_ADMIN: False
+Runtime acceptance: BLOCKED (required effective capabilities absent)
+Preflight: PASS (build prerequisites only; no module/network changes)

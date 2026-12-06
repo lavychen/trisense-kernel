@@ -1,0 +1,12 @@
+filename:       /home/lavy/codex-p/trisense-kernel/build/module/trisense.ko
+alias:          net-pf-16-proto-16-family-trisense
+alias:          rtnl-link-trisense
+version:        1.0.0
+author:         Jason A. Donenfeld <Jason@zx2c4.com>
+description:    TRISENSE Kernel Access
+license:        GPL v2
+srcversion:     8C40458D05C792237780797
+depends:        udp_tunnel,ip6_udp_tunnel,libcurve25519
+name:           trisense
+retpoline:      Y
+vermagic:       7.0.0-30-generic SMP preempt mod_unload modversions 
