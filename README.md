@@ -2,7 +2,7 @@
 
 `trisense-kernel` 是独立开发的 Linux 内核加密接入组件，后续可与 TRISENSE
 SD-WAN 的 QUIC Access 并存。K01 基于 Linux 原生 WireGuard，使用原有协议、
-密码学与数据处理实现；当前仅完成项目初始化、最小命名补丁和构建/静态验收。
+密码学与数据处理实现；已完成 K01 项目初始化、最小命名补丁、构建/静态及 VM 运行验收。
 
 | 名称 | 值 |
 | --- | --- |
@@ -45,6 +45,6 @@ sha256sum 和 ripgrep；Go 不参与 K01 构建。默认并发 2，`JOBS` 允许
 Family 名称及其 alias 均为 `trisense`。三处 slab 缓存名称带模块前缀，避免与原生
 WireGuard 重名，分配参数及内部标识不变。
 
-当前构建与静态验收 PASS；运行验收 BLOCKED，详见
+当前 K01 构建、静态及授权 VM 运行验收均 PASS，详见
 [真实验收记录](docs/K01_RESULTS.md)及 [VM 运行步骤](lab/README.md)。
 SDK、CLI、DKMS/DEB、管理面和生产部署均留待后续阶段；K01 后停止。

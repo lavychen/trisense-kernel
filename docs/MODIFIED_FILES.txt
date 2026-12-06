@@ -11,6 +11,9 @@ docs/UPSTREAM.md
 docs/validation/build.log
 docs/validation/modinfo.log
 docs/validation/preflight.log
+docs/validation/runtime-attempt1.log
+docs/validation/runtime-attempt2.log
+docs/validation/runtime.log
 docs/validation/verify.log
 kernel/SOURCES.sha256
 kernel/patches/0001-trisense-identity-and-external-build.patch
@@ -52,6 +55,7 @@ kernel/upstream/drivers/net/wireguard/timers.h
 kernel/upstream/drivers/net/wireguard/version.h
 kernel/upstream/include/uapi/linux/wireguard.h
 lab/README.md
+lab/k01-runtime.py
 packaging/README.md
 scripts/preflight.sh
 scripts/prepare.py
