@@ -26,3 +26,34 @@ Secure Boot / lockdown 启用时须按虚拟机的正常信任流程签名，不
 配置密钥/地址/路由或启用接口。已有模块及接口会被保留；测试接口名字被占用时拒绝运行。
 完整前后内核日志保存在本地 `build/k01-runtime/`；输出记录 SHA256 和实际日志增量。
 资源检查区分 SLUB 保留的 sysfs 别名与活动缓存，并核对共享缓存活动引用数恢复基线。
+
+
+## K02 显式 VM 验收
+
+仅在用户明确授权的独立 VMware 测试机中运行，需要正常 sudo 认证；不在任何 Make
+目标中自动执行。当前用户已明确授权该 VMware 的本次 K02 运行，环境有可用免密 sudo。
+
+```sh
+make tools test-tools
+GOMAXPROCS=2 go build -p 2 -trimpath -o build/bin/k02-sdk ./lab/k02-sdk
+sudo -n python3 lab/k02-runtime.py > docs/validation/k02-runtime.log 2>&1
+```
+
+脚本复用 K01 已验收的现有 `build/module/trisense.ko`，加载前检查固定 SHA256；
+不重建、不安装、不强制加载、不关闭安全机制。认证或环境不满足时记录 BLOCKED。
+拒绝已有同名 `tri-k02-a` / `tri-k02-b` Namespace 或已有 trisense 模块。
+仅创建这两个 Namespace 及其中的 `tri-sdk`、`tri-sec0`、`wg-k02`、veth。
+
+SDK helper 验证生命周期、密钥、设备/Peer 配置、增量与全量替换、40 Peer 和
+600 AllowedIPs 分批写入及 Multipart 回读、原生设备拒绝；CLI 验证其公开命令、
+JSON apply 和只读状态，再进行真实双向加密 ping。先建立并验证完整 underlay，
+再启动 responder（Keepalive=0）和 initiator（Keepalive=5）加密接口。
+测试地址 `192.0.2.0/30` 和 `198.18.0.0/30` 仅存在于独立 Namespace；
+地址及内核自动生成的直连路由由脚本管理，不改宿主默认路由、物理接口、防火墙、DNS 或转发。
+
+生成的密钥只保存在内存和 `build/k02-runtime/secrets-*` 的 0700 临时目录内（文件0600）；
+日志只记录公开状态。finally 清理全部本次 Namespace、接口、密钥文件及新加载模块，
+检查宿主接口、模块、Family、Namespace 恢复基线，检查 slab 活动引用及内核日志增量。
+沿用 K01 已解释的 SLUB 惰性 sysfs 别名判定，不删除内核管理的元数据。
+`build/k02-runtime/dmesg-before.log` / `dmesg-after.log` 保留于本地忽略目录。
+失败时保留非零退出和真实日志，不把模拟、编译或单项通过等同整体运行 PASS。

@@ -1,0 +1,86 @@
+{
+  "source": "https://github.com/WireGuard/wgctrl-go",
+  "commit": "a9ab2273dd1075ea74b88c76f8757f8b4003fcbf",
+  "version": "v0.0.0-20241231184526-a9ab2273dd10",
+  "module_sum": "h1:3GDAcqdIg1ozBNLgPy4SLT84nfcBjr6rhGtXYtrkWLU=",
+  "license": "MIT (LICENSE.wgctrl)",
+  "files": [
+    {
+      "source": "internal/wglinux/client_linux.go",
+      "destination": "sdk/internal/wglinux/client_linux.go",
+      "sha256": "6fe7c2c32bcce282b2f41400a29272d9e0cb8a27b999e4ebfbb82b334ca7a9ba"
+    },
+    {
+      "source": "internal/wglinux/client_linux_test.go",
+      "destination": "sdk/internal/wglinux/client_linux_test.go",
+      "sha256": "983838db5823d39408670cf95778a637b03b73b20254fe0cd9cc65ca94ad6bd3"
+    },
+    {
+      "source": "internal/wglinux/configure_linux.go",
+      "destination": "sdk/internal/wglinux/configure_linux.go",
+      "sha256": "c83418cbdc08d7eb366a894d111abbfbb9b2220861dbd8aa7ec22ad633e63470"
+    },
+    {
+      "source": "internal/wglinux/configure_linux_test.go",
+      "destination": "sdk/internal/wglinux/configure_linux_test.go",
+      "sha256": "06515436cb5b955ef9075139ce9d4cf10d05f52efcdd8db8c4272ba33b020053"
+    },
+    {
+      "source": "internal/wglinux/doc.go",
+      "destination": "sdk/internal/wglinux/doc.go",
+      "sha256": "a1485545f2838645d287d7cb39a97450d5c1b22f459fb250a56c7e0f08267ed3"
+    },
+    {
+      "source": "internal/wglinux/parse_linux.go",
+      "destination": "sdk/internal/wglinux/parse_linux.go",
+      "sha256": "ff20117a6dfab66e80ec7c883cf01d667e72b7aff6a8e36712ecaebcb341eaa2"
+    },
+    {
+      "source": "internal/wglinux/parse_linux_test.go",
+      "destination": "sdk/internal/wglinux/parse_linux_test.go",
+      "sha256": "8ace9da0f2f1fb9886b74f00b2c375455cb7d48a95979cdabd3bc4cc95f7e09c"
+    },
+    {
+      "source": "internal/wginternal/client.go",
+      "destination": "sdk/internal/wginternal/client.go",
+      "sha256": "077967c35563d2034dbae6e548b5b3e9a9aa11fbd3dd43431cf6d18c7a289cbf"
+    },
+    {
+      "source": "internal/wginternal/doc.go",
+      "destination": "sdk/internal/wginternal/doc.go",
+      "sha256": "2baadc12d741c84ae518c3402e1782195be28c3b545ca00506af0c07681fbbf1"
+    },
+    {
+      "source": "internal/wgtest/doc.go",
+      "destination": "sdk/internal/wgtest/doc.go",
+      "sha256": "0e627f2af658fa6aae7fb55b9454e27830e8bb0d635965c47903e2681a66b659"
+    },
+    {
+      "source": "internal/wgtest/wgtest.go",
+      "destination": "sdk/internal/wgtest/wgtest.go",
+      "sha256": "7df337bcb704e485dc9d6e8d4cf5e38984bcb847d2c6705123e9fff576b9f2ee"
+    },
+    {
+      "source": "wgtypes/doc.go",
+      "destination": "sdk/internal/wgtypes/doc.go",
+      "sha256": "91cc44dde3cc27f95c4d50285323628949f0e1039278473c75369b122e24df4f"
+    },
+    {
+      "source": "wgtypes/errors.go",
+      "destination": "sdk/internal/wgtypes/errors.go",
+      "sha256": "88bf443f152fa93c682a17d713c507f599fc86ed8a92564b2c560a23351bdd12"
+    },
+    {
+      "source": "wgtypes/types.go",
+      "destination": "sdk/internal/wgtypes/types.go",
+      "sha256": "945cdd84bf5d2b7edd00fec6a4907c9aa6db47b64f674019d4ccafbce7a29436"
+    },
+    {
+      "source": "wgtypes/types_test.go",
+      "destination": "sdk/internal/wgtypes/types_test.go",
+      "sha256": "77f2b09c106102d55d5b57dc3b6dfde0717cde28f1a28f05949903e809d39696"
+    }
+  ],
+  "adaptation_patch": "UPSTREAM.patch",
+  "adaptation_patch_sha256": "68b5aa74285cd23e1bfe1c4b4044559d792a91ce2dcd1022cf1bad22251fbe84"
+}

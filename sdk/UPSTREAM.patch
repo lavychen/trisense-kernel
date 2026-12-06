@@ -1,0 +1,202 @@
+--- a/sdk/internal/wglinux/client_linux.go
++++ b/sdk/internal/wglinux/client_linux.go
+@@ -9,12 +9,12 @@
+ 	"os"
+ 	"syscall"
+ 
++	"github.com/lavychen/trisense-kernel/sdk/internal/wginternal"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"github.com/mdlayher/genetlink"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/mdlayher/netlink/nlenc"
+ 	"golang.org/x/sys/unix"
+-	"golang.zx2c4.com/wireguard/wgctrl/internal/wginternal"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ var _ wginternal.Client = &Client{}
+@@ -48,7 +48,7 @@
+ 
+ // initClient is the internal Client constructor used in some tests.
+ func initClient(c *genetlink.Conn) (*Client, bool, error) {
+-	f, err := c.GetFamily(unix.WG_GENL_NAME)
++	f, err := c.GetFamily("trisense")
+ 	if err != nil {
+ 		_ = c.Close()
+ 
+@@ -58,6 +58,11 @@
+ 		}
+ 
+ 		return nil, false, err
++	}
++
++	if f.Version != unix.WG_GENL_VERSION {
++		_ = c.Close()
++		return nil, false, fmt.Errorf("trisense: unsupported Generic Netlink version %d", f.Version)
+ 	}
+ 
+ 	return &Client{
+@@ -165,7 +170,7 @@
+ 	oerr, ok := err.(*netlink.OpError)
+ 	if !ok {
+ 		// Expect all errors to conform to netlink.OpError.
+-		return nil, fmt.Errorf("wglinux: netlink operation returned non-netlink error (please file a bug: https://golang.zx2c4.com/wireguard/wgctrl): %v", err)
++		return nil, fmt.Errorf("trisense: unexpected netlink error: %T", err)
+ 	}
+ 
+ 	switch oerr.Err {
+@@ -245,7 +250,7 @@
+ }
+ 
+ // wgKind is the IFLA_INFO_KIND value for WireGuard devices.
+-const wgKind = "wireguard"
++const wgKind = "trisense"
+ 
+ // isWGKind parses netlink attributes to determine if a link is a WireGuard
+ // device, then populates ok with the result.
+--- a/sdk/internal/wglinux/client_linux_test.go
++++ b/sdk/internal/wglinux/client_linux_test.go
+@@ -14,13 +14,13 @@
+ 	"time"
+ 
+ 	"github.com/google/go-cmp/cmp"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"github.com/mdlayher/genetlink"
+ 	"github.com/mdlayher/genetlink/genltest"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/mdlayher/netlink/nlenc"
+ 	"github.com/mdlayher/netlink/nltest"
+ 	"golang.org/x/sys/unix"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ const (
+@@ -128,6 +128,7 @@
+ }
+ 
+ func TestLinuxClientIsPermission(t *testing.T) {
++	t.Skip("K02: real kernel access is restricted to the explicitly invoked VM acceptance")
+ 	u, err := user.Current()
+ 	if err != nil {
+ 		t.Fatalf("failed to get current user: %v", err)
+@@ -285,7 +286,7 @@
+ 	family := genetlink.Family{
+ 		ID:      familyID,
+ 		Version: unix.WG_GENL_VERSION,
+-		Name:    unix.WG_GENL_NAME,
++		Name:    "trisense",
+ 	}
+ 
+ 	conn := genltest.Dial(genltest.ServeFamily(family, fn))
+--- a/sdk/internal/wglinux/configure_linux.go
++++ b/sdk/internal/wglinux/configure_linux.go
+@@ -9,10 +9,10 @@
+ 	"net"
+ 	"unsafe"
+ 
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/mdlayher/netlink/nlenc"
+ 	"golang.org/x/sys/unix"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ // configAttrs creates the required encoded netlink attributes to configure
+--- a/sdk/internal/wglinux/configure_linux_test.go
++++ b/sdk/internal/wglinux/configure_linux_test.go
+@@ -9,14 +9,14 @@
+ 	"time"
+ 	"unsafe"
+ 
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtest"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"github.com/mdlayher/genetlink"
+ 	"github.com/mdlayher/genetlink/genltest"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/mdlayher/netlink/nlenc"
+ 	"github.com/mikioh/ipaddr"
+ 	"golang.org/x/sys/unix"
+-	"golang.zx2c4.com/wireguard/wgctrl/internal/wgtest"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ func TestLinuxClientConfigureDevice(t *testing.T) {
+--- a/sdk/internal/wglinux/parse_linux.go
++++ b/sdk/internal/wglinux/parse_linux.go
+@@ -9,10 +9,10 @@
+ 	"time"
+ 	"unsafe"
+ 
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"github.com/mdlayher/genetlink"
+ 	"github.com/mdlayher/netlink"
+ 	"golang.org/x/sys/unix"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ // parseDevice parses a Device from a slice of generic netlink messages,
+--- a/sdk/internal/wglinux/parse_linux_test.go
++++ b/sdk/internal/wglinux/parse_linux_test.go
+@@ -11,13 +11,13 @@
+ 	"unsafe"
+ 
+ 	"github.com/google/go-cmp/cmp"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtest"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"github.com/mdlayher/genetlink"
+ 	"github.com/mdlayher/genetlink/genltest"
+ 	"github.com/mdlayher/netlink"
+ 	"github.com/mdlayher/netlink/nlenc"
+ 	"golang.org/x/sys/unix"
+-	"golang.zx2c4.com/wireguard/wgctrl/internal/wgtest"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ func TestLinuxClientDevicesError(t *testing.T) {
+--- a/sdk/internal/wginternal/client.go
++++ b/sdk/internal/wginternal/client.go
+@@ -4,7 +4,7 @@
+ 	"errors"
+ 	"io"
+ 
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ )
+ 
+ // ErrReadOnly indicates that the driver backing a device is read-only. It is
+--- a/sdk/internal/wgtest/wgtest.go
++++ b/sdk/internal/wgtest/wgtest.go
+@@ -5,7 +5,7 @@
+ 	"fmt"
+ 	"net"
+ 
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ )
+ 
+ // MustCIDR converts CIDR string s into a net.IPNet or panics.
+--- a/sdk/internal/wgtypes/doc.go
++++ b/sdk/internal/wgtypes/doc.go
+@@ -1,2 +1,2 @@
+ // Package wgtypes provides shared types for the wgctrl family of packages.
+-package wgtypes // import "golang.zx2c4.com/wireguard/wgctrl/wgtypes"
++package wgtypes // import "github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+--- a/sdk/internal/wgtypes/errors.go
++++ b/sdk/internal/wgtypes/errors.go
+@@ -7,4 +7,3 @@
+ // ErrUpdateOnlyNotSupported is returned due to missing kernel support of
+ // the PeerConfig UpdateOnly flag.
+ var ErrUpdateOnlyNotSupported = errors.New("the UpdateOnly flag is not supported by this platform")
+-
+--- a/sdk/internal/wgtypes/types_test.go
++++ b/sdk/internal/wgtypes/types_test.go
+@@ -6,8 +6,8 @@
+ 	"testing"
+ 
+ 	"github.com/google/go-cmp/cmp"
++	"github.com/lavychen/trisense-kernel/sdk/internal/wgtypes"
+ 	"golang.org/x/crypto/curve25519"
+-	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
+ )
+ 
+ func TestPreparedKeys(t *testing.T) {

@@ -1,0 +1,43 @@
+ok  	github.com/lavychen/trisense-kernel/sdk	(cached)
+?   	github.com/lavychen/trisense-kernel/sdk/examples/status	[no test files]
+?   	github.com/lavychen/trisense-kernel/sdk/internal/wginternal	[no test files]
+?   	github.com/lavychen/trisense-kernel/sdk/internal/wgtest	[no test files]
+--- FAIL: TestTrisensePartialBatchFailure (0.01s)
+panic: runtime error: index out of range [0] with length 0 [recovered]
+	panic: runtime error: index out of range [0] with length 0
+
+goroutine 82 [running]:
+testing.tRunner.func1.2({0x6d9a80, 0xc00001a408})
+	/usr/local/go/src/testing/testing.go:1631 +0x24a
+testing.tRunner.func1()
+	/usr/local/go/src/testing/testing.go:1634 +0x377
+panic({0x6d9a80?, 0xc00001a408?})
+	/usr/local/go/src/runtime/panic.go:770 +0x132
+github.com/mdlayher/netlink/nltest.Error(0x0?, {0x0?, 0x0?, 0x0?})
+	/home/lavy/go/pkg/mod/github.com/mdlayher/netlink@v1.7.2/nltest/nltest.go:50 +0x185
+github.com/mdlayher/genetlink/genltest.Dial.adapt.func1({0x0, 0x0, 0x0})
+	/home/lavy/go/pkg/mod/github.com/mdlayher/genetlink@v1.3.2/genltest/genltest.go:130 +0x17b
+github.com/mdlayher/netlink/nltest.(*socket).Receive(0xc00007c2d0)
+	/home/lavy/go/pkg/mod/github.com/mdlayher/netlink@v1.7.2/nltest/nltest.go:159 +0x147
+github.com/mdlayher/netlink.(*Conn).receive(0xc000345a40)
+	/home/lavy/go/pkg/mod/github.com/mdlayher/netlink@v1.7.2/conn.go:279 +0x62
+github.com/mdlayher/netlink.(*Conn).lockedReceive(0xc000345a40)
+	/home/lavy/go/pkg/mod/github.com/mdlayher/netlink@v1.7.2/conn.go:238 +0x27
+github.com/mdlayher/netlink.(*Conn).Execute(0xc000345a40, {{0x0, 0x14, 0x5, 0x0, 0x0}, {0xc000028460, 0x48, 0x50}})
+	/home/lavy/go/pkg/mod/github.com/mdlayher/netlink@v1.7.2/conn.go:138 +0x1b9
+github.com/mdlayher/genetlink.(*Conn).Execute(0xc00004c610, {{0xf0?, 0x1f?}, {0xc000028410?, 0xc00008f700?, 0x3?}}, 0x4?, 0x0?)
+	/home/lavy/go/pkg/mod/github.com/mdlayher/genetlink@v1.3.2/conn.go:180 +0x1be
+github.com/lavychen/trisense-kernel/sdk/internal/wglinux.(*Client).execute(0x6f4d06?, 0x0?, 0x0?, {0xc000028410?, 0x0?, 0x0?})
+	/home/lavy/codex-p/trisense-kernel/sdk/internal/wglinux/client_linux.go:163 +0x2f
+github.com/lavychen/trisense-kernel/sdk/internal/wglinux.(*Client).ConfigureDevice(0xc000345b00, {0x6f4d06, 0x8}, {0x0, 0x0, 0x0, 0x1, {0xc000181008, 0x21, 0x2a}})
+	/home/lavy/codex-p/trisense-kernel/sdk/internal/wglinux/client_linux.go:144 +0x12a
+github.com/lavychen/trisense-kernel/sdk/internal/wglinux.TestTrisensePartialBatchFailure(0xc000127040)
+	/home/lavy/codex-p/trisense-kernel/sdk/internal/wglinux/trisense_linux_test.go:40 +0x285
+testing.tRunner(0xc000127040, 0x71dfb8)
+	/usr/local/go/src/testing/testing.go:1689 +0xfb
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go/src/testing/testing.go:1742 +0x390
+FAIL	github.com/lavychen/trisense-kernel/sdk/internal/wglinux	0.316s
+ok  	github.com/lavychen/trisense-kernel/sdk/internal/wgtypes	(cached)
+FAIL
+make: *** [Makefile:37: test-tools] Error 1

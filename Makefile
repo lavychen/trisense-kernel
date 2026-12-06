@@ -24,3 +24,15 @@ info:
 
 clean:
 	@python3 -c 'import pathlib, shutil; shutil.rmtree(pathlib.Path("build/module"), ignore_errors=True)'
+
+# K02 userspace only; neither target loads a module or changes networking.
+.PHONY: tools test-tools
+tools:
+	@case "$(JOBS)" in 1|2|3|4) ;; *) echo 'JOBS must be 1..4' >&2; exit 1;; esac
+	@mkdir -p build/bin
+	@GOMAXPROCS=$(JOBS) go build -p $(JOBS) -trimpath -ldflags "-X main.commit=$$(git describe --always --dirty)" -o build/bin/trisense-ctl ./cmd/trisense-ctl
+
+test-tools:
+	@case "$(JOBS)" in 1|2|3|4) ;; *) echo 'JOBS must be 1..4' >&2; exit 1;; esac
+	@cd sdk && GOMAXPROCS=$(JOBS) go test -p $(JOBS) ./...
+	@GOMAXPROCS=$(JOBS) go test -p $(JOBS) ./cmd/...

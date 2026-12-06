@@ -2,7 +2,7 @@
 
 `trisense-kernel` 是独立开发的 Linux 内核加密接入组件，后续可与 TRISENSE
 SD-WAN 的 QUIC Access 并存。K01 基于 Linux 原生 WireGuard，使用原有协议、
-密码学与数据处理实现；已完成 K01 项目初始化、最小命名补丁、构建/静态及 VM 运行验收。
+密码学与数据处理实现；已完成 K01 内核验收与 K02 Linux Go SDK / CLI 管理及最小加密通信验收。
 
 | 名称 | 值 |
 | --- | --- |
@@ -10,11 +10,12 @@ SD-WAN 的 QUIC Access 并存。K01 基于 Linux 原生 WireGuard，使用原有
 | RTNL Link Type | `trisense` |
 | Generic Netlink Family | `trisense`（版本 1） |
 | 默认接口约定 | `tri-sec0` |
-| 后续管理工具 | `trisense-ctl` |
+| 管理工具 | `trisense-ctl` |
 | 后续软件包 | `trisense-kernel-dkms` |
 
 模块加载时不自动创建接口。`tri-sec0` 是后续管理工具及实验的默认名称约定。
-现有 WireGuard 用户工具默认选择 `wireguard` Family，不能直接管理本模块。
+现有 WireGuard 用户工具默认选择 `wireguard` Family，不能直接管理本模块；
+使用本项目 SDK 或 `trisense-ctl`。
 
 ```sh
 make preflight
@@ -47,4 +48,12 @@ WireGuard 重名，分配参数及内部标识不变。
 
 当前 K01 构建、静态及授权 VM 运行验收均 PASS，详见
 [真实验收记录](docs/K01_RESULTS.md)及 [VM 运行步骤](lab/README.md)。
-SDK、CLI、DKMS/DEB、管理面和生产部署均留待后续阶段；K01 后停止。
+
+K02 交付独立 [Linux Go SDK](sdk/README.md)（包名 `trisense`）与
+[trisense-ctl](cmd/README.md)，可用 `make tools` / `make test-tools` 构建和测试。
+产物为 `build/bin/trisense-ctl`，默认并发 2、最大 4；首次由 Go 下载固定版本依赖。
+构建和默认测试不提权、不加载模块、不修改网络。内核源码和 K01 入口保持不变。
+SDK/CLI 的源码许可与固定上游见 [SDK 来源](docs/SDK_UPSTREAM.md)。
+
+[K02 结果](docs/K02_RESULTS.md)记录真实设备、Peer、增量/替换、隔离与双 Namespace
+加密通信验收。DKMS/DEB、管理面、生产部署和压力验收不在本阶段；完成后停止于 K02。
