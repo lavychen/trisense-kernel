@@ -1,0 +1,22 @@
+6.8.0-155-generic
+trisense-kernel-dkms	1.0.0~rc1
+trisense-tools	1.0.0~rc1
+trisense/1.0.0~rc1, 6.8.0-155-generic, x86_64: installed
+trisense-ctl 1.0.0~rc1 (e1bd9ca4ffd1121301694e96f348421ef30f559b)
+filename:       /lib/modules/6.8.0-155-generic/updates/dkms/trisense.ko.zst
+alias:          net-pf-16-proto-16-family-trisense
+alias:          rtnl-link-trisense
+version:        1.0.0
+author:         Jason A. Donenfeld <Jason@zx2c4.com>
+description:    TRISENSE Kernel Access
+license:        GPL v2
+srcversion:     A795DC702E63AD82466CFC3
+depends:        libcurve25519-generic,udp_tunnel,ip6_udp_tunnel,libchacha20poly1305,curve25519-x86_64
+retpoline:      Y
+name:           trisense
+vermagic:       6.8.0-155-generic SMP preempt mod_unload modversions 
+0
+12288
+[]
+trisense remains loaded: disk package update does not replace the running module; explicit reload or reboot required in a maintenance window.
+INSPECTION_MODULE_REMOVED=0

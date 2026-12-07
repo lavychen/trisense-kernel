@@ -30,25 +30,33 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--delivery', required=True, type=Path)
+    parser.add_argument('--resume-runtime', action='store_true',
+                        help='validate the already upgraded package without repeating APT')
     args = parser.parse_args()
     require(os.geteuid() == 0, 'normal sudo authentication required')
     require(os.uname().release == '6.8.0-155-generic', 'wrong kernel; no switching/reboot')
     require(run('systemd-detect-virt').strip() == 'vmware', 'requires authorized VMware 155')
     require(not set(NS) & {x.split()[0] for x in run('ip', 'netns', 'list').splitlines()}, 'reserved namespace in use')
-    k03.package_status('0.3.0~rc4')
+    k03.package_status(VERSION if args.resume_runtime else '0.3.0~rc4')
     require(not run('python3', '/usr/lib/trisense/package_guard.py', 'upgrade').startswith('REFUSED'), 'active interfaces')
-    baseline = dict(network=k03.network_state(), modules=k01.modules(), namespaces=run('ip', 'netns', 'list'),
+    # nft read can autoload nf_tables. Track that inspection module explicitly.
+    baseline_modules = k01.modules()
+    firewall = run('nft', 'list', 'ruleset')
+    inspection_modules = k01.modules() - baseline_modules
+    k03.MODULE_CANDIDATES.update(inspection_modules)
+    baseline = dict(network=k03.network_state(), modules=baseline_modules, namespaces=run('ip', 'netns', 'list'),
                     log=run('dmesg', '--raw').splitlines(), slabs=k01.slab_references(),
-                    firewall=run('nft', 'list', 'ruleset'),
+                    firewall=firewall,
                     forward=Path('/proc/sys/net/ipv4/ip_forward').read_text(),
                     taint=int(Path('/proc/sys/kernel/tainted').read_text()))
-    print('BASELINE=' + json.dumps({k: v for k, v in baseline.items() if k not in ('log', 'slabs', 'modules')}), flush=True)
+    print('BASELINE=' + json.dumps({k: sorted(v) if isinstance(v, set) else v for k, v in baseline.items() if k not in ('log', 'slabs')}), flush=True)
     native_path = Path(run('modinfo', '-n', 'wireguard').strip())
     native_hash = sha(native_path)
     owned = []
     secrets = None
     try:
-        run(args.delivery / 'scripts/install.sh', args.delivery, '--version', VERSION)
+        if not args.resume_runtime:
+            run(args.delivery / 'scripts/install.sh', args.delivery, '--version', VERSION)
         k03.package_status(VERSION)
         require(not run('dkms', 'status', '-m', 'trisense', '-v', '0.3.0~rc4').strip(), 'old DKMS registration remains')
         require(sha('/usr/bin/trisense-ctl') == sha(args.delivery / 'trisense-ctl'), 'CLI artifact mismatch')
@@ -65,8 +73,10 @@ def main():
         require('/updates/dkms/' in str(disk), 'wrong module path')
         disk_hash = sha(disk)
         # Compare the actual loaded ELF build ID with the final DKMS product.
-        built = Path(f'/var/lib/dkms/trisense/{VERSION}/{os.uname().release}/x86_64/module/trisense.ko')
-        require(built.is_file(), 'final DKMS module missing')
+        products = list(Path(f'/var/lib/dkms/trisense/{VERSION}/{os.uname().release}/x86_64/module').glob('trisense.ko*'))
+        require(len(products) == 1, 'final DKMS module missing/ambiguous')
+        built = products[0]
+        require(built.suffix == disk.suffix and sha(built) == disk_hash, 'disk module differs from final DKMS product')
         with tempfile.TemporaryDirectory(prefix='trisense-k06-module-') as temp:
             note = Path(temp) / 'build-id'
             raw = Path(temp) / 'disk.ko'
@@ -77,7 +87,6 @@ def main():
                 raw.write_bytes(lzma.decompress(disk.read_bytes()))
             else:
                 raw.write_bytes(disk.read_bytes())
-            require(sha(raw) == sha(built), 'disk module differs from final DKMS product')
             run('objcopy', '--dump-section', f'.note.gnu.build-id={note}', raw)
             run('modprobe', 'wireguard')
             run('modprobe', 'trisense')
@@ -104,10 +113,10 @@ def main():
             run('ip', 'netns', 'del', ns)
         if secrets:
             shutil.rmtree(secrets)
-        k03.cleanup_modules(baseline['modules'] | {'trisense'})
-        require(k01.modules() == baseline['modules'] | {'trisense'}, 'module set changed')
         require(k03.network_state() == baseline['network'], 'host network changed')
         require(run('nft', 'list', 'ruleset') == baseline['firewall'], 'firewall changed')
+        k03.cleanup_modules(baseline['modules'] | {'trisense'})
+        require(k01.modules() == baseline['modules'] | {'trisense'}, 'module set changed')
         require(Path('/proc/sys/net/ipv4/ip_forward').read_text() == baseline['forward'], 'host forwarding changed')
         require(run('ip', 'netns', 'list') == baseline['namespaces'], 'namespace remains')
         require(not secrets or not secrets.exists(), 'temporary keys remain')

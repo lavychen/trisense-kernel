@@ -1,0 +1,62 @@
+BUILD_INFO_1.0.0~rc1.json: OK
+CHANGELOG.md: OK
+COPYING: OK
+README.md: OK
+docs/K03_1_RESULTS.md: OK
+docs/K04_RESULTS.md: OK
+docs/K05_ARCHITECTURE.md: OK
+docs/K05_RESULTS.md: OK
+docs/K06_RESULTS.md: OK
+docs/KERNEL_SUPPORT.md: OK
+docs/PROJ_INTEGRATION.md: OK
+docs/RELEASE_NOTES.md: OK
+docs/SDK_UPSTREAM.md: OK
+docs/UPSTREAM.md: OK
+licenses/trisense-tools/BUILD_INFO.json: OK
+licenses/trisense-tools/CLI.md.gz: OK
+licenses/trisense-tools/GIT_COMMIT: OK
+licenses/trisense-tools/GO_DEPENDENCIES.json: OK
+licenses/trisense-tools/Go-LICENSE: OK
+licenses/trisense-tools/README.md.gz: OK
+licenses/trisense-tools/SDK_UPSTREAM.md.gz: OK
+licenses/trisense-tools/VERSION: OK
+licenses/trisense-tools/changelog.gz: OK
+licenses/trisense-tools/copyright: OK
+licenses/trisense-tools/licenses/cmd-LICENSE: OK
+licenses/trisense-tools/licenses/github.com/josharian/native/license: OK
+licenses/trisense-tools/licenses/github.com/mdlayher/genetlink/LICENSE.md: OK
+licenses/trisense-tools/licenses/github.com/mdlayher/netlink/LICENSE.md: OK
+licenses/trisense-tools/licenses/github.com/mdlayher/socket/LICENSE.md: OK
+licenses/trisense-tools/licenses/github.com/vishvananda/netlink/LICENSE.gz: OK
+licenses/trisense-tools/licenses/github.com/vishvananda/netns/LICENSE.gz: OK
+licenses/trisense-tools/licenses/golang.org/x/crypto/LICENSE: OK
+licenses/trisense-tools/licenses/golang.org/x/net/LICENSE: OK
+licenses/trisense-tools/licenses/golang.org/x/sync/LICENSE: OK
+licenses/trisense-tools/licenses/golang.org/x/sys/LICENSE: OK
+licenses/trisense-tools/licenses/sdk-LICENSE: OK
+licenses/trisense-tools/licenses/sdk-LICENSE.wgctrl: OK
+packaging/README.md: OK
+packaging/lifecycle.py: OK
+packaging/package_guard.py: OK
+scripts/install.sh: OK
+scripts/uninstall.sh: OK
+trisense-ctl: OK
+trisense-kernel-1.0.0-rc1-source.tar.gz: OK
+trisense-kernel-dkms_1.0.0~rc1_all.deb: OK
+trisense-sdk-1.0.0-rc1.tar.gz: OK
+trisense-tools_1.0.0~rc1_amd64.deb: OK
+ARCHIVED_CORE_SDK_CLI_BYTE_IDENTITY=PASS
+ok  	github.com/lavychen/trisense-kernel/sdk	0.010s
+?   	github.com/lavychen/trisense-kernel/sdk/examples/status	[no test files]
+?   	github.com/lavychen/trisense-kernel/sdk/internal/wginternal	[no test files]
+?   	github.com/lavychen/trisense-kernel/sdk/internal/wgtest	[no test files]
+ok  	github.com/lavychen/trisense-kernel/sdk/internal/wglinux	0.314s
+ok  	github.com/lavychen/trisense-kernel/sdk/internal/wgtypes	0.013s
+OFFLINE_CORRESPONDING_SOURCE_CLI_REBUILD=BYTE_IDENTICAL; SDK_STANDALONE=PASS
+Package: trisense-kernel-dkms
+Version: 1.0.0~rc1
+Architecture: all
+Package: trisense-tools
+Version: 1.0.0~rc1
+Architecture: amd64
+RELEASE_ARTIFACTS=PASS
