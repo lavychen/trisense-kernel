@@ -1,0 +1,38 @@
+{
+  "a": {
+    "extra_modules_vs_preflight": [],
+    "missing_modules_vs_preflight": [],
+    "post_package_kernel_delta": [],
+    "taint": "12288",
+    "keys_absent": true,
+    "namespace_output": "",
+    "trisense_loaded": false,
+    "trisense_package": {
+      "rc": 1,
+      "stdout": "",
+      "stderr": "dpkg-query: no packages found matching trisense-kernel-dkms\n"
+    },
+    "dkms": "",
+    "module_file": ""
+  },
+  "b": {
+    "extra_modules_vs_preflight": [],
+    "missing_modules_vs_preflight": [],
+    "post_package_kernel_delta": [],
+    "taint": "12288",
+    "keys_absent": true,
+    "namespace_output": "",
+    "trisense_loaded": true,
+    "trisense_package": {
+      "rc": 0,
+      "stdout": "installed 0.3.0~rc4",
+      "stderr": ""
+    },
+    "dkms": "trisense/0.3.0~rc4, 6.8.0-155-generic, x86_64: installed\n",
+    "module_file": "/lib/modules/6.8.0-155-generic/updates/dkms/trisense.ko.zst\n"
+  },
+  "a_package_changes": {
+    "added": [],
+    "removed": []
+  }
+}

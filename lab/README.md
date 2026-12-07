@@ -88,3 +88,56 @@ Namespace 与内核日志；仅允许外部/未签名模块 taint 位新增。
 
 旧 7.0 候选的 `docs/validation/k03-runtime.log` 是本次切换前的历史尝试，
 不能作为 6.8 运行证据，其中重复 purge 缺陷已修复并补做幂等性核对。
+
+## K04 两机真实性能实验
+
+仅用于本轮明确授权的 A `10.10.11.11 / 7.0.0-30` 和 B
+`ts1@10.10.11.214 / 6.8.0-155`，不由任何 Make 目标调用。
+`k04-host.py` 通过正常 sudo 调用，复用 K01 的内核日志差分；
+`k04-run.py` 仅编排 iperf3、ping、mpstat、tcpdump 和已安装的管理 CLI。
+不是生产管理或通用压测平台，不安装软件包或调整系统参数。
+
+两端先记录原状态、工具版本/CPU/网卡/背景负载，确认端口 46184–46215
+和保留资源名无冲突。安装最少依赖 iperf3、wireguard-tools，缺少时补充
+sysstat/tcpdump/ethtool。A 只安装 K03.1 正式 SHA256 匹配的 rc4，B 保留已有安装。
+将 `k04-host.py` 和 `k01-runtime.py` 放在 B 的 `/home/ts1/`；SSH 使用本轮
+既有 devbox 身份，私钥不复制、不进入日志。部署或主机变化时须核对路径/目标。
+
+```sh
+python3 lab/k04-run.py initialize
+# 使用既有 delivery/scripts/install.sh 安装 A 的正式 rc4 后开始测量。
+python3 lab/k04-run.py baseline
+python3 lab/k04-run.py single
+python3 lab/k04-run.py multi
+python3 lab/k04-run.py pps --sustainable-mbps 500
+python3 lab/k04-run.py mtu
+python3 lab/k04-run.py interop
+# 本轮 FINAL CLOSE 唯一剩余测试：8 Peer 合计 400 Mbps。
+python3 lab/k04-run.py stability --stability-per-peer-mbps 50
+python3 lab/k04-run.py cleanup
+```
+
+每个 Router 一个独立 Namespace/接口/密钥和 iperf3 进程，POP 一个 Namespace、
+一个共享接口、一个 UDP 监听端口，每 Peer 一个独立 iperf3 server 端口。
+接口在宿主创建（保留原 Namespace 的 UDP socket），随即移入实验 Namespace，
+之后才设 IP、MTU 和 up。独立业务地址为 `198.18.4.0/24`，仅在 Namespace 内；
+UDP 外层通过 ens160 到另一设备。无需 NAT、转发、宿主路由或防火墙更改。
+密钥仅在各主机 root 0700 临时目录 `/var/tmp/trisense-k04`，文件 0600。
+
+关键对照 3 次、每次预热 3 秒和有效 30 秒，运行顺序交替；UDP 包长明确为
+应用 Payload。并发进程有很短的启动偏差，保留各流时间戳和计数器，不将
+多个 Peer 的速率和称为严格同一纳秒的采样。汇总另按接收端秒级时间戳，
+保守排除边缘各 1 秒，只使用全部 Peer 同时活跃窗口内完整 interval 样本；
+共同样本长度及每流全长均值均保留，聚合主表使用共同窗口实收。
+两种模块的 16 Peer 过载 UDP 下均发生 iperf 建流错误；批量启动的原生
+8 Peer/64 B 样本也失败。失败原始记录单独保留，不计入有效吞吐；不确定归因于
+特定内核或工具缺陷。按 FINAL CLOSE，停止过载诊断，不再将极端 UDP 或全部 PPS
+矩阵作为门禁。上述历史测试入口用于复核记录，不表示授权重新扩展运行。
+测量记录含完整 iperf3 JSON、
+双端每核心 mpstat、双向 ping、接口统计、Peer 公开计数和内存；稳定性每分钟快照。
+CPU 为双机整机观察值（包括背景活动），不能视作模块独占开销。
+
+阶段异常会停止本轮流量，保留状态以诊断；显式 cleanup 删除所拥有的
+Namespace、进程及密钥，核对宿主地址/全路由、原模块集合和内核日志。
+随后用既有卸载入口 purge A 本轮 rc4、移除本轮新增依赖，保留 B 正式 rc4。
+不能直接删除状态目录代替清理。真实记录与限制见 `docs/K04_RESULTS.md`。

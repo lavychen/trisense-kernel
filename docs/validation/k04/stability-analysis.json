@@ -1,0 +1,146 @@
+{
+  "conditions": {
+    "count": 8,
+    "udp_bps_per_peer": 50000000.0,
+    "udp_payload_bytes": 1200,
+    "streams_per_peer": 1,
+    "reverse": false,
+    "duration_s": 1800,
+    "omit_s": 3,
+    "underlay": false,
+    "client_start": "batch",
+    "direction": "A->B",
+    "mtu": 1420
+  },
+  "aggregate_received_mbps": 399.98246999676877,
+  "udp_loss_pct": 0.0037853327781511925,
+  "received_pps": 41664.84062466341,
+  "per_peer_mbps": [
+    49.99830364849118,
+    49.99682485139993,
+    49.9978888452332,
+    49.998236760835105,
+    49.99886450628684,
+    49.996919102285986,
+    49.99659149625407,
+    49.99884078598244
+  ],
+  "a_cpu_pct": 74.01056142301279,
+  "b_cpu_pct": 66.76137374860957,
+  "b_soft_pct": 16.07963848720801,
+  "b_max_core_mean_pct": 76.05224694104561,
+  "max_jitter_ms": 0.2033949457700479,
+  "hosts": {
+    "a": {
+      "memory": {
+        "MemAvailable_MiB": {
+          "first": 10306.8515625,
+          "last": 10344.66796875,
+          "min": 10295.12109375,
+          "max": 10358.890625
+        },
+        "SUnreclaim_MiB": {
+          "first": 687.52734375,
+          "last": 687.42578125,
+          "min": 687.36328125,
+          "max": 687.58984375
+        },
+        "Slab_MiB": {
+          "first": 3219.47265625,
+          "last": 3219.7890625,
+          "min": 3219.47265625,
+          "max": 3219.9375
+        },
+        "SwapFree_MiB": {
+          "first": 1560.56640625,
+          "last": 1561.4296875,
+          "min": 1560.56640625,
+          "max": 1561.4296875
+        }
+      },
+      "snapshot_count": 32
+    },
+    "b": {
+      "memory": {
+        "MemAvailable_MiB": {
+          "first": 3302.95703125,
+          "last": 3326.4609375,
+          "min": 3302.9140625,
+          "max": 3343.57421875
+        },
+        "SUnreclaim_MiB": {
+          "first": 73.40234375,
+          "last": 72.8203125,
+          "min": 72.8203125,
+          "max": 73.5859375
+        },
+        "Slab_MiB": {
+          "first": 171.16796875,
+          "last": 170.91015625,
+          "min": 170.91015625,
+          "max": 171.3515625
+        },
+        "SwapFree_MiB": {
+          "first": 3914.99609375,
+          "last": 3914.99609375,
+          "min": 3914.99609375,
+          "max": 3914.99609375
+        }
+      },
+      "snapshot_count": 32
+    }
+  },
+  "counter_monotonic": true,
+  "every_peer_rx_tx_grew": true,
+  "peer_rx_delta_total": 94960306656,
+  "peer_tx_delta_total": 9895204,
+  "distinct_handshake_observations_per_peer": {
+    "min": 16,
+    "max": 16
+  },
+  "max_observed_handshake_age_s": 83.2921462059021,
+  "five_minute_bins": [
+    {
+      "minutes": "0\u20135",
+      "received_mbps": 399.9908054393584,
+      "loss_pct": 0.00076800503811305,
+      "a_cpu_pct": 74.23686666666667,
+      "b_cpu_pct": 62.83143333333334
+    },
+    {
+      "minutes": "5\u201310",
+      "received_mbps": 399.97250586135635,
+      "loss_pct": 0.0055760227501728205,
+      "a_cpu_pct": 73.9035,
+      "b_cpu_pct": 65.94946666666667
+    },
+    {
+      "minutes": "10\u201315",
+      "received_mbps": 399.9815287256126,
+      "loss_pct": 0.0037600054144077966,
+      "a_cpu_pct": 73.91723333333333,
+      "b_cpu_pct": 67.99473333333333
+    },
+    {
+      "minutes": "15\u201320",
+      "received_mbps": 399.97445143209643,
+      "loss_pct": 0.005144012757151637,
+      "a_cpu_pct": 74.04006666666666,
+      "b_cpu_pct": 67.0936
+    },
+    {
+      "minutes": "20\u201325",
+      "received_mbps": 399.9909580788049,
+      "loss_pct": 0.0012960035251295882,
+      "a_cpu_pct": 73.88846666666667,
+      "b_cpu_pct": 70.80297658862877
+    },
+    {
+      "minutes": "25\u201330",
+      "received_mbps": 399.96573184691295,
+      "loss_pct": 0.006168091287751058,
+      "a_cpu_pct": 74.08736666666667,
+      "b_cpu_pct": 65.9428
+    }
+  ]
+}

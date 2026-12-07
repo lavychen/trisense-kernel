@@ -1,0 +1,43 @@
+{
+  "a": {
+    "network_restored": true,
+    "cross_namespace_owned_interfaces_remaining": [],
+    "namespaces_restored": true,
+    "modules_added": [],
+    "modules_missing": [],
+    "taint_before": 12288,
+    "taint_after": 12288,
+    "kernel_log_delta": [
+      "<6>[8309783.205243] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.",
+      "<6>[8309783.205273] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.",
+      "<6>[8309795.841102] trisense: TRISENSE Kernel Access 1.0.0 loaded. Based on WireGuard; see www.wireguard.com.",
+      "<6>[8309795.841114] trisense: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved."
+    ]
+  },
+  "b": {
+    "network_restored": true,
+    "cross_namespace_owned_interfaces_remaining": [],
+    "namespaces_restored": true,
+    "modules_added": [
+      "ib_core"
+    ],
+    "modules_missing": [],
+    "taint_before": 12288,
+    "taint_after": 12288,
+    "kernel_log_delta": [
+      "<4>[ 3953.652126] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND",
+      "<4>[ 4017.088146] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 8 times, consider switching to WQ_UNBOUND",
+      "<4>[ 4110.903705] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 16 times, consider switching to WQ_UNBOUND",
+      "<4>[ 4261.914864] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 32 times, consider switching to WQ_UNBOUND",
+      "<4>[ 4458.894175] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 64 times, consider switching to WQ_UNBOUND",
+      "<4>[ 4585.983372] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 128 times, consider switching to WQ_UNBOUND",
+      "<6>[ 4737.610726] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.",
+      "<6>[ 4737.610741] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.",
+      "<6>[ 4740.031925] vmxnet3 0000:03:00.0 ens160: entered promiscuous mode",
+      "<6>[ 4749.477798] vmxnet3 0000:03:00.0 ens160: left promiscuous mode",
+      "<6>[ 4752.318014] vmxnet3 0000:03:00.0 ens160: entered promiscuous mode",
+      "<6>[ 4762.024310] vmxnet3 0000:03:00.0 ens160: left promiscuous mode",
+      "<4>[ 5424.430000] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 256 times, consider switching to WQ_UNBOUND"
+    ]
+  }
+}

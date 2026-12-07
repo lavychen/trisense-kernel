@@ -1,0 +1,66 @@
+[
+  {
+    "router": "trisense",
+    "pop": "wireguard",
+    "hosts": {
+      "a": {
+        "before_rx_tx": [
+          220,
+          308
+        ],
+        "after_rx_tx": [
+          988,
+          1076
+        ],
+        "both_grew": true,
+        "handshake": true,
+        "ping_zero_loss": true
+      },
+      "b": {
+        "before_rx_tx": [
+          308,
+          220
+        ],
+        "after_rx_tx": [
+          1076,
+          988
+        ],
+        "both_grew": true,
+        "handshake": true,
+        "ping_zero_loss": true
+      }
+    }
+  },
+  {
+    "router": "wireguard",
+    "pop": "trisense",
+    "hosts": {
+      "a": {
+        "before_rx_tx": [
+          220,
+          308
+        ],
+        "after_rx_tx": [
+          988,
+          1076
+        ],
+        "both_grew": true,
+        "handshake": true,
+        "ping_zero_loss": true
+      },
+      "b": {
+        "before_rx_tx": [
+          308,
+          220
+        ],
+        "after_rx_tx": [
+          1076,
+          988
+        ],
+        "both_grew": true,
+        "handshake": true,
+        "ping_zero_loss": true
+      }
+    }
+  }
+]

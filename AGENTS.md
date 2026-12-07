@@ -32,3 +32,20 @@ x86_64 generic 精确源码基线与统一 rc4 DKMS。新增快照置于 kernel/
 不影响 Proj 时做最小运行验收。不得切换运行内核或重启。无 Jammy 环境记录 NOT_TESTED，
 无权限记录 BLOCKED，不修改 SDK/CLI 核心、密码学、Namespace/RTNL/RCU 或数据面逻辑。
 完成 K03.1 后停止，不进入 K04。
+
+## K04 当前授权范围（2026-12-07）
+
+用户明确授权当前开发机 A（7.0.0-30）与 ts1@10.10.11.214 B（6.8.0-155）的
+跨设备真实性能验证、正常 sudo、最少工具安装及 A 临时安装现有正式 rc4。
+冻结模块、官方快照、补丁、selector、SDK/CLI 和软件包架构，仅新增必要实验脚本与结果。
+Router 使用独立 Namespace/密钥/Peer，POP 使用单共享加密接口；原生 WireGuard
+与 TRISENSE 同条件对照。不得修改 Proj、宿主现有网络/默认路由、安全机制或内核，
+不得重启、调优或进入 GRE/OVS。结束恢复 A 原包/模块状态，保留 B 正式 rc4；
+缺失实测不得冒报 PASS，完成后停止，不进入 K05。
+
+### K04 FINAL CLOSE
+
+用户随后明确停止过载扩展及 iperf3 建流诊断，不再扩大矩阵或增加工具测试。
+仅补完已验证的 8 Peer、合计 400 Mbps TRISENSE 约 30 分钟稳定性测试，
+随后检查健康、清理恢复、记录和提交。保留失败样本为 INVALID/ENVIRONMENT_LIMITED；
+极端过载 UDP 和未完成 PPS 不再是强制门禁。不得将错误确定归因于未经证明的缺陷。

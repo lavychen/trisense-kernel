@@ -1,0 +1,70 @@
+[
+  {
+    "file": "attempts/trisense-multi-16-udp500-iperf-error-r2.json.gz",
+    "tag": "trisense-multi-16-udp500",
+    "classification": "INVALID / ENVIRONMENT_LIMITED",
+    "included_in_valid_throughput": false,
+    "errors": [
+      {
+        "peer_index": 7,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      },
+      {
+        "peer_index": 8,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      },
+      {
+        "peer_index": 9,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      },
+      {
+        "peer_index": 10,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      }
+    ]
+  },
+  {
+    "file": "attempts/trisense-multi-16-udp500-iperf-error.json.gz",
+    "tag": "trisense-multi-16-udp500",
+    "classification": "INVALID / ENVIRONMENT_LIMITED",
+    "included_in_valid_throughput": false,
+    "errors": [
+      {
+        "peer_index": 8,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      }
+    ]
+  },
+  {
+    "file": "attempts/wireguard-multi-16-udp500-repeat-error.json.gz",
+    "tag": "wireguard-multi-16-udp500-repeat",
+    "classification": "INVALID / ENVIRONMENT_LIMITED",
+    "included_in_valid_throughput": false,
+    "errors": [
+      {
+        "peer_index": 7,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      },
+      {
+        "peer_index": 10,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      }
+    ]
+  },
+  {
+    "file": "attempts/wireguard-pps-8-64-batch-error.json.gz",
+    "tag": "wireguard-pps-8-64",
+    "classification": "INVALID / ENVIRONMENT_LIMITED",
+    "included_in_valid_throughput": false,
+    "errors": [
+      {
+        "peer_index": 5,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      },
+      {
+        "peer_index": 7,
+        "error": "unable to read from stream socket: Resource temporarily unavailable"
+      }
+    ]
+  }
+]
