@@ -1,0 +1,16 @@
+noble-124 DSC_SIGNATURE_EXIT=2
+gpgv: Signature made Tue May 26 19:38:58 2026 CST
+gpgv:                using RSA key 7E2C082BC071C7EAB0F294B2BAF2F7F91FE5154B
+gpgv:                issuer "manuel.diewald@canonical.com"
+gpgv: Can't check signature: No public key
+
+jammy-515 DSC_SIGNATURE_EXIT=2
+gpgv: Signature made Thu Dec  3 02:15:27 2026 CST
+gpgv:                using RSA key DB5D7CCAF3994E3395DA4D3EE8675DEECBEECEA3
+gpgv: Can't check signature: No public key
+
+jammy-68 DSC_SIGNATURE_EXIT=2
+gpgv: Signature made Sat Nov 14 02:07:37 2026 CST
+gpgv:                using RSA key 20784DA5B47BFDDF240F6BC7795BF79106275513
+gpgv:                issuer "bethany.jamison@canonical.com"
+gpgv: Can't check signature: No public key

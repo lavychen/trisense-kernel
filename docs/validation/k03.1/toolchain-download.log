@@ -1,0 +1,5 @@
+Get:1 http://mirrors.aliyun.com/ubuntu noble-security/universe amd64 cpp-12 amd64 12.4.0-2ubuntu1~24.04.1 [10.8 MB]
+Get:2 http://mirrors.aliyun.com/ubuntu noble-security/universe amd64 gcc-12 amd64 12.4.0-2ubuntu1~24.04.1 [21.7 MB]
+Get:3 http://mirrors.aliyun.com/ubuntu noble-security/universe amd64 gcc-12-base amd64 12.4.0-2ubuntu1~24.04.1 [46.8 kB]
+Get:4 http://mirrors.aliyun.com/ubuntu noble-security/universe amd64 libgcc-12-dev amd64 12.4.0-2ubuntu1~24.04.1 [2577 kB]
+Fetched 35.1 MB in 31s (1146 kB/s)

@@ -1,0 +1,9 @@
+SOURCE_SELECTOR=UNSUPPORTED: [Errno 2] No such file or directory: '/usr/lib/modules/6.8.0-124-generic/build/include/generated/utsrelease.h'
+noble-124 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 6.8.0-124-generic, x86_64: built'}
+SOURCE_SELECTOR=UNSUPPORTED: [Errno 2] No such file or directory: '/usr/lib/modules/6.8.0-155-generic/build/include/generated/utsrelease.h'
+noble-155 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 6.8.0-155-generic, x86_64: built'}
+Traceback (most recent call last):
+  File "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms-matrix.py", line 30, in <module>
+    assert ko.is_file()
+           ^^^^^^^^^^^^
+AssertionError

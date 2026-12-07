@@ -1,0 +1,9 @@
+COMMAND=["dkms", "--dkmstree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree", "--sourcetree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/source/usr/src", "--installtree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/install", "-m", "trisense", "-v", "0.3.0~rc4", "build", "-k", "7.0.0-30-generic", "-a", "x86_64", "--kernelsourcedir", "/usr/src/linux-headers-7.0.0-30-generic", "-j", "2"]
+Sign command: /usr/bin/kmodsign
+Binary update-secureboot-policy not found, modules won't be signed
+
+Building module:
+Cleaning build area...
+'make' KDIR=/usr/src/linux-headers-7.0.0-30-generic KERNELRELEASE=7.0.0-30-generic JOBS=2.........
+Cleaning build area...
+STATUS=trisense/0.3.0~rc4, 7.0.0-30-generic, x86_64: built

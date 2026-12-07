@@ -1,0 +1,8 @@
+GETGET  https://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux-headers-5.15.0-208-generic_5.15.0-208.218_amd64.debhttps://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux-headers-5.15.0-208_5.15.0-208.218_all.deb
+
+HEADER_SHA256 linux-headers-5.15.0-208-generic_5.15.0-208.218_amd64.deb 83b569cfd5bd0c6449e343ab8c043fe870a5ada967180a22e00ff7626f119e8c
+GET https://archive.ubuntu.com/ubuntu/pool/main/l/linux-hwe-6.8/linux-hwe-6.8-headers-6.8.0-151_6.8.0-151.151~22.04.1_all.deb
+HEADER_SHA256 linux-headers-5.15.0-208_5.15.0-208.218_all.deb a728543a9e7574710aa894077e0c285b2ca6274beba54b75f75f3c4b39f8e2c0
+GET https://archive.ubuntu.com/ubuntu/pool/main/l/linux-hwe-6.8/linux-headers-6.8.0-151-generic_6.8.0-151.151~22.04.1_amd64.deb
+HEADER_SHA256 linux-hwe-6.8-headers-6.8.0-151_6.8.0-151.151~22.04.1_all.deb ac4e25472eec03983ec0a4b61453a9095329a563eef716f857603161f260625f
+HEADER_SHA256 linux-headers-6.8.0-151-generic_6.8.0-151.151~22.04.1_amd64.deb 06b4532f6c8fb8b35aa0a8af94c4aece22d9cf7215523e101415a736d53fb235

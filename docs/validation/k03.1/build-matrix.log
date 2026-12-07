@@ -1,0 +1,5 @@
+noble-124 {'build_verify': 'PASS', 'kdir': '/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-124-generic'}
+noble-155 {'build_verify': 'PASS', 'kdir': '/home/lavy/codex-p/trisense-kernel/build/k03-headers/root/usr/src/linux-headers-6.8.0-155-generic'}
+noble-70 {'build_verify': 'PASS', 'kdir': '/usr/src/linux-headers-7.0.0-30-generic'}
+jammy-515 {'build_verify': 'FAIL', 'kdir': '/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-5.15.0-208-generic'}
+jammy-68 {'build_verify': 'FAIL', 'kdir': '/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-151-generic'}

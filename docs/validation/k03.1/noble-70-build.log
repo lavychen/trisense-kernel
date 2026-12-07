@@ -1,0 +1,172 @@
+Repository: /home/lavy/codex-p/trisense-kernel
+Running kernel: 7.0.0-30-generic
+Architecture: x86_64
+PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+Build tools:
+/usr/bin/gcc
+/usr/bin/make
+/usr/bin/python3
+/usr/bin/patch
+/usr/sbin/modinfo
+/usr/bin/nm
+/usr/bin/readelf
+/usr/bin/strings
+/usr/bin/sha256sum
+/usr/bin/rg
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+GNU Make 4.3
+go version go1.22.1 linux/amd64
+
+KDIR: /usr/src/linux-headers-7.0.0-30-generic
+#define UTS_RELEASE "7.0.0-30-generic"
+#define UTS_UBUNTU_RELEASE_ABI 30
+
+Relevant target configuration:
+#define CONFIG_CRYPTO_LIB_CHACHA_ARCH 1
+#define CONFIG_MODULE_SIG_KEY_TYPE_RSA 1
+#define CONFIG_CRYPTO_LIB_AES_ARCH 1
+#define CONFIG_CRYPTO_LIB_CHACHA 1
+#define CONFIG_CRYPTO_LIB_BLAKE2B_MODULE 1
+#define CONFIG_CRYPTO_LIB_GF128MUL 1
+#define CONFIG_CRYPTO_LIB_POLY1305_RSIZE 11
+#define CONFIG_CRYPTO_LIB_SM3_MODULE 1
+#define CONFIG_CRYPTO_LIB_MLDSA_MODULE 1
+#define CONFIG_MODULES 1
+#define CONFIG_CRYPTO_LIB_SHA256 1
+#define CONFIG_CRYPTO_LIB_BLAKE2S_ARCH 1
+#define CONFIG_MODULE_SIG_HASH "sha512"
+#define CONFIG_CRYPTO_LIB_ARC4_MODULE 1
+#define CONFIG_SECURITY_LOCKDOWN_LSM 1
+#define CONFIG_CRYPTO_LIB_POLY1305_ARCH 1
+#define CONFIG_MODVERSIONS 1
+#define CONFIG_CRYPTO_LIB_SHA512 1
+#define CONFIG_CRYPTO_LIB_POLYVAL_ARCH 1
+#define CONFIG_CRYPTO_LIB_POLYVAL_MODULE 1
+#define CONFIG_CRYPTO_LIB_SHA1_ARCH 1
+#define CONFIG_LOCK_DOWN_KERNEL_FORCE_NONE 1
+#define CONFIG_CRYPTO_LIB_UTILS 1
+#define CONFIG_MODULE_SIG_SHA512 1
+#define CONFIG_CRYPTO_LIB_POLY1305_GENERIC 1
+#define CONFIG_CRYPTO_LIB_CURVE25519_MODULE 1
+#define CONFIG_CRYPTO_LIB_CHACHA20POLY1305 1
+#define CONFIG_CRYPTO_LIB_SHA512_ARCH 1
+#define CONFIG_CRYPTO_LIB_CURVE25519_ARCH 1
+#define CONFIG_MODULE_SIG 1
+#define CONFIG_MODULE_SIG_FORMAT 1
+#define CONFIG_CRYPTO_LIB_SHA1 1
+#define CONFIG_CRYPTO_LIB_DES_MODULE 1
+#define CONFIG_CRYPTO_LIB_POLY1305 1
+#define CONFIG_CRYPTO_LIB_NH_ARCH 1
+#define CONFIG_MODULE_SIG_ALL 1
+#define CONFIG_DST_CACHE 1
+#define CONFIG_CRYPTO_LIB_MD5 1
+#define CONFIG_CRYPTO_LIB_SHA3 1
+#define CONFIG_CRYPTO_LIB_AESGCM 1
+#define CONFIG_CRYPTO_LIB_SHA256_ARCH 1
+#define CONFIG_CRYPTO_LIB_CURVE25519_GENERIC 1
+#define CONFIG_MODULE_SIG_KEY "certs/signing_key.pem"
+#define CONFIG_CRYPTO_LIB_NH_MODULE 1
+#define CONFIG_CRYPTO_LIB_AES 1
+
+Privileges (no elevation attempted):
+uid=1000(lavy) gid=1000(lavy) groups=1000(lavy),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),114(lpadmin),984(docker)
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+Seccomp:	0
+Seccomp_filters:	0
+modules_disabled: 0
+lockdown: [none] integrity confidentiality
+Secure Boot: EFI interface absent; firmware state unavailable (legacy boot observed)
+Virtualization: vmware
+Container: none
+
+Native WireGuard metadata for running kernel (read only):
+/lib/modules/7.0.0-30-generic/kernel/drivers/net/wireguard/wireguard.ko.zst
+udp_tunnel,ip6_udp_tunnel,libcurve25519
+Native WireGuard: not loaded
+CAP_SYS_MODULE: False
+CAP_NET_ADMIN: False
+Runtime acceptance: BLOCKED (required effective capabilities absent)
+Preflight: PASS (build prerequisites only; no module/network changes)
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+SOURCE_SELECTOR=PASS {"id": "noble-70", "kernel_release": "7.0.0-30-generic", "manifest": "kernel/baselines/noble-70/SOURCES.sha256", "patch": "kernel/patches/0002-trisense-7.0-identity-and-external-build.patch", "provenance": "kernel/baselines/noble-70/UPSTREAM_VERSION.json", "source_package": "linux-hwe-7.0", "source_version": "7.0.0-30.30~24.04.1", "ubuntu_series": "noble", "upstream": "kernel/baselines/noble-70/upstream"}
+make -C "/usr/src/linux-headers-7.0.0-30-generic" M="/home/lavy/codex-p/trisense-kernel/build/module" -j2 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-30-generic'
+make[2]: 进入目录“/home/lavy/codex-p/trisense-kernel/build/module”
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+warning: pahole version differs from the one used to build the kernel
+  The kernel was built with: 125
+  You are using:             0
+  CC [M]  main.o
+  CC [M]  noise.o
+  CC [M]  device.o
+  CC [M]  peer.o
+  CC [M]  timers.o
+  CC [M]  queueing.o
+  CC [M]  send.o
+  CC [M]  receive.o
+  CC [M]  socket.o
+  CC [M]  peerlookup.o
+  CC [M]  allowedips.o
+  CC [M]  ratelimiter.o
+allowedips.c: In function ‘root_free_rcu’:
+allowedips.c:67:1: warning: the frame size of 1048 bytes is larger than 1024 bytes [-Wframe-larger-than=]
+   67 | }
+      | ^
+allowedips.c: In function ‘root_remove_peer_lists’:
+allowedips.c:80:1: warning: the frame size of 1048 bytes is larger than 1024 bytes [-Wframe-larger-than=]
+   80 | }
+      | ^
+  CC [M]  cookie.o
+  CC [M]  netlink.o
+  CC [M]  generated/netlink.o
+  LD [M]  trisense.o
+  MODPOST Module.symvers
+  CC [M]  trisense.mod.o
+  CC [M]  .module-common.o
+  LD [M]  trisense.ko
+  BTF [M] trisense.ko
+Skipping BTF generation for trisense.ko due to unavailability of vmlinux
+make[2]: 离开目录“/home/lavy/codex-p/trisense-kernel/build/module”
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-30-generic'
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+PASS: 37 pristine source/license files match SHA256 manifest
+PASS: applied patch matches build sources; all other upstream files unchanged
+PASS: full vermagic matches native WireGuard for target kernel
+PASS: real ELF trisense.ko; 194 imported symbols exported by target
+MODULE_NAME=trisense
+RTNL_LINK_TYPE=trisense
+NETLINK_FAMILY=trisense
+VERMAGIC=7.0.0-30-generic SMP preempt mod_unload modversions
+DEPENDENCIES=udp_tunnel,ip6_udp_tunnel,libcurve25519
+MODULE_LOAD_STATUS=BLOCKED / NOT RUN (static verification only)
+NATIVE_COEXISTENCE=BLOCKED / NOT RUN (requires runtime acceptance)
+Static acceptance: PASS

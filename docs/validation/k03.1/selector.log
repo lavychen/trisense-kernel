@@ -1,0 +1,11 @@
+SELECTOR_ACCEPT=PASS 7.0.0-30-generic => noble-70
+SELECTOR_RELEASE_MISMATCH=PASS DKMS target 7.0.0-30-generic-mismatch differs from Headers 7.0.0-30-generic
+SELECTOR_ACCEPT=PASS 6.8.0-124-generic => noble-124
+SELECTOR_RELEASE_MISMATCH=PASS DKMS target 6.8.0-124-generic-mismatch differs from Headers 6.8.0-124-generic
+SELECTOR_ACCEPT=PASS 6.8.0-155-generic => noble-155
+SELECTOR_RELEASE_MISMATCH=PASS DKMS target 6.8.0-155-generic-mismatch differs from Headers 6.8.0-155-generic
+SELECTOR_ACCEPT=PASS 5.15.0-208-generic => jammy-515
+SELECTOR_RELEASE_MISMATCH=PASS DKMS target 5.15.0-208-generic-mismatch differs from Headers 5.15.0-208-generic
+SELECTOR_ACCEPT=PASS 6.8.0-151-generic => jammy-68
+SELECTOR_RELEASE_MISMATCH=PASS DKMS target 6.8.0-151-generic-mismatch differs from Headers 6.8.0-151-generic
+SELECTOR_REJECT=PASS unsupported Ubuntu ABI/source version: 7.0.0-44-generic (7.0.0-44.44~24.04.1); no verified snapshot; no nearest-ABI or native WireGuard fallback

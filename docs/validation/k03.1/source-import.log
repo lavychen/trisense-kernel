@@ -1,0 +1,30 @@
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/send.c
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/device.h
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/noise.c
+patching file drivers/net/wireguard/queueing.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/ratelimiter.c
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/selftest/allowedips.c
+patching file drivers/net/wireguard/selftest/ratelimiter.c
+patching file drivers/net/wireguard/send.c
+patching file drivers/net/wireguard/socket.c
+patching file drivers/net/wireguard/timers.c
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/noise.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/send.c
+IMPORT_PASS noble-124 6.8.0-124-generic 35 97d6d07ae111bd2656537f792bae578399e75c7a
+IMPORT_PASS jammy-515 5.15.0-208-generic 35 e0fc2dd84047c26bdbd2ebf50772aac2ab38bd79
+IMPORT_PASS jammy-68 6.8.0-151-generic 35 6545870c85a076e2113079d64f31b8737e058341
