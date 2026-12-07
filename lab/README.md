@@ -141,3 +141,12 @@ CPU 为双机整机观察值（包括背景活动），不能视作模块独占�
 Namespace、进程及密钥，核对宿主地址/全路由、原模块集合和内核日志。
 随后用既有卸载入口 purge A 本轮 rc4、移除本轮新增依赖，保留 B 正式 rc4。
 不能直接删除状态目录代替清理。真实记录与限制见 `docs/K04_RESULTS.md`。
+
+## K05 TRISENSE + GRE + OVS 两机原型
+
+本轮用户单独授权的 K05 入口位于 [ovs-gre/README.md](ovs-gre/README.md)。
+使用正式 rc4、Linux GRETAP 和 Ubuntu 官方 OVS Kernel Datapath；独立 Namespace、
+私有 OVS 数据库及实验资源，不由 Make 调用，不修改 Proj 或冻结的数据面/SDK/CLI。
+覆盖共享 Access、多 Peer/重叠租户、认证拒绝及撤销、真实跨设备 Backbone、
+1/4/8 Peer TCP、一组受控 UDP 和实际 MTU，并清理恢复。
+完整架构与实测结果见 `docs/K05_ARCHITECTURE.md`、`docs/K05_RESULTS.md`。
