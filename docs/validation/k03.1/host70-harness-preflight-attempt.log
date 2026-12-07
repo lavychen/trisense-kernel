@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/lavy/codex-p/trisense-kernel/build/k03.1/runtime-root/lab/k03_1-runtime.py", line 19, in <module>
+    spec.loader.exec_module(k03)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/lavy/codex-p/trisense-kernel/build/k03.1/runtime-root/lab/k03-runtime.py", line 28, in <module>
+    OLD, NEW = '0.3.0~rc2', (ROOT / 'VERSION').read_text().strip()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/lavy/codex-p/trisense-kernel/build/k03.1/runtime-root/VERSION'

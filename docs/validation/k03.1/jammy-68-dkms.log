@@ -1,0 +1,14 @@
+COMMAND=["dkms", "--dkmstree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree", "--sourcetree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/source/usr/src", "--installtree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/install", "-m", "trisense", "-v", "0.3.0~rc4", "build", "-k", "6.8.0-151-generic", "-a", "x86_64", "--kernelsourcedir", "/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-151-generic", "-j", "2"]
+Sign command: /usr/bin/kmodsign
+Binary update-secureboot-policy not found, modules won't be signed
+
+Building module:
+Cleaning build area...
+'make' KDIR=/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-151-generic KERNELRELEASE=6.8.0-151-generic JOBS=2.........
+Cleaning build area...
+STATUS=trisense/0.3.0~rc4, 6.8.0-151-generic, x86_64: built
+name=trisense
+alias=net-pf-16-proto-16-family-trisense
+rtnl-link-trisense
+vermagic=6.8.0-151-generic SMP preempt mod_unload modversions
+EXPORTED_IMPORTS=PASS 189

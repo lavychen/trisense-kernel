@@ -1,0 +1,12 @@
+Sign command: /usr/bin/kmodsign
+Binary update-secureboot-policy not found, modules won't be signed
+SOURCE_SELECTOR=UNSUPPORTED: unsupported Ubuntu ABI/source version: 7.0.0-44-generic (7.0.0-44.44~24.04.1); no verified snapshot; no nearest-ABI or native WireGuard fallback
+Error! The /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/7.0.0-44-generic/x86_64/dkms.conf for module trisense includes a BUILD_EXCLUSIVE directive which does not match this kernel/arch/config.
+This indicates that it should not be built.
+EXIT=77
+trisense/0.3.0~rc4, 5.15.0-208-generic, x86_64: built
+trisense/0.3.0~rc4, 6.8.0-124-generic, x86_64: built
+trisense/0.3.0~rc4, 6.8.0-151-generic, x86_64: built
+trisense/0.3.0~rc4, 6.8.0-155-generic, x86_64: built
+trisense/0.3.0~rc4, 7.0.0-30-generic, x86_64: built
+

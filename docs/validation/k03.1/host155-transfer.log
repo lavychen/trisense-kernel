@@ -1,0 +1,14 @@
+BUILD_INFO_0.3.0~rc4.json: OK
+packaging/README.md: OK
+packaging/lifecycle.py: OK
+packaging/package_guard.py: OK
+scripts/install.sh: OK
+scripts/uninstall.sh: OK
+trisense-kernel-dkms_0.3.0~rc4_all.deb: OK
+trisense-tools_0.3.0~rc4_amd64.deb: OK
+Package: trisense-kernel-dkms
+Version: 0.3.0~rc4
+Architecture: all
+Package: trisense-tools
+Version: 0.3.0~rc4
+Architecture: amd64

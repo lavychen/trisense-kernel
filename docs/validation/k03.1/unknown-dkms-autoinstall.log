@@ -1,0 +1,14 @@
+COMMAND=["sudo", "-n", "dkms", "--dkmstree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree", "--sourcetree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/source/usr/src", "--installtree", "/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/install", "-m", "trisense", "-v", "0.3.0~rc4", "autoinstall", "-k", "7.0.0-44-generic", "-a", "x86_64", "--kernelsourcedir", "/usr/src/linux-headers-7.0.0-44-generic", "-j", "2"]
+SOURCE_SELECTOR=UNSUPPORTED: DKMS target 5.15.0-208-generic differs from Headers 7.0.0-44-generic
+SOURCE_SELECTOR=UNSUPPORTED: DKMS target 6.8.0-124-generic differs from Headers 7.0.0-44-generic
+SOURCE_SELECTOR=UNSUPPORTED: DKMS target 6.8.0-151-generic differs from Headers 7.0.0-44-generic
+SOURCE_SELECTOR=UNSUPPORTED: DKMS target 6.8.0-155-generic differs from Headers 7.0.0-44-generic
+SOURCE_SELECTOR=UNSUPPORTED: DKMS target 7.0.0-30-generic differs from Headers 7.0.0-44-generic
+SOURCE_SELECTOR=UNSUPPORTED: unsupported Ubuntu ABI/source version: 7.0.0-44-generic (7.0.0-44.44~24.04.1); no verified snapshot; no nearest-ABI or native WireGuard fallback
+Sign command: /usr/bin/kmodsign
+Binary update-secureboot-policy not found, modules won't be signed
+Error! The /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/7.0.0-44-generic/x86_64/dkms.conf for module trisense includes a BUILD_EXCLUSIVE directive which does not match this kernel/arch/config.
+This indicates that it should not be built.
+dkms autoinstall on 7.0.0-44-generic/x86_64 was skipped for trisense
+EXIT=0
+EXISTING_FIVE_BUILDS_UNCHANGED=PASS; UNKNOWN_MODULE_ABSENT=PASS

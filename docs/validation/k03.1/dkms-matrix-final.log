@@ -1,0 +1,6 @@
+Creating symlink /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/source -> /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/source/usr/src/trisense-0.3.0~rc4
+noble-124 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 6.8.0-124-generic, x86_64: built'}
+noble-155 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 6.8.0-155-generic, x86_64: built'}
+noble-70 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 7.0.0-30-generic, x86_64: built'}
+jammy-515 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 5.15.0-208-generic, x86_64: built'}
+jammy-68 {'returncode': 0, 'status': 'trisense/0.3.0~rc4, 6.8.0-151-generic, x86_64: built'}

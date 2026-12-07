@@ -1,5 +1,5 @@
 DKMS make.log for trisense-0.3.0~rc4 for kernel 7.0.0-30-generic (x86_64)
-Mon Dec  7 12:12:05 CST 2026
+Mon Dec  7 12:14:19 CST 2026
 patching file Makefile
 patching file main.c
 patching file include/uapi/linux/wireguard.h
@@ -28,7 +28,6 @@ warning: pahole version differs from the one used to build the kernel
   CC [M]  peerlookup.o
   CC [M]  allowedips.o
   CC [M]  ratelimiter.o
-  CC [M]  cookie.o
 allowedips.c: In function ‘root_free_rcu’:
 allowedips.c:67:1: warning: the frame size of 1048 bytes is larger than 1024 bytes [-Wframe-larger-than=]
    67 | }
@@ -37,6 +36,7 @@ allowedips.c: In function ‘root_remove_peer_lists’:
 allowedips.c:80:1: warning: the frame size of 1048 bytes is larger than 1024 bytes [-Wframe-larger-than=]
    80 | }
       | ^
+  CC [M]  cookie.o
   CC [M]  netlink.o
   CC [M]  generated/netlink.o
   LD [M]  trisense.o

@@ -1,0 +1,43 @@
+DKMS make.log for trisense-0.3.0~rc4 for kernel 6.8.0-151-generic (x86_64)
+Mon Dec  7 12:15:02 CST 2026
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+SOURCE_SELECTOR=PASS {"id": "jammy-68", "kernel_release": "6.8.0-151-generic", "manifest": "kernel/baselines/jammy-68/SOURCES.sha256", "patch": "kernel/patches/0001-trisense-identity-and-external-build.patch", "provenance": "kernel/baselines/jammy-68/UPSTREAM_VERSION.json", "source_package": "linux-hwe-6.8", "source_version": "6.8.0-151.151~22.04.1", "ubuntu_series": "jammy", "upstream": "kernel/baselines/jammy-68/upstream"}
+make -C "/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-151-generic" M="/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module" -j2 modules
+make[1]: Entering directory '/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-151-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0
+  You are using:           gcc-12 (Ubuntu 12.4.0-2ubuntu1~24.04.1) 12.4.0
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/main.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/noise.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/device.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/peer.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/timers.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/queueing.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/send.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/receive.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/socket.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/peerlookup.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/allowedips.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/ratelimiter.o
+/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/allowedips.c: In function ‘root_remove_peer_lists’:
+/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/allowedips.c:80:1: warning: the frame size of 1040 bytes is larger than 1024 bytes [-Wframe-larger-than=]
+   80 | }
+      | ^
+/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/allowedips.c: In function ‘root_free_rcu’:
+/home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/allowedips.c:67:1: warning: the frame size of 1040 bytes is larger than 1024 bytes [-Wframe-larger-than=]
+   67 | }
+      | ^
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/cookie.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/netlink.o
+  LD [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/trisense.o
+  MODPOST /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/Module.symvers
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/trisense.mod.o
+  LD [M]  /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/trisense.ko
+  BTF [M] /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/trisense.ko
+Skipping BTF generation for /home/lavy/codex-p/trisense-kernel/build/k03.1/dkms/tree/trisense/0.3.0~rc4/build/build/module/trisense.ko due to unavailability of vmlinux
+make[1]: Leaving directory '/home/lavy/codex-p/trisense-kernel/build/k03.1/headers/root/usr/src/linux-headers-6.8.0-151-generic'

@@ -1,0 +1,6 @@
+REAL_HEADERS=7.0.0-30-generic EXIT=0
+{"id": "noble-70", "kernel_release": "7.0.0-30-generic", "manifest": "kernel/baselines/noble-70/SOURCES.sha256", "patch": "kernel/patches/0002-trisense-7.0-identity-and-external-build.patch", "provenance": "kernel/baselines/noble-70/UPSTREAM_VERSION.json", "source_package": "linux-hwe-7.0", "source_version": "7.0.0-30.30~24.04.1", "ubuntu_series": "noble", "upstream": "kernel/baselines/noble-70/upstream"}
+
+REAL_HEADERS=7.0.0-44-generic EXIT=1
+SOURCE_SELECTOR=UNSUPPORTED: unsupported Ubuntu ABI/source version: 7.0.0-44-generic (7.0.0-44.44~24.04.1); no verified snapshot; no nearest-ABI or native WireGuard fallback
+

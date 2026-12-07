@@ -1,5 +1,5 @@
 DKMS make.log for trisense-0.3.0~rc4 for kernel 6.8.0-155-generic (x86_64)
-Mon Dec  7 12:11:44 CST 2026
+Mon Dec  7 12:14:00 CST 2026
 patching file Makefile
 patching file main.c
 patching file include/uapi/linux/wireguard.h

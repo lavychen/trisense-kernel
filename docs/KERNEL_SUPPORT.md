@@ -7,13 +7,13 @@ Ubuntu CONFIG_VERSION_SIGNATURE、架构配置及 Headers changelog 源码包/�
 DKMS 传入 release 必须与目标 Headers 一致。离线构建需要保留 Headers 的
 `/usr/share/doc/linux-headers-<release>/changelog.Debian.gz`；删除该来源记录会明确拒绝构建。
 
-| 支持目标 | 固定的验证源码基线 | 官方源码包版本 | ABI | 实际结果 |
-| --- | --- | --- | --- | --- |
-| Jammy 22.04 / 5.15 GA | Ubuntu-5.15.0-208.218 | linux 5.15.0-208.218 | 208 generic | 见 K03_1_RESULTS |
-| Jammy 22.04 / 6.8 HWE | Ubuntu-hwe-6.8-6.8.0-151.151_22.04.1 | linux-hwe-6.8 6.8.0-151.151~22.04.1 | 151 generic | 见 K03_1_RESULTS |
-| Noble 24.04 / 6.8 GA | Ubuntu-6.8.0-124.124 | linux 6.8.0-124.124 | 124 generic | 见 K03_1_RESULTS |
-| Noble 24.04 / 6.8 GA | Ubuntu-6.8.0-155.155 | linux 6.8.0-155.155 | 155 generic | 见 K03_1_RESULTS |
-| Noble 24.04 / 7.0 HWE | Ubuntu-hwe-7.0-7.0.0-30.30_24.04.1 | linux-hwe-7.0 7.0.0-30.30~24.04.1 | 30 generic | 见 K03_1_RESULTS |
+| 支持目标 | 固定官方源码 Tag | ABI | 构建 | 独立 DEB 源码 DKMS | 本轮运行 |
+| --- | --- | --- | --- | --- | --- |
+| Jammy 22.04 / 5.15 GA | Ubuntu-5.15.0-208.218 | 208 generic | BUILD_PASS | DKMS_PASS | NOT_TESTED：无 Jammy 运行环境 |
+| Jammy 22.04 / 6.8 HWE | Ubuntu-hwe-6.8-6.8.0-151.151_22.04.1 | 151 generic | BUILD_PASS | DKMS_PASS | NOT_TESTED：无 Jammy 运行环境 |
+| Noble 24.04 / 6.8 GA | Ubuntu-6.8.0-124.124 | 124 generic | BUILD_PASS | DKMS_PASS | NOT_TESTED：未授权切换/重启 |
+| Noble 24.04 / 6.8 GA | Ubuntu-6.8.0-155.155 | 155 generic | BUILD_PASS | DKMS_PASS | RUNTIME_PASS：真实 rc3→rc4 |
+| Noble 24.04 / 7.0 HWE | Ubuntu-hwe-7.0-7.0.0-30.30_24.04.1 | 30 generic | BUILD_PASS | DKMS_PASS | RUNTIME_PASS：最小通信 |
 
 BUILD_PASS 表示用对应真实 Headers 完成 Kbuild、模块名/aliases/vermagic、导入符号
 和补丁范围检查；DKMS_PASS 表示从最终 DEB 解包的独立源码实际 DKMS add/build 成功。
