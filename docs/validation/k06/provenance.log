@@ -1,0 +1,61 @@
+gpgv: Signature made Mon Dec  7 12:48:18 2026 CST
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+SIGNED_INDEX=PASS noble-updates sha256=4b3ccb356f15e91b7844b0fd0a2377c341de9ed466cef5f22b3d398f9964aa9e url=https://archive.ubuntu.com/ubuntu/dists/noble-updates/
+gpgv: Signature made Mon Dec  7 12:53:31 2026 CST
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+SIGNED_INDEX=PASS jammy-updates sha256=8332c8b19a9fe3304ebdce71e16c5464c1d4e59dd2b3b922b25c7051f0a6b53e url=https://archive.ubuntu.com/ubuntu/dists/jammy-updates/
+gpgv: Signature made Mon Dec  7 12:54:11 2026 CST
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+SIGNED_INDEX=PASS jammy-proposed sha256=ae956954e7a85ede11ce6f6c3834d1fd94d549b6f2c6d7508004c046ad42934f url=https://archive.ubuntu.com/ubuntu/dists/jammy-proposed/
+gpgv: Signature made Mon Jun  1 16:11:44 2026 CST
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+SIGNED_INDEX=PASS noble-20260601 sha256=e85f03f7c8d3086f2d6097308d61c48eca693a09c2cee1772a3e7aa2c1cc9112 url=https://snapshot.ubuntu.com/ubuntu/20260601T120000Z/dists/noble-updates/
+gpgv: Signature made Tue Aug 25 14:33:49 2026 CST
+gpgv:                using RSA key F6ECB3762474EDA9D21B7022871920D1991BC93C
+gpgv: Good signature from "Ubuntu Archive Automatic Signing Key (2018) <ftpmaster@ubuntu.com>"
+SIGNED_INDEX=PASS noble-20260825 sha256=37742ba9af0ef6c776bc363cb61be24d03cbaa3d655b1757aae9ee8628f7919d url=https://snapshot.ubuntu.com/ubuntu/20260825T120000Z/dists/noble-updates/
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/send.c
+SOURCE_PROVENANCE=PASS {"id": "noble-124", "source_package": "linux", "source_version": "6.8.0-124.124", "index": "noble-20260601", "index_url": "https://snapshot.ubuntu.com/ubuntu/20260601T120000Z/dists/noble-updates/", "archives": "AUTHENTICATED_SHA256_PASS", "reconstructed_files": 35, "pristine_bytes": "PASS", "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"}
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/noise.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/send.c
+SOURCE_PROVENANCE=PASS {"id": "noble-155", "source_package": "linux", "source_version": "6.8.0-155.155", "index": "noble-updates", "index_url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/", "archives": "AUTHENTICATED_SHA256_PASS", "reconstructed_files": 35, "pristine_bytes": "PASS", "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"}
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/send.c
+SOURCE_PROVENANCE=PASS {"id": "noble-70", "source_package": "linux-hwe-7.0", "source_version": "7.0.0-30.30~24.04.1", "index": "noble-20260825", "index_url": "https://snapshot.ubuntu.com/ubuntu/20260825T120000Z/dists/noble-updates/", "archives": "AUTHENTICATED_SHA256_PASS", "reconstructed_files": 37, "pristine_bytes": "PASS", "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"}
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/device.h
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/noise.c
+patching file drivers/net/wireguard/queueing.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/ratelimiter.c
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/selftest/allowedips.c
+patching file drivers/net/wireguard/selftest/ratelimiter.c
+patching file drivers/net/wireguard/send.c
+patching file drivers/net/wireguard/socket.c
+patching file drivers/net/wireguard/timers.c
+SOURCE_PROVENANCE=PASS {"id": "jammy-515", "source_package": "linux", "source_version": "5.15.0-208.218", "index": "jammy-updates", "index_url": "https://archive.ubuntu.com/ubuntu/dists/jammy-updates/", "archives": "AUTHENTICATED_SHA256_PASS", "reconstructed_files": 35, "pristine_bytes": "PASS", "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"}
+patching file drivers/net/wireguard/allowedips.c
+patching file drivers/net/wireguard/device.c
+patching file drivers/net/wireguard/netlink.c
+patching file drivers/net/wireguard/noise.c
+patching file drivers/net/wireguard/queueing.h
+patching file drivers/net/wireguard/receive.c
+patching file drivers/net/wireguard/send.c
+SOURCE_PROVENANCE=PASS {"id": "jammy-68", "source_package": "linux-hwe-6.8", "source_version": "6.8.0-151.151~22.04.1", "index": "jammy-proposed", "index_url": "https://archive.ubuntu.com/ubuntu/dists/jammy-proposed/", "archives": "AUTHENTICATED_SHA256_PASS", "reconstructed_files": 35, "pristine_bytes": "PASS", "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"}

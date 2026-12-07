@@ -21,8 +21,8 @@ def run(*args, **kwargs):
 def main():
     kind = sys.argv[1]
     version = os.environ.get('PACKAGE_VERSION', (ROOT / 'VERSION').read_text().strip())
-    if not re.fullmatch(r'0\.[0-9]+\.[0-9]+~rc[0-9]+', version):
-        raise SystemExit('development version must be 0.x.y~rcN')
+    if not re.fullmatch(r'(?:0\.[0-9]+\.[0-9]+|1\.0\.0)~rc[0-9]+', version):
+        raise SystemExit('candidate version must be 0.x.y~rcN or 1.0.0~rcN')
     jobs = os.environ.get('JOBS', '2')
     if jobs not in ('1', '2', '3', '4'):
         raise SystemExit('JOBS must be 1..4')
@@ -40,7 +40,7 @@ def main():
     for name in ('kernel', 'scripts', 'packaging', 'sdk', 'cmd', 'docs'):
         shutil.copytree(ROOT / name, source / name,
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc', 'validation'))
-    for name in ('COPYING', 'UPSTREAM_VERSION', 'go.mod', 'go.sum', 'README.md'):
+    for name in ('COPYING', 'UPSTREAM_VERSION', 'go.mod', 'go.sum', 'README.md', 'Makefile', 'CHANGELOG.md'):
         shutil.copy2(ROOT / name, source / name)
     shutil.copytree(ROOT / 'packaging/debian', source / 'debian')
     selector = (ROOT / 'scripts/source_selector.py').read_text()
@@ -55,7 +55,8 @@ def main():
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT))
     (source / 'GIT_COMMIT').write_text(commit + ('+dirty' if dirty else '') + '\n')
-    info = {'package_version': version, 'git_commit': commit, 'git_dirty': dirty,
+    info = {'product_version': version.replace('~', '-'),
+            'package_version': version, 'git_commit': commit, 'git_dirty': dirty,
             'kernel_module_version': '1.0.0 (frozen upstream WIREGUARD_VERSION)',
             'upstream_commit': json.loads((ROOT / 'UPSTREAM_VERSION').read_text())['commit'],
             'build_time_utc': datetime.now(timezone.utc).isoformat(),
@@ -67,7 +68,7 @@ def main():
     (source / 'BUILD_INFO.json').write_text(json.dumps(info, indent=2) + '\n')
     (source / 'debian/changelog').write_text(
         f'trisense-kernel ({version}) noble; urgency=medium\n\n'
-        '  * K03.1: exact official Ubuntu source selector, unified DKMS, frozen SDK/CLI.\n\n'
+        '  * Release candidate packaging; exact source selector and SDK/CLI unchanged.\n\n'
         ' -- TRISENSE Kernel Access maintainers <trisense@localhost>  Mon, 07 Dec 2026 00:00:00 +0800\n')
     (source / 'debian/rules').chmod(0o755)
     env = dict(os.environ, JOBS=jobs, GOMAXPROCS=jobs, DEB_BUILD_OPTIONS=f'parallel={jobs}',

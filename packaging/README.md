@@ -1,9 +1,10 @@
-# K03 软件包交付
+# V1.0 Release Candidate 软件包交付（K06）
 
-rc4 交付多个固定的 Ubuntu 官方源码快照，通过目标 Headers 和精确 ABI 清单选择。
+1.0.0~rc1 延续 rc4 的多个固定 Ubuntu 官方源码快照，通过目标 Headers 和精确 ABI 清单选择。
 支持目标、BUILD/DKMS/RUNTIME 的区别及未知内核处理见 `docs/KERNEL_SUPPORT.md`；
 实际证据见 `docs/K03_1_RESULTS.md`。K03 rc3 的完整历史通过记录不变。
-这是 `0.3.0~rcN` 开发候选包，不是 V1.0 或生产部署声明。
+产品版本 `1.0.0-rc1`，Debian/DKMS/CLI 版本 `1.0.0~rc1`，本地 Tag `v1.0.0-rc1`。
+仍为候选版本，不是全部 ABI 生产认证或生产部署声明。
 
 ## 构建
 
@@ -14,6 +15,7 @@ rc4 交付多个固定的 Ubuntu 官方源码快照，通过目标 Headers 和�
 sudo apt-get install --no-install-recommends debhelper dh-dkms dkms mokutil
 make package
 make verify-package
+make release         # 从干净提交及对应 DEB 生成独立交付目录
 make package-kernel  # all 源码包，不需要 Go
 make package-tools   # amd64 CLI
 ```
@@ -26,11 +28,11 @@ SHA256 只保证完整性，交付文件须通过可信渠道获取。
 `VERSION` 为默认唯一版本来源。升级验收可显式使用
 `make package PACKAGE_VERSION=0.3.0~rc2` 构建旧候选；源包 VERSION、DKMS、
 Debian、CLI、BUILD_INFO 同步采用覆盖值。经用户授权采用 6.8 官方源码，保留上游模块版本 `1.0.0`，
-不是产品 V1.0；映射见 BUILD_INFO、Git Commit、来源清单。同源码候选的内核
+仅为冻结上游标识，不用于判断产品版本；映射见 BUILD_INFO、Git Commit、来源清单。同源码候选的内核
 srcversion 可以相同，不人为改动核心制造版本差异。K01 7.0 来源已按原 manifest 恢复为独立快照，
 其运行 PASS 不适用于新 6.8 源码。已有 rc2 旧候选保留原始构建记录，
-不得临时改版本制造旧包或将同版本重装视为升级。SDK 继续通过固定 K02 Commit
-`46906590083ae2998fb106543f548a769fe4edf5` 提供，不另发 DEB。
+不得临时改版本制造旧包或将同版本重装视为升级。SDK 实现继续保持 K02 Commit
+`46906590083ae2998fb106543f548a769fe4edf5` 不变，随候选交付独立源码归档，不另发 DEB。
 
 ## 安装
 
@@ -38,8 +40,8 @@ srcversion 可以相同，不人为改动核心制造版本差异。K01 7.0 来�
 
 ```sh
 sudo env NEEDRESTART_MODE=l apt-get install --no-install-recommends dkms build-essential python3 patch kmod iproute2 util-linux mokutil linux-headers-$(uname -r)
-sudo scripts/install.sh build/packages --version 0.3.0~rc4
-# 独立交付目录中：sudo scripts/install.sh . --version 0.3.0~rc4
+sudo scripts/install.sh build/packages --version 1.0.0~rc1
+# 独立交付目录中：sudo scripts/install.sh . --version 1.0.0~rc1
 ```
 
 依赖安装使用 `NEEDRESTART_MODE=l` 只列出待重启服务，避免 needrestart 自动重启
@@ -117,5 +119,48 @@ Secure Boot 与长期稳定性为 NOT_TESTED。
 
 全部固定模块原始源码、最小补丁、清单、manifest、Ubuntu 来源、GPLv2 与 syscall exception
 安装于 `/usr/src/trisense-<version>/`；tools 附 wgctrl-go MIT、SDK/CLI 和 Go 依赖许可。
-Ubuntu 源码归档 SHA256 已核对，最终来源范围与正式发布前要求见仓库
-`docs/UPSTREAM.md` 和 `docs/K03_RESULTS.md`。
+Ubuntu 源码归档 SHA256 已核对，最终来源范围与认证结果见仓库
+`docs/UPSTREAM.md`、`docs/validation/k06/provenance/RESULTS.json`；历史 DSC 限制不从旧记录删除。
+上传者 DSC 签名未单独验签；五基线以系统可信 Ubuntu Archive keyring 验证 InRelease，
+再认证 Sources.xz、归档/DSC SHA256 及逐字重建的导入范围。Jammy 151 来自 proposed，
+不将其描述为 updates/security 正式支持。
+
+
+## K06 独立交付
+
+`make package && make verify-package && make release` 复用原构建与 debhelper，
+从干净 Git 提交生成 `build/release/1.0.0-rc1/`。保留 `build/packages/` 的 rc4 及旧包，
+不改变其 SHA256。独立交付包含两种统一 DEB、单独 `trisense-ctl`、Go SDK tar.gz、
+对应源码 tar.gz、BUILD_INFO、SHA256SUMS、安装器、Release Notes、支持矩阵和集成指南。
+无需安装时克隆 Git/下载上游；DEB 内含五快照、来源清单、GPLv2 和最小命名补丁，
+DKMS 依据真实目标 Headers 离线选择。APT 依赖和匹配 Headers 需预先具备或通过正常仓库取得。
+不按每个 ABI 生成独立产品包。
+
+```sh
+cd /path/to/1.0.0-rc1
+sha256sum -c SHA256SUMS
+sudo env NEEDRESTART_MODE=l scripts/install.sh . --version 1.0.0~rc1
+/usr/bin/trisense-ctl version
+dkms status -m trisense
+modinfo -n trisense
+# 已确认无业务接口后，维护窗口内显式重载；升级器本身不重载：
+sudo modprobe -r trisense
+sudo modprobe trisense
+```
+
+K06 155 的实际升级和最终模块来源证据见 `docs/K06_RESULTS.md`。
+7.0 与其他 ABI 延续 rc4 的历史证据，未冒报为新包逐 ABI 运行通过。
+对应源码含构建/安装脚本、SDK/CLI、固定 Go vendor 依赖及原始版权；
+用同一可信交付渠道同时提供给二进制接收方，不能只发闭源 CLI 或缺源码的模块。
+模块 GPL-2.0 和 UAPI syscall exception、SDK/CLI/wgctrl MIT、Go 及依赖原始许可证均保留。
+构建需匹配工具链、Headers 和常规构建依赖；源码归档的 Go vendor 可供离线 userspace 构建。
+SHA256SUMS 是完整性清单，不是签名，不替代可信交付渠道；未推送远端 Tag 或公开 Release。
+
+对应源码独立重建 CLI（解压到源码根目录，固定 vendor，无需 Git）：
+
+```sh
+GOMAXPROCS=2 CGO_ENABLED=0 go build -mod=vendor -p 2 -trimpath -buildvcs=false \
+  -ldflags "-s -w -X main.version=$(cat VERSION) -X main.commit=$(cat GIT_COMMIT)" \
+  -o trisense-ctl ./cmd/trisense-ctl
+# 模块仍通过 make build KDIR=<对应精确 Headers>；不会安装/加载。
+```

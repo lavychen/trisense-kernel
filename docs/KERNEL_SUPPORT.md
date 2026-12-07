@@ -1,4 +1,4 @@
-# Ubuntu 内核交付与支持策略（K03.1）
+# Ubuntu 内核交付与支持策略（K06 RC，沿用 K03.1）
 
 范围仅 Ubuntu 22.04 / 24.04、x86_64、generic。源码选择清单是
 [`kernel/baselines.json`](../kernel/baselines.json)，只接受列出的精确 Kernel Release、
@@ -7,7 +7,7 @@ Ubuntu CONFIG_VERSION_SIGNATURE、架构配置及 Headers changelog 源码包/�
 DKMS 传入 release 必须与目标 Headers 一致。离线构建需要保留 Headers 的
 `/usr/share/doc/linux-headers-<release>/changelog.Debian.gz`；删除该来源记录会明确拒绝构建。
 
-| 支持目标 | 固定官方源码 Tag | ABI | 构建 | 独立 DEB 源码 DKMS | 本轮运行 |
+| 支持目标 | 固定官方源码 Tag | ABI | 构建 | 独立 DEB 源码 DKMS | 历史 rc4 运行 |
 | --- | --- | --- | --- | --- | --- |
 | Jammy 22.04 / 5.15 GA | Ubuntu-5.15.0-208.218 | 208 generic | BUILD_PASS | DKMS_PASS | NOT_TESTED：无 Jammy 运行环境 |
 | Jammy 22.04 / 6.8 HWE | Ubuntu-hwe-6.8-6.8.0-151.151_22.04.1 | 151 generic | BUILD_PASS | DKMS_PASS | NOT_TESTED：无 Jammy 运行环境 |
@@ -46,3 +46,20 @@ rc4 的 preinst 也核对当前内核；rc4 的 prerm 在未来升级时先检�
 构建成功不表示旧内核满足当前生产安全要求。模块只保留该 Ubuntu 快照的 WireGuard 实现，
 不修补客户整个内核；客户需按 Ubuntu 安全公告评估和更新系统。
 本阶段没有完成生产安全认证、Secure Boot 强制签名、长期稳定性或跨内核重启验收。
+
+
+## 1.0.0-rc1 的验收口径
+
+五项 BUILD_PASS/DKMS_PASS 为 K03.1 的 rc4 历史证据，冻结源码/补丁/selector 与 rc4 相同。
+K06 不扩大或重跑构建矩阵；新包只在现有 Noble `6.8.0-155-generic` 上执行 APT 升级、
+DKMS 安装、明确卸载旧内存模块后加载最终产物及最小加密通信，最终结果见
+[K06_RESULTS.md](K06_RESULTS.md)。7.0 历史 RUNTIME_PASS 不等于最终 RC 在 7.0 重新运行过。
+Jammy 和 Noble 124 仍为 RUNTIME NOT_TESTED，不得将编译结果转写为运行 PASS。
+
+五基线来源认证见 K06 Ubuntu Archive 签名索引证据；Jammy 6.8.0-151 来自官方
+**jammy-proposed**，不是已在 updates/security 正式发布的生产支持承诺。
+Jammy 无实机运行、124 无运行、强制模块签名、长期 HA/生产环境认证仍未完成，整体保持 RC。
+仅对表中精确 ABI 提供已记录的兼容性证据；不支持任意未来 Ubuntu 22.04/24.04 ABI。
+保持 Ubuntu 安全更新能力，不设置 APT hold、不冻结系统内核；新 ABI 可正常更新但 DKMS
+安全跳过不代表 TRISENSE 可用。维护人员应在启动新 ABI 前确认模块可用和业务维护方案，
+本候选不更换内核、不重启、不自动回退原生 WireGuard。

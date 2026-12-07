@@ -20,6 +20,7 @@ current_version = (ROOT / 'VERSION').read_text().strip()
 packages = sorted(OUT.glob(f'*_{current_version}_*.deb'))
 if not packages:
     raise SystemExit('FAIL: no Debian packages')
+assert len(packages) == 2, 'both kernel and tools packages are required'
 for deb in packages:
     assert deb.name in verified
     name = subprocess.check_output(['dpkg-deb', '-f', str(deb), 'Package'], text=True).strip()
@@ -69,5 +70,6 @@ for deb in packages:
             result = subprocess.check_output([str(tree / 'usr/bin/trisense-ctl'), 'version'], text=True)
             assert result.startswith(f'trisense-ctl {version} ')
             assert (doc / 'licenses/sdk-LICENSE.wgctrl').is_file()
+            assert (doc / 'Go-LICENSE').is_file()
             assert len(json.loads((doc / 'GO_DEPENDENCIES.json').read_text())) > 0
     print(f'PACKAGE_VERIFY=PASS {deb.name}')

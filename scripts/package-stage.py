@@ -38,6 +38,8 @@ for package in sys.argv[1:]:
         copy('trisense-ctl', prefix / 'usr/bin/trisense-ctl')
         copy('cmd/README.md', doc / 'CLI.md')
         copy('docs/SDK_UPSTREAM.md', doc / 'SDK_UPSTREAM.md')
+        goroot = Path(subprocess.check_output(['go', 'env', 'GOROOT'], text=True).strip())
+        shutil.copy2(goroot / 'LICENSE', doc / 'Go-LICENSE')
         for name in ('cmd/LICENSE', 'sdk/LICENSE', 'sdk/LICENSE.wgctrl'):
             copy(name, doc / 'licenses' / name.replace('/', '-'))
         # Preserve licenses of all linked Go dependencies, with fixed versions.

@@ -112,7 +112,7 @@ def install(args):
     if version is None:
         require(len(versions) == 1, 'select --version when delivery directory contains multiple candidates')
         version = next(iter(versions))
-    require(re.fullmatch(r'0\.[0-9]+\.[0-9]+~rc[0-9]+', version), 'invalid development version')
+    require(re.fullmatch(r'(?:0\.[0-9]+\.[0-9]+|1\.0\.0)~rc[0-9]+', version), 'invalid candidate version')
     artifacts = [directory / f'{PACKAGES[0]}_{version}_all.deb',
                  directory / f'{PACKAGES[1]}_{version}_amd64.deb']
     for package, artifact, arch in zip(PACKAGES, artifacts, ('all', 'amd64')):

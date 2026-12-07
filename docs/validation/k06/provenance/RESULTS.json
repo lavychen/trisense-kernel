@@ -1,0 +1,57 @@
+[
+  {
+    "id": "noble-124",
+    "source_package": "linux",
+    "source_version": "6.8.0-124.124",
+    "index": "noble-20260601",
+    "index_url": "https://snapshot.ubuntu.com/ubuntu/20260601T120000Z/dists/noble-updates/",
+    "archives": "AUTHENTICATED_SHA256_PASS",
+    "reconstructed_files": 35,
+    "pristine_bytes": "PASS",
+    "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"
+  },
+  {
+    "id": "noble-155",
+    "source_package": "linux",
+    "source_version": "6.8.0-155.155",
+    "index": "noble-updates",
+    "index_url": "https://archive.ubuntu.com/ubuntu/dists/noble-updates/",
+    "archives": "AUTHENTICATED_SHA256_PASS",
+    "reconstructed_files": 35,
+    "pristine_bytes": "PASS",
+    "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"
+  },
+  {
+    "id": "noble-70",
+    "source_package": "linux-hwe-7.0",
+    "source_version": "7.0.0-30.30~24.04.1",
+    "index": "noble-20260825",
+    "index_url": "https://snapshot.ubuntu.com/ubuntu/20260825T120000Z/dists/noble-updates/",
+    "archives": "AUTHENTICATED_SHA256_PASS",
+    "reconstructed_files": 37,
+    "pristine_bytes": "PASS",
+    "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"
+  },
+  {
+    "id": "jammy-515",
+    "source_package": "linux",
+    "source_version": "5.15.0-208.218",
+    "index": "jammy-updates",
+    "index_url": "https://archive.ubuntu.com/ubuntu/dists/jammy-updates/",
+    "archives": "AUTHENTICATED_SHA256_PASS",
+    "reconstructed_files": 35,
+    "pristine_bytes": "PASS",
+    "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"
+  },
+  {
+    "id": "jammy-68",
+    "source_package": "linux-hwe-6.8",
+    "source_version": "6.8.0-151.151~22.04.1",
+    "index": "jammy-proposed",
+    "index_url": "https://archive.ubuntu.com/ubuntu/dists/jammy-proposed/",
+    "archives": "AUTHENTICATED_SHA256_PASS",
+    "reconstructed_files": 35,
+    "pristine_bytes": "PASS",
+    "uploader_dsc_signature": "NOT_VERIFIED; replaced by Ubuntu Archive signed index authentication"
+  }
+]

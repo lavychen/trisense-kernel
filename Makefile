@@ -49,3 +49,7 @@ package-tools:
 	@python3 scripts/package.py tools
 verify-package:
 	@python3 scripts/verify-package.py
+
+.PHONY: release
+release:
+	@python3 scripts/release.py
