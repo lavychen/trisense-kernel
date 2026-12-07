@@ -1,0 +1,11 @@
+6.8.0-124-generic
+9deefab0-9dca-4379-b4d5-06d1890b621b
+GRUB_DEFAULT=0
+lrwxrwxrwx 1 root root 28 Dec  7 03:48 /boot/initrd.img -> initrd.img-6.8.0-155-generic
+lrwxrwxrwx 1 root root 25 Dec  7 03:48 /boot/vmlinuz -> vmlinuz-6.8.0-155-generic
+RECONNECT_ATTEMPT=1 exit=255
+RECONNECT_ATTEMPT=2 exit=255
+POST_REBOOT
+6.8.0-155-generic
+4135399b-5c47-42a9-9f9b-7f22655f747e
+[{"dst":"default","gateway":"2.2.2.1","dev":"ens192","protocol":"static","flags":[]}]

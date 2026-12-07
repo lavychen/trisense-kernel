@@ -1,0 +1,90 @@
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/sda2                          2.0G  104M  1.7G   6% /boot
+/dev/mapper/ubuntu--vg-ubuntu--lv   48G  6.8G   39G  15% /
+GRUB_DEFAULT=0
+GRUB_TIMEOUT_STYLE=hidden
+GRUB_TIMEOUT=0
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  linux-headers-6.8.0-155 linux-libc-dev linux-tools-common
+Suggested packages:
+  fdutils linux-tools linux-modules-extra-6.8.0-155-generic
+The following NEW packages will be installed:
+  linux-headers-6.8.0-155 linux-headers-6.8.0-155-generic
+  linux-image-6.8.0-155-generic linux-modules-6.8.0-155-generic
+The following packages will be upgraded:
+  linux-libc-dev linux-tools-common
+2 upgraded, 4 newly installed, 0 to remove and 224 not upgraded.
+Need to get 73.9 MB of archives.
+After this operation, 172 MB of additional disk space will be used.
+Get:1 http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble-updates/main amd64 linux-headers-6.8.0-155 all 6.8.0-155.155 [13.7 MB]
+Get:2 http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble-updates/main amd64 linux-headers-6.8.0-155-generic amd64 6.8.0-155.155 [3863 kB]
+Get:3 http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble-updates/main amd64 linux-modules-6.8.0-155-generic amd64 6.8.0-155.155 [39.3 MB]
+Get:4 http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble-updates/main amd64 linux-image-6.8.0-155-generic amd64 6.8.0-155.155 [14.9 MB]
+Get:5 http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble-updates/main amd64 linux-libc-dev amd64 6.8.0-155.155 [1634 kB]
+Get:6 http://mirrors.tuna.tsinghua.edu.cn/ubuntu noble-updates/main amd64 linux-tools-common all 6.8.0-155.155 [473 kB]
+Fetched 73.9 MB in 6s (11.5 MB/s)
+Selecting previously unselected package linux-headers-6.8.0-155.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 90345 files and directories currently installed.)
+Preparing to unpack .../0-linux-headers-6.8.0-155_6.8.0-155.155_all.deb ...
+Unpacking linux-headers-6.8.0-155 (6.8.0-155.155) ...
+Selecting previously unselected package linux-headers-6.8.0-155-generic.
+Preparing to unpack .../1-linux-headers-6.8.0-155-generic_6.8.0-155.155_amd64.deb ...
+Unpacking linux-headers-6.8.0-155-generic (6.8.0-155.155) ...
+Selecting previously unselected package linux-modules-6.8.0-155-generic.
+Preparing to unpack .../2-linux-modules-6.8.0-155-generic_6.8.0-155.155_amd64.deb ...
+Unpacking linux-modules-6.8.0-155-generic (6.8.0-155.155) ...
+Selecting previously unselected package linux-image-6.8.0-155-generic.
+Preparing to unpack .../3-linux-image-6.8.0-155-generic_6.8.0-155.155_amd64.deb ...
+Unpacking linux-image-6.8.0-155-generic (6.8.0-155.155) ...
+Preparing to unpack .../4-linux-libc-dev_6.8.0-155.155_amd64.deb ...
+Unpacking linux-libc-dev:amd64 (6.8.0-155.155) over (6.8.0-124.124) ...
+Preparing to unpack .../5-linux-tools-common_6.8.0-155.155_all.deb ...
+Unpacking linux-tools-common (6.8.0-155.155) over (6.8.0-124.124) ...
+Setting up linux-libc-dev:amd64 (6.8.0-155.155) ...
+Setting up linux-headers-6.8.0-155 (6.8.0-155.155) ...
+Setting up linux-modules-6.8.0-155-generic (6.8.0-155.155) ...
+Setting up linux-headers-6.8.0-155-generic (6.8.0-155.155) ...
+/etc/kernel/header_postinst.d/dkms:
+ * dkms: running auto installation service for kernel 6.8.0-155-generic
+ * dkms: autoinstall for kernel 6.8.0-155-generic
+   ...done.
+Setting up linux-tools-common (6.8.0-155.155) ...
+Setting up linux-image-6.8.0-155-generic (6.8.0-155.155) ...
+I: /boot/vmlinuz is now a symlink to vmlinuz-6.8.0-155-generic
+I: /boot/initrd.img is now a symlink to initrd.img-6.8.0-155-generic
+Processing triggers for man-db (2.12.0-4build2) ...
+Processing triggers for linux-image-6.8.0-155-generic (6.8.0-155.155) ...
+/etc/kernel/postinst.d/dkms:
+ * dkms: running auto installation service for kernel 6.8.0-155-generic
+ * dkms: autoinstall for kernel 6.8.0-155-generic
+   ...done.
+/etc/kernel/postinst.d/initramfs-tools:
+update-initramfs: Generating /boot/initrd.img-6.8.0-155-generic
+/etc/kernel/postinst.d/zz-update-grub:
+Sourcing file `/etc/default/grub'
+Generating grub configuration file ...
+Found linux image: /boot/vmlinuz-6.8.0-155-generic
+Found initrd image: /boot/initrd.img-6.8.0-155-generic
+Found linux image: /boot/vmlinuz-6.8.0-124-generic
+Found initrd image: /boot/initrd.img-6.8.0-124-generic
+Warning: os-prober will not be executed to detect other bootable partitions.
+Systems on them will not be added to the GRUB boot configuration.
+Check GRUB_DISABLE_OS_PROBER documentation entry.
+Adding boot menu entry for UEFI Firmware Settings ...
+done
+
+Services to be restarted:
+
+Service restarts being deferred:
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ts1 @ user manager service: systemd[1468]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.

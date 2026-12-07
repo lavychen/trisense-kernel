@@ -61,14 +61,16 @@ JSON apply 和只读状态，再进行真实双向加密 ping。先建立并验�
 ## K03 显式软件包验收
 
 当前候选采用用户授权的 Ubuntu 24.04 6.8 GA 官方源码；仅在另外明确授权且
-运行 `6.8.0-155-generic` 的独立 VMware 测试机执行，不由 Make 调用。
-当前 7.0 VM 不更换内核，不能运行以下真实验收。
+运行兼容的 6.8 GA 内核的独立 VMware 测试机执行，不由 Make 调用。
+已知 `6.8.0-124-generic` 缺少候选所需 `pernet_operations.exit_rtnl`，实际 DKMS
+安装失败；`6.8.0-155-generic` 已完成本次软件包真实运行验收，切换内核和重启须单独授权。
+开发机 7.0 内核保持不变，不能在开发机运行真实安装验收。
 
 ```sh
-make package PACKAGE_VERSION=0.3.0~rc2
-make package
-make verify-package
-sudo -n python3 lab/k03-runtime.py > docs/validation/k03-runtime-6.8.log 2>&1
+# 使用已交付且 SHA256 验证的真实 rc2 / rc3 包；已有有效产物不重新构建
+# 独立交付根目录包含 build/packages、VERSION 和 lab/k01/k02/k03-runtime.py
+# scripts 指向 build/packages/scripts，无需开发机源码或 Go 工具链
+sudo -n env NEEDRESTART_MODE=l python3 lab/k03-runtime.py > k03-runtime-6.8.log 2>&1
 ```
 
 脚本拒绝已有 trisense 包、CLI 或已加载模块。将交付目录复制到独立
@@ -77,8 +79,12 @@ sudo -n python3 lab/k03-runtime.py > docs/validation/k03-runtime-6.8.log 2>&1
 ping、握手与计数函数，不重复完整 SDK 验收。实验只拥有 tri-k03-a/b namespace、
 其中的接口和临时密钥。覆盖真实重复安装、rc2→rc3 升级、活动接口保护、加载中
 磁盘更新提示、显式重载、已安装源码 DKMS 重构建、remove 与 purge。finally
-清理本次资源、恢复初始无包/模块状态，核对原生 WireGuard、宿主接口、Family、
-Namespace、slab 活动引用及内核日志。原始 dmesg 保存在忽略目录 build/k03-runtime。
+清理本次资源。卸载后先核对初始模块、Family 与 slab 基线，再重新安装 rc3 并复查
+最小加密通信；成功时保留已验证的软件包、DKMS 安装和无接口引用的 trisense 模块。
+失败时正常清理本次安装，不将部分结果视为 PASS。每次通信都验证双向 ping、
+真实握手、Endpoint/AllowedIPs 与 RX/TX 增长。核对宿主接口、地址、路由、
+Namespace 与内核日志；仅允许外部/未签名模块 taint 位新增。
+原始 dmesg 和失败 DKMS make.log 保存在忽略目录 build/k03-runtime。
 
 旧 7.0 候选的 `docs/validation/k03-runtime.log` 是本次切换前的历史尝试，
 不能作为 6.8 运行证据，其中重复 purge 缺陷已修复并补做幂等性核对。

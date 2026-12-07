@@ -1,0 +1,24 @@
+SCP_DELIVERY=/var/tmp/trisense-k03-acceptance-YV4zyE
+BUILD_INFO_0.3.0~rc2.json: OK
+BUILD_INFO_0.3.0~rc3.json: OK
+packaging/README.md: OK
+packaging/lifecycle.py: OK
+packaging/package_guard.py: OK
+scripts/install.sh: OK
+scripts/uninstall.sh: OK
+trisense-kernel-dkms_0.3.0~rc2_all.deb: OK
+trisense-kernel-dkms_0.3.0~rc3_all.deb: OK
+trisense-tools_0.3.0~rc2_amd64.deb: OK
+trisense-tools_0.3.0~rc3_amd64.deb: OK
+Package: trisense-kernel-dkms
+Version: 0.3.0~rc2
+Architecture: all
+Package: trisense-kernel-dkms
+Version: 0.3.0~rc3
+Architecture: all
+Package: trisense-tools
+Version: 0.3.0~rc2
+Architecture: amd64
+Package: trisense-tools
+Version: 0.3.0~rc3
+Architecture: amd64

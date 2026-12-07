@@ -1,0 +1,141 @@
+K03_RUNTIME_DATE=2026-12-07T11:44:14.214742+08:00
+$ systemd-detect-virt
+vmware
+$ dkms status -m trisense
+$ ip netns list
+$ ip -j -d link show
+LINKS={"ens160": {"address": "00:50:56:bc:49:6f", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 2, "ifname": "ens160", "kind": null, "link_index": null, "master": null, "mtu": 1500}, "ens192": {"address": "00:50:56:bc:2d:1b", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 3, "ifname": "ens192", "kind": null, "link_index": null, "master": null, "mtu": 1500}, "lo": {"address": "00:00:00:00:00:00", "flags": ["LOOPBACK", "UP", "LOWER_UP"], "ifindex": 1, "ifname": "lo", "kind": null, "link_index": null, "master": null, "mtu": 65536}}
+KERNEL_LOG_BEFORE_SHA256=3f3296ede08da44f9f954da98568a6b3cdacc9ca18f7de148d9126e99a8294d5
+$ modinfo -n wireguard
+/lib/modules/6.8.0-124-generic/kernel/drivers/net/wireguard/wireguard.ko.zst
+BASELINE_TAINT=0
+INDEPENDENT_DELIVERY=/var/tmp/trisense-k03-delivery-sm02s0u7
+$ /var/tmp/trisense-k03-delivery-sm02s0u7/scripts/install.sh /var/tmp/trisense-k03-delivery-sm02s0u7 --version 0.3.0~rc2
+LOCKDOWN=[none] integrity confidentiality
+SECURE_BOOT=EFI variables are not supported on this system
+MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+BEFORE_INSTALL
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  trisense-kernel-dkms trisense-tools
+0 upgraded, 2 newly installed, 0 to remove and 226 not upgraded.
+Need to get 0 B/1142 kB of archives.
+After this operation, 3135 kB of additional disk space will be used.
+Get:1 /var/tmp/trisense-k03-delivery-sm02s0u7/trisense-kernel-dkms_0.3.0~rc2_all.deb trisense-kernel-dkms all 0.3.0~rc2 [66.6 kB]
+Get:2 /var/tmp/trisense-k03-delivery-sm02s0u7/trisense-tools_0.3.0~rc2_amd64.deb trisense-tools amd64 0.3.0~rc2 [1075 kB]
+Selecting previously unselected package trisense-kernel-dkms.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 90345 files and directories currently installed.)
+Preparing to unpack .../trisense-kernel-dkms_0.3.0~rc2_all.deb ...
+Unpacking trisense-kernel-dkms (0.3.0~rc2) ...
+Selecting previously unselected package trisense-tools.
+Preparing to unpack .../trisense-tools_0.3.0~rc2_amd64.deb ...
+Unpacking trisense-tools (0.3.0~rc2) ...
+Setting up trisense-tools (0.3.0~rc2) ...
+Setting up trisense-kernel-dkms (0.3.0~rc2) ...
+Loading new trisense-0.3.0~rc2 DKMS files...
+Building for 6.8.0-124-generic
+Building initial module for 6.8.0-124-generic
+Error! Bad return status for module build on kernel: 6.8.0-124-generic (x86_64)
+Consult /var/lib/dkms/trisense/0.3.0~rc2/build/make.log for more information.
+dpkg: error processing package trisense-kernel-dkms (--configure):
+ installed trisense-kernel-dkms package post-installation script subprocess returned error exit status 10
+Errors were encountered while processing:
+ trisense-kernel-dkms
+needrestart is being skipped since dpkg has failed
+E: Sub-process /usr/bin/dpkg returned an error code (1)
+CalledProcessError: Command '['apt-get', 'install', '-y', '--no-remove', '--no-install-recommends', '/var/tmp/trisense-k03-delivery-sm02s0u7/trisense-kernel-dkms_0.3.0~rc2_all.deb', '/var/tmp/trisense-k03-delivery-sm02s0u7/trisense-tools_0.3.0~rc2_amd64.deb']' returned non-zero exit status 100.
+LIFECYCLE_STATUS=FAIL; package/DKMS errors are retained, inspect apt and DKMS logs
+RUNTIME_FAILURE=/var/tmp/trisense-k03-delivery-sm02s0u7/scripts/install.sh unexpected exit 1
+$ /var/tmp/trisense-k03-acceptance-YV4zyE/scripts/uninstall.sh --purge
+DISK_PACKAGES={"trisense-kernel-dkms": "half-configured 0.3.0~rc2", "trisense-tools": "installed 0.3.0~rc2"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be REMOVED:
+  trisense-kernel-dkms* trisense-tools*
+0 upgraded, 0 newly installed, 2 to remove and 226 not upgraded.
+1 not fully installed or removed.
+After this operation, 3135 kB disk space will be freed.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 90457 files and directories currently installed.)
+Removing trisense-kernel-dkms (0.3.0~rc2) ...
+Deleting module trisense-0.3.0~rc2 completely from the DKMS tree.
+Removing trisense-tools (0.3.0~rc2) ...
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+UNINSTALL_STATUS=PASS; shared dependencies and customer configuration retained
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+
+Service restarts being deferred:
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ts1 @ user manager service: systemd[1468]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+$ ip -j -d link show
+LINKS={"ens160": {"address": "00:50:56:bc:49:6f", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 2, "ifname": "ens160", "kind": null, "link_index": null, "master": null, "mtu": 1500}, "ens192": {"address": "00:50:56:bc:2d:1b", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 3, "ifname": "ens192", "kind": null, "link_index": null, "master": null, "mtu": 1500}, "lo": {"address": "00:00:00:00:00:00", "flags": ["LOOPBACK", "UP", "LOWER_UP"], "ifindex": 1, "ifname": "lo", "kind": null, "link_index": null, "master": null, "mtu": 65536}}
+$ ip netns list
+$ dkms status -m trisense
+KERNEL_LOG_AFTER_SHA256=3f3296ede08da44f9f954da98568a6b3cdacc9ca18f7de148d9126e99a8294d5
+KERNEL_LOG_DELTA_BEGIN
+
+KERNEL_LOG_DELTA_END
+FINAL_TAINT=0
+RUNTIME_RESULTS={"ACTIVE_INTERFACE_PROTECTION": "NOT_RUN", "DKMS_BUILD_STATUS": "NOT_RUN", "DKMS_INSTALL_STATUS": "NOT_RUN", "DKMS_REBUILD_STATUS": "NOT_RUN", "DKMS_REGISTER_STATUS": "NOT_RUN", "ENCRYPTED_CONNECTIVITY": "NOT_RUN", "FINAL_INSTALL_STATUS": "NOT_RUN", "HANDSHAKE_STATUS": "NOT_RUN", "INSTALLED_CLI_STATUS": "NOT_RUN", "KERNEL_HEALTH": "PASS", "MODULE_LOAD_STATUS": "NOT_RUN", "NATIVE_ISOLATION": "NOT_RUN", "NETLINK_FAMILY_STATUS": "NOT_RUN", "REINSTALL_STATUS": "NOT_RUN", "RESOURCE_CLEANUP": "PASS", "RTNL_LINK_TYPE_STATUS": "NOT_RUN", "TRAFFIC_COUNTER_STATUS": "NOT_RUN", "UNINSTALL_STATUS": "NOT_RUN", "UPGRADE_STATUS": "NOT_RUN"}
+K03_RUNTIME_STATUS=FAIL
+
+SSH_RUNTIME_EXIT=1

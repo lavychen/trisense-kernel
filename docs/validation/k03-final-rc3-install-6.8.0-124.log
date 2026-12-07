@@ -1,0 +1,133 @@
+LOCKDOWN=[none] integrity confidentiality
+SECURE_BOOT=EFI variables are not supported on this system
+MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+BEFORE_INSTALL
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following NEW packages will be installed:
+  trisense-kernel-dkms trisense-tools
+0 upgraded, 2 newly installed, 0 to remove and 226 not upgraded.
+Need to get 0 B/1142 kB of archives.
+After this operation, 3135 kB of additional disk space will be used.
+Get:1 /var/tmp/trisense-k03-acceptance-YV4zyE/build/packages/trisense-kernel-dkms_0.3.0~rc3_all.deb trisense-kernel-dkms all 0.3.0~rc3 [66.6 kB]
+Get:2 /var/tmp/trisense-k03-acceptance-YV4zyE/build/packages/trisense-tools_0.3.0~rc3_amd64.deb trisense-tools amd64 0.3.0~rc3 [1075 kB]
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+dpkg-preconfigure: unable to re-open stdin: 
+Selecting previously unselected package trisense-kernel-dkms.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 90345 files and directories currently installed.)
+Preparing to unpack .../trisense-kernel-dkms_0.3.0~rc3_all.deb ...
+Unpacking trisense-kernel-dkms (0.3.0~rc3) ...
+Selecting previously unselected package trisense-tools.
+Preparing to unpack .../trisense-tools_0.3.0~rc3_amd64.deb ...
+Unpacking trisense-tools (0.3.0~rc3) ...
+Setting up trisense-tools (0.3.0~rc3) ...
+Setting up trisense-kernel-dkms (0.3.0~rc3) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+Loading new trisense-0.3.0~rc3 DKMS files...
+Building for 6.8.0-124-generic
+Building initial module for 6.8.0-124-generic
+ERROR: Cannot create report: [Errno 17] File exists: '/var/crash/trisense-kernel-dkms.0.crash'
+Error! Bad return status for module build on kernel: 6.8.0-124-generic (x86_64)
+Consult /var/lib/dkms/trisense/0.3.0~rc3/build/make.log for more information.
+dpkg: error processing package trisense-kernel-dkms (--configure):
+ installed trisense-kernel-dkms package post-installation script subprocess returned error exit status 10
+Errors were encountered while processing:
+ trisense-kernel-dkms
+needrestart is being skipped since dpkg has failed
+E: Sub-process /usr/bin/dpkg returned an error code (1)
+CalledProcessError: Command '['apt-get', 'install', '-y', '--no-remove', '--no-install-recommends', '/var/tmp/trisense-k03-acceptance-YV4zyE/build/packages/trisense-kernel-dkms_0.3.0~rc3_all.deb', '/var/tmp/trisense-k03-acceptance-YV4zyE/build/packages/trisense-tools_0.3.0~rc3_amd64.deb']' returned non-zero exit status 100.
+LIFECYCLE_STATUS=FAIL; package/DKMS errors are retained, inspect apt and DKMS logs
+RC3_INSTALL_EXIT=1
+DKMS make.log for trisense-0.3.0~rc3 for kernel 6.8.0-124-generic (x86_64)
+Mon Dec  7 03:45:28 UTC 2026
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+make -C "/lib/modules/6.8.0-124-generic/build" M="/var/lib/dkms/trisense/0.3.0~rc3/build/build/module" -j2 modules
+make[1]: Entering directory '/usr/src/linux-headers-6.8.0-124-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CC [M]  /var/lib/dkms/trisense/0.3.0~rc3/build/build/module/main.o
+  CC [M]  /var/lib/dkms/trisense/0.3.0~rc3/build/build/module/noise.o
+  CC [M]  /var/lib/dkms/trisense/0.3.0~rc3/build/build/module/device.o
+  CC [M]  /var/lib/dkms/trisense/0.3.0~rc3/build/build/module/peer.o
+/var/lib/dkms/trisense/0.3.0~rc3/build/build/module/device.c:436:10: error: ‘struct pernet_operations’ has no member named ‘exit_rtnl’
+  436 |         .exit_rtnl = wg_netns_exit_rtnl
+      |          ^~~~~~~~~
+/var/lib/dkms/trisense/0.3.0~rc3/build/build/module/device.c:436:22: error: initialization of ‘struct list_head *’ from incompatible pointer type ‘void (*)(struct net *, struct list_head *)’ [-Werror=incompatible-pointer-types]
+  436 |         .exit_rtnl = wg_netns_exit_rtnl
+      |                      ^~~~~~~~~~~~~~~~~~
+/var/lib/dkms/trisense/0.3.0~rc3/build/build/module/device.c:436:22: note: (near initialization for ‘pernet_ops.list.next’)
+/var/lib/dkms/trisense/0.3.0~rc3/build/build/module/device.c:435:60: warning: missing braces around initializer [-Wmissing-braces]
+  435 | static struct pernet_operations pernet_ops __read_mostly = {
+      |                                                            ^
+  436 |         .exit_rtnl = wg_netns_exit_rtnl
+      |                      {
+  437 | };
+      | }
+cc1: some warnings being treated as errors
+make[3]: *** [scripts/Makefile.build:243: /var/lib/dkms/trisense/0.3.0~rc3/build/build/module/device.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+make[2]: *** [/usr/src/linux-headers-6.8.0-124-generic/Makefile:1936: /var/lib/dkms/trisense/0.3.0~rc3/build/build/module] Error 2
+make[1]: *** [Makefile:240: __sub-make] Error 2
+make[1]: Leaving directory '/usr/src/linux-headers-6.8.0-124-generic'
+make: *** [Makefile:10: all] Error 2
+trisense-ctl 0.3.0~rc3 (1ae610db36cd18091b4573ddf217c5d13ca556be)
+modinfo: ERROR: Module trisense not found.
+trisense/0.3.0~rc3: added
+DISK_PACKAGES={"trisense-kernel-dkms": "half-configured 0.3.0~rc3", "trisense-tools": "installed 0.3.0~rc3"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be REMOVED:
+  trisense-kernel-dkms* trisense-tools*
+0 upgraded, 0 newly installed, 2 to remove and 226 not upgraded.
+1 not fully installed or removed.
+After this operation, 3135 kB disk space will be freed.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 90457 files and directories currently installed.)
+Removing trisense-kernel-dkms (0.3.0~rc3) ...
+Deleting module trisense-0.3.0~rc3 completely from the DKMS tree.
+Removing trisense-tools (0.3.0~rc3) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (Dialog frontend will not work on a dumb terminal, an emacs shell buffer, or without a controlling terminal.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+
+Service restarts being deferred:
+ systemctl restart systemd-logind.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+User sessions running outdated binaries:
+ ts1 @ user manager service: systemd[1468]
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+UNINSTALL_STATUS=PASS; shared dependencies and customer configuration retained

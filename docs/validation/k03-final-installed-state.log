@@ -1,0 +1,44 @@
+PACKAGE_FAILURE_CRASH_REPORT_SHA256=6f0a464fce5ef936180bb79c1031f2a147ed7b8251fe62f00ada22ddd502326b
+PACKAGE_FAILURE_CRASH_REPORT_MTIME=2026-12-07 03:45:37.948281+00:00
+TASK_PACKAGE_FAILURE_CRASH_REPORT_REMOVED=yes
+TEMP_ACCEPTANCE_ROOT_REMOVED=yes
+wg-test
+6.8.0-155-generic
+4135399b-5c47-42a9-9f9b-7f22655f747e
+linux-image-6.8.0-124-generic 6.8.0-124.124 installed
+linux-image-6.8.0-155-generic 6.8.0-155.155 installed
+trisense-kernel-dkms 0.3.0~rc3 installed
+trisense-tools 0.3.0~rc3 installed
+trisense/0.3.0~rc3, 6.8.0-155-generic, x86_64: installed
+trisense-ctl 0.3.0~rc3 (1ae610db36cd18091b4573ddf217c5d13ca556be)
+[]
+/lib/modules/6.8.0-155-generic/updates/dkms/trisense.ko.zst
+6.8.0-155-generic SMP preempt mod_unload modversions 
+6.8.0-155-generic SMP preempt mod_unload modversions 
+0
+12288
+[{"ifindex":1,"ifname":"lo","flags":["LOOPBACK","UP","LOWER_UP"],"mtu":65536,"qdisc":"noqueue","operstate":"UNKNOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"loopback","address":"00:00:00:00:00:00","broadcast":"00:00:00:00:00:00","promiscuity":0,"allmulti":0,"min_mtu":0,"max_mtu":0,"inet6_addr_gen_mode":"eui64","num_tx_queues":1,"num_rx_queues":1,"gso_max_size":65536,"gso_max_segs":65535,"tso_max_size":524280,"tso_max_segs":65535,"gro_max_size":65536},{"ifindex":2,"ifname":"ens160","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"mq","operstate":"UP","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"ether","address":"00:50:56:bc:49:6f","broadcast":"ff:ff:ff:ff:ff:ff","promiscuity":0,"allmulti":0,"min_mtu":60,"max_mtu":9190,"inet6_addr_gen_mode":"eui64","num_tx_queues":4,"num_rx_queues":4,"gso_max_size":65536,"gso_max_segs":65535,"tso_max_size":65536,"tso_max_segs":65535,"gro_max_size":65536,"parentbus":"pci","parentdev":"0000:03:00.0","altnames":["enp3s0"]},{"ifindex":3,"ifname":"ens192","flags":["BROADCAST","MULTICAST","UP","LOWER_UP"],"mtu":1500,"qdisc":"mq","operstate":"UP","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"ether","address":"00:50:56:bc:2d:1b","broadcast":"ff:ff:ff:ff:ff:ff","promiscuity":0,"allmulti":0,"min_mtu":60,"max_mtu":9190,"inet6_addr_gen_mode":"eui64","num_tx_queues":4,"num_rx_queues":4,"gso_max_size":65536,"gso_max_segs":65535,"tso_max_size":65536,"tso_max_segs":65535,"gro_max_size":65536,"parentbus":"pci","parentdev":"0000:0b:00.0","altnames":["enp11s0"]}]
+[{"dst":"default","gateway":"10.10.11.220","dev":"ens160","flags":[]},{"dst":"2.2.2.0/30","dev":"ens192","protocol":"kernel","scope":"link","prefsrc":"2.2.2.2","flags":[]},{"dst":"10.10.11.0/24","dev":"ens160","protocol":"kernel","scope":"link","prefsrc":"10.10.11.214","flags":[]},{"type":"local","dst":"2.2.2.2","dev":"ens192","table":"local","protocol":"kernel","scope":"host","prefsrc":"2.2.2.2","flags":[]},{"type":"broadcast","dst":"2.2.2.3","dev":"ens192","table":"local","protocol":"kernel","scope":"link","prefsrc":"2.2.2.2","flags":[]},{"type":"local","dst":"10.10.11.214","dev":"ens160","table":"local","protocol":"kernel","scope":"host","prefsrc":"10.10.11.214","flags":[]},{"type":"broadcast","dst":"10.10.11.255","dev":"ens160","table":"local","protocol":"kernel","scope":"link","prefsrc":"10.10.11.214","flags":[]},{"type":"local","dst":"127.0.0.0/8","dev":"lo","table":"local","protocol":"kernel","scope":"host","prefsrc":"127.0.0.1","flags":[]},{"type":"local","dst":"127.0.0.1","dev":"lo","table":"local","protocol":"kernel","scope":"host","prefsrc":"127.0.0.1","flags":[]},{"type":"broadcast","dst":"127.255.255.255","dev":"lo","table":"local","protocol":"kernel","scope":"link","prefsrc":"127.0.0.1","flags":[]},{"dst":"fe80::/64","dev":"ens160","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"ens192","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"type":"local","dst":"::1","dev":"lo","table":"local","protocol":"kernel","metric":0,"flags":[],"pref":"medium"},{"type":"local","dst":"fe80::250:56ff:febc:2d1b","dev":"ens192","table":"local","protocol":"kernel","metric":0,"flags":[],"pref":"medium"},{"type":"local","dst":"fe80::250:56ff:febc:496f","dev":"ens160","table":"local","protocol":"kernel","metric":0,"flags":[],"pref":"medium"},{"type":"multicast","dst":"ff00::/8","dev":"ens160","table":"local","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"type":"multicast","dst":"ff00::/8","dev":"ens192","table":"local","protocol":"kernel","metric":256,"flags":[],"pref":"medium"}]
+[{"dst":"fe80::/64","dev":"ens160","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"dst":"fe80::/64","dev":"ens192","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"type":"local","dst":"::1","dev":"lo","table":"local","protocol":"kernel","metric":0,"flags":[],"pref":"medium"},{"type":"local","dst":"fe80::250:56ff:febc:2d1b","dev":"ens192","table":"local","protocol":"kernel","metric":0,"flags":[],"pref":"medium"},{"type":"local","dst":"fe80::250:56ff:febc:496f","dev":"ens160","table":"local","protocol":"kernel","metric":0,"flags":[],"pref":"medium"},{"type":"multicast","dst":"ff00::/8","dev":"ens160","table":"local","protocol":"kernel","metric":256,"flags":[],"pref":"medium"},{"type":"multicast","dst":"ff00::/8","dev":"ens192","table":"local","protocol":"kernel","metric":256,"flags":[],"pref":"medium"}]
+/lib/modules/6.8.0-155-generic/updates/dkms/trisense.ko.zst
+/usr/src/trisense-0.3.0~rc3
+BUILD_INFO_0.3.0~rc2.json: OK
+BUILD_INFO_0.3.0~rc3.json: OK
+packaging/README.md: OK
+packaging/lifecycle.py: OK
+packaging/package_guard.py: OK
+scripts/install.sh: OK
+scripts/uninstall.sh: OK
+trisense-kernel-dkms_0.3.0~rc2_all.deb: OK
+trisense-kernel-dkms_0.3.0~rc3_all.deb: OK
+trisense-tools_0.3.0~rc2_amd64.deb: OK
+trisense-tools_0.3.0~rc3_amd64.deb: OK
+PING 10.10.11.220 (10.10.11.220) from 10.10.11.214 ens160: 56(84) bytes of data.
+64 bytes from 10.10.11.220: icmp_seq=1 ttl=254 time=0.739 ms
+64 bytes from 10.10.11.220: icmp_seq=2 ttl=254 time=0.769 ms
+
+--- 10.10.11.220 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1049ms
+rtt min/avg/max/mdev = 0.739/0.754/0.769/0.015 ms
+FINAL_KERNEL_LOG_SHA256=cbc6542ab3b016f883208afd9d6fe4244c6153c04de5454c3164a694c38edc45
+POST_RUNTIME_KERNEL_LOG_DELTA=[]

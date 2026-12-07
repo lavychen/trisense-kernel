@@ -1,0 +1,68 @@
+linux-image-6.8.0-155-generic:
+  Installed: (none)
+  Candidate: 6.8.0-155.155
+  Version table:
+     6.8.0-155.155 500
+        500 http://cn.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+linux-headers-6.8.0-155-generic:
+  Installed: (none)
+  Candidate: 6.8.0-155.155
+  Version table:
+     6.8.0-155.155 500
+        500 http://cn.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages
+linux-headers-6.8.0-124-generic 6.8.0-124.124 installed
+linux-image-6.8.0-124-generic 6.8.0-124.124 installed
+linux-image-unsigned-6.8.0-124-generic  not-installed
+442:struct pernet_operations {
+443-	struct list_head list;
+444-	/*
+445-	 * Below methods are called without any exclusive locks.
+446-	 * More than one net may be constructed and destructed
+447-	 * in parallel on several cpus. Every pernet_operations
+448-	 * have to keep in mind all other pernet_operations and
+449-	 * to introduce a locking, if they share common resources.
+450-	 *
+451-	 * The only time they are called with exclusive lock is
+452-	 * from register_pernet_subsys(), unregister_pernet_subsys()
+453-	 * register_pernet_device() and unregister_pernet_device().
+454-	 *
+455-	 * Exit methods using blocking RCU primitives, such as
+456-	 * synchronize_rcu(), should be implemented via exit_batch.
+457-	 * Then, destruction of a group of net requires single
+458-	 * synchronize_rcu() related to these pernet_operations,
+459-	 * instead of separate synchronize_rcu() for every net.
+460-	 * Please, avoid synchronize_rcu() at all, where it's possible.
+461-	 *
+462-	 * Note that a combination of pre_exit() and exit() can
+463-	 * be used, since a synchronize_rcu() is guaranteed between
+464-	 * the calls.
+465-	 */
+466-	int (*init)(struct net *net);
+467-	void (*pre_exit)(struct net *net);
+468-	void (*exit)(struct net *net);
+469-	void (*exit_batch)(struct list_head *net_exit_list);
+470-	/* Following method is called with RTNL held. */
+471-	void (*exit_batch_rtnl)(struct list_head *net_exit_list,
+472-				struct list_head *dev_kill_list);
+473-	unsigned int *id;
+474-	size_t size;
+475-};
+476-
+477-/*
+478- * Use these carefully.  If you implement a network device and it
+479- * needs per network namespace operations use device pernet operations,
+480- * otherwise use pernet subsys operations.
+481- *
+482- * Network interfaces need to be removed from a dying netns _before_
+total 97M
+-rw------- 1 root root 8.8M May 26  2026 System.map-6.8.0-124-generic
+-rw-r--r-- 1 root root 281K May 26  2026 config-6.8.0-124-generic
+drwxr-xr-x 5 root root 4.0K Jun 23 14:30 grub
+lrwxrwxrwx 1 root root   28 Jun 23 14:29 initrd.img -> initrd.img-6.8.0-124-generic
+-rw-r--r-- 1 root root  73M Jun 23 14:36 initrd.img-6.8.0-124-generic
+lrwxrwxrwx 1 root root   28 Jun 23 14:29 initrd.img.old -> initrd.img-6.8.0-124-generic
+drwx------ 2 root root  16K Jun 23 14:25 lost+found
+lrwxrwxrwx 1 root root   25 Jun 23 14:29 vmlinuz -> vmlinuz-6.8.0-124-generic
+-rw------- 1 root root  15M May 26  2026 vmlinuz-6.8.0-124-generic
+lrwxrwxrwx 1 root root   25 Jun 23 14:29 vmlinuz.old -> vmlinuz-6.8.0-124-generic
+2026-12-07 03:24:44
