@@ -7,11 +7,16 @@ AUTOINSTALL="yes"
 BUILD_EXCLUSIVE_ARCH="^x86_64$"
 # DKMS build/install returns 77 for unsupported targets. Kernel-package hooks
 # visibly skip that target instead of leaving APT broken. Never select a neighbor.
-BUILD_EXCLUSIVE_KERNEL="^$"
-if python3 "${BASH_SOURCE[0]%/*}/scripts/source_selector.py" \
-    --kdir "${kernel_source_dir}" --kernel "${kernelver}" >/dev/null; then
-    BUILD_EXCLUSIVE_KERNEL=".*"
-fi
+BUILD_EXCLUSIVE_KERNEL=".*"
+case "$action" in
+    build|install|autoinstall)
+        BUILD_EXCLUSIVE_KERNEL="^$"
+        if python3 "${BASH_SOURCE[0]%/*}/scripts/source_selector.py" \
+            --kdir "${kernel_source_dir}" --kernel "${kernelver}" >/dev/null; then
+            BUILD_EXCLUSIVE_KERNEL=".*"
+        fi
+        ;;
+esac
 # Quoted make prevents DKMS injecting unrestricted CPU-count parallelism.
 MAKE[0]="'make' KDIR=${kernel_source_dir} KERNELRELEASE=${kernelver} JOBS=2"
 CLEAN="'make' clean"

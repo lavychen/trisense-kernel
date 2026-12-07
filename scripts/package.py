@@ -47,7 +47,6 @@ def main():
     selector = selector.replace("ROOT = Path(__file__).resolve().parents[1]", "ROOT = Path('/')")
     selector = selector.replace("return json.loads((ROOT / 'kernel/baselines.json').read_text())",
                                 'return ' + repr(json.loads((ROOT / 'kernel/baselines.json').read_text())))
-    selector = selector.replace("sys.exit(main())", "import platform; sys.exit(main())")
     selector = selector.replace("parser.add_argument('--kdir', required=True)",
                                 "parser.add_argument('--kdir', default='/lib/modules/' + __import__('platform').release() + '/build')")
     preinst = source / 'debian/trisense-kernel-dkms.preinst'

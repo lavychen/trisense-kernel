@@ -28,7 +28,8 @@ for package in sys.argv[1:]:
     if package == 'trisense-kernel-dkms':
         src = prefix / 'usr/src' / f'trisense-{VERSION}'
         for name in ('kernel', 'scripts/prepare.py', 'scripts/source_selector.py', 'COPYING', 'UPSTREAM_VERSION',
-                     'VERSION', 'GIT_COMMIT', 'BUILD_INFO.json', 'docs/UPSTREAM.md'):
+                     'VERSION', 'GIT_COMMIT', 'BUILD_INFO.json', 'docs/UPSTREAM.md',
+                     'docs/KERNEL_SUPPORT.md'):
             copy(name, src / name)
         copy('packaging/module.Makefile', src / 'Makefile')
         copy('packaging/package_guard.py', prefix / 'usr/lib/trisense/package_guard.py')
