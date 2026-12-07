@@ -56,4 +56,12 @@ K02 交付独立 [Linux Go SDK](sdk/README.md)（包名 `trisense`）与
 SDK/CLI 的源码许可与固定上游见 [SDK 来源](docs/SDK_UPSTREAM.md)。
 
 [K02 结果](docs/K02_RESULTS.md)记录真实设备、Peer、增量/替换、隔离与双 Namespace
-加密通信验收。DKMS/DEB、管理面、生产部署和压力验收不在本阶段；完成后停止于 K02。
+加密通信验收。
+
+K03 增加 `make package/package-kernel/package-tools/verify-package`，输出到
+`build/packages/`；构建不安装包、不加载模块、不修改网络。交付开发候选
+`trisense-kernel-dkms` 与 `trisense-tools`，使用 VERSION 统一包与 CLI 版本；
+冻结内核仍保留上游版本 1.0.0。独立安装、维护窗口升级、remove/purge、签名及
+兼容范围见 [软件包说明](packaging/README.md)，真实验收见 [K03 结果](docs/K03_RESULTS.md)。
+DKMS 仅自动构建 `7.0.0-30-generic` / x86_64；其他内核须另行验证。
+完成后停止于 K03，不进入 K04、管理面或生产部署。

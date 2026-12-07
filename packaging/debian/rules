@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+export DH_VERBOSE = 1
+export GOMAXPROCS = $(JOBS)
+
+%:
+	dh $@ --with dkms
+
+override_dh_auto_configure override_dh_auto_test override_dh_auto_clean:
+
+override_dh_auto_build:
+	@if dh_listpackages | grep -qx trisense-tools; then CGO_ENABLED=0 go build -p $(JOBS) -trimpath -buildvcs=false -ldflags "-s -w -X main.version=$$(cat VERSION) -X main.commit=$$(cat GIT_COMMIT)" -o trisense-ctl ./cmd/trisense-ctl; fi
+
+override_dh_auto_install:
+	python3 scripts/package-stage.py $$(dh_listpackages)
+
+override_dh_dkms:
+	dh_dkms -V $$(cat VERSION)
+
+# Go emits its own build ID; no automatic debug package is needed.
+override_dh_strip:

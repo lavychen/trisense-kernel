@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+# The old package's prerm also guards upgrades before dh_dkms removes its build.
+if [ "$1" = upgrade ] && [ -f /usr/lib/trisense/package_guard.py ]; then
+    python3 /usr/lib/trisense/package_guard.py upgrade
+fi
+#DEBHELPER#

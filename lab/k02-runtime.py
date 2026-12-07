@@ -81,6 +81,34 @@ def kernel_log(label):
     return text.splitlines()
 
 
+def verify_connectivity():
+    """Shared K02/K03 namespace transport and encrypted ping acceptance."""
+    # IP addresses and connected lab routes belong solely to this script.
+    run('ip', '-n', NS_A, 'link', 'add', 'tri-veth-a', 'type', 'veth',
+        'peer', 'name', 'tri-veth-b', 'netns', NS_B)
+    for ns, veth, underlay, tunnel in ((NS_A, 'tri-veth-a', '192.0.2.1/30', '198.18.0.1/30'),
+                                      (NS_B, 'tri-veth-b', '192.0.2.2/30', '198.18.0.2/30')):
+        run('ip', '-n', ns, 'addr', 'add', underlay, 'dev', veth)
+        run('ip', '-n', ns, 'link', 'set', veth, 'up')
+        run('ip', '-n', ns, 'addr', 'add', tunnel, 'dev', 'tri-sec0')
+    run('ip', 'netns', 'exec', NS_A, 'ping', '-n', '-c', '1', '-W', '3', '192.0.2.2')
+    ctl(NS_B, 'up')
+    ctl(NS_A, 'up')
+    for ns, target in ((NS_A, '198.18.0.2'), (NS_B, '198.18.0.1')):
+        output = run('ip', 'netns', 'exec', ns, 'ping', '-n', '-I', 'tri-sec0', '-c', '3', '-W', '3', target)
+        require(', 0% packet loss' in output, 'encrypted ping loss')
+        log(output.strip())
+    for ns in (NS_A, NS_B):
+        d = status(ns)
+        require(len(d['peers']) == 1 and d['up'], 'connected status')
+        p = d['peers'][0]
+        require(p['rx_bytes'] > 0 and p['tx_bytes'] > 0 and
+                not p['last_handshake_time'].startswith('0001-'), 'missing real handshake/statistics')
+        log('PUBLIC_STATUS_' + ns + '=' + json.dumps(d, sort_keys=True))
+        text = ctl(ns, 'show')
+        require('private' not in text.lower() and 'preshared' not in text.lower(), 'text secret field')
+
+
 def main():
     log('K02_RUNTIME_DATE=' + datetime.now(ZoneInfo('Asia/Shanghai')).isoformat())
     if os.geteuid() != 0:
@@ -186,30 +214,7 @@ def main():
         require([d['name'] for d in all_ds] == ['tri-sec0'], 'native interface enumerated')
         require(ns_links(NS_A)['wg-k02'] == native_before, 'native interface modified')
         RESULT['NATIVE_ISOLATION'] = 'PASS'
-        # IP addresses and connected lab routes belong solely to this script.
-        run('ip', '-n', NS_A, 'link', 'add', 'tri-veth-a', 'type', 'veth',
-            'peer', 'name', 'tri-veth-b', 'netns', NS_B)
-        for ns, veth, underlay, tunnel in ((NS_A, 'tri-veth-a', '192.0.2.1/30', '198.18.0.1/30'),
-                                          (NS_B, 'tri-veth-b', '192.0.2.2/30', '198.18.0.2/30')):
-            run('ip', '-n', ns, 'addr', 'add', underlay, 'dev', veth)
-            run('ip', '-n', ns, 'link', 'set', veth, 'up')
-            run('ip', '-n', ns, 'addr', 'add', tunnel, 'dev', 'tri-sec0')
-        run('ip', 'netns', 'exec', NS_A, 'ping', '-n', '-c', '1', '-W', '3', '192.0.2.2')
-        ctl(NS_B, 'up')
-        ctl(NS_A, 'up')
-        for ns, target in ((NS_A, '198.18.0.2'), (NS_B, '198.18.0.1')):
-            output = run('ip', 'netns', 'exec', ns, 'ping', '-n', '-I', 'tri-sec0', '-c', '3', '-W', '3', target)
-            require(', 0% packet loss' in output, 'encrypted ping loss')
-            log(output.strip())
-        for ns in (NS_A, NS_B):
-            d = status(ns)
-            require(len(d['peers']) == 1 and d['up'], 'connected status')
-            p = d['peers'][0]
-            require(p['rx_bytes'] > 0 and p['tx_bytes'] > 0 and
-                    not p['last_handshake_time'].startswith('0001-'), 'missing real handshake/statistics')
-            log('PUBLIC_STATUS_' + ns + '=' + json.dumps(d, sort_keys=True))
-            text = ctl(ns, 'show')
-            require('private' not in text.lower() and 'preshared' not in text.lower(), 'text secret field')
+        verify_connectivity()
         RESULT['ENCRYPTED_CONNECTIVITY'] = 'PASS'
         RESULT['STATISTICS_STATUS'] = 'PASS'
         RESULT['JSON_OUTPUT_STATUS'] = 'PASS'

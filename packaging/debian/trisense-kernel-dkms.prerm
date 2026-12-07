@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+case "$1" in
+    upgrade|remove|deconfigure|failed-upgrade)
+        python3 /usr/lib/trisense/package_guard.py "$1"
+        ;;
+esac
+#DEBHELPER#

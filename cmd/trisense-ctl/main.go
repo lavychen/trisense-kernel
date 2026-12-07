@@ -18,7 +18,7 @@ import (
 
 var commit = "dev"
 
-const version = "0.2.0"
+var version = "dev" // Set from VERSION by the build; no CLI behavior changes.
 const usage = `trisense-ctl version|genkey|genpsk|pubkey|create|delete|up|down|show|set|apply
 All device commands: --interface NAME (default tri-sec0).
 show: --json, --all

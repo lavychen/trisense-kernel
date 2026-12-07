@@ -30,9 +30,22 @@ clean:
 tools:
 	@case "$(JOBS)" in 1|2|3|4) ;; *) echo 'JOBS must be 1..4' >&2; exit 1;; esac
 	@mkdir -p build/bin
-	@GOMAXPROCS=$(JOBS) go build -p $(JOBS) -trimpath -ldflags "-X main.commit=$$(git describe --always --dirty)" -o build/bin/trisense-ctl ./cmd/trisense-ctl
+	@GOMAXPROCS=$(JOBS) go build -p $(JOBS) -trimpath -ldflags "-X main.version=$$(cat VERSION) -X main.commit=$$(git describe --always --dirty)" -o build/bin/trisense-ctl ./cmd/trisense-ctl
 
 test-tools:
 	@case "$(JOBS)" in 1|2|3|4) ;; *) echo 'JOBS must be 1..4' >&2; exit 1;; esac
 	@cd sdk && GOMAXPROCS=$(JOBS) go test -p $(JOBS) ./...
 	@GOMAXPROCS=$(JOBS) go test -p $(JOBS) ./cmd/...
+
+# K03: build/inspect only. Installation is an explicit, separate action.
+PACKAGE_VERSION ?= $(shell cat VERSION)
+export JOBS PACKAGE_VERSION
+.PHONY: package package-kernel package-tools verify-package
+package:
+	@python3 scripts/package.py all
+package-kernel:
+	@python3 scripts/package.py kernel
+package-tools:
+	@python3 scripts/package.py tools
+verify-package:
+	@python3 scripts/verify-package.py

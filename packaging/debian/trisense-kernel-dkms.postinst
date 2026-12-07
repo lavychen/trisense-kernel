@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+#DEBHELPER#
+# dh_dkms owns registration/build/install. This only checks the actual outcome.
+if [ "$1" = configure ]; then
+    version=$(dpkg-query -W -f='${Version}' trisense-kernel-dkms)
+    if ! dkms status -m trisense -v "$version" -k "$(uname -r)" | grep -q ': installed'; then
+        echo 'ERROR: current-kernel DKMS install is incomplete; inspect /var/lib/dkms/trisense/*/build/make.log' >&2
+        exit 1
+    fi
+    modinfo -k "$(uname -r)" trisense >/dev/null
+    if [ -d /sys/module/trisense ]; then
+        echo 'Disk module installed; running trisense is unchanged. Maintenance reload/reboot required.'
+    fi
+fi
