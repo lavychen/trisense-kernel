@@ -1,0 +1,93 @@
+From: TRISENSE Kernel Access maintainers
+Subject: [PATCH] Set TRISENSE identity and external module target on Ubuntu 5.15
+
+Only build/product naming and slab name isolation. Preserve all upstream
+cryptography, protocol, data-plane logic, internal identifiers and licenses.
+Ubuntu 5.15 retains mod_init/mod_exit names in main.c; naming only.
+
+--- a/Makefile
++++ b/Makefile
+@@ -1,4 +1,6 @@
+ ccflags-y := -D'pr_fmt(fmt)=KBUILD_MODNAME ": " fmt'
++# Prefer the pinned UAPI over the target kernel header via its include guard.
++ccflags-y += -include $(src)/include/uapi/linux/wireguard.h
+ ccflags-$(CONFIG_WIREGUARD_DEBUG) += -DDEBUG
+ wireguard-y := main.o
+ wireguard-y += noise.o
+@@ -14,4 +16,5 @@
+ wireguard-y += ratelimiter.o
+ wireguard-y += cookie.o
+ wireguard-y += netlink.o
+-obj-$(CONFIG_WIREGUARD) := wireguard.o
++trisense-y := $(wireguard-y)
++obj-m := trisense.o
+--- a/main.c
++++ b/main.c
+@@ -45,7 +45,7 @@
+ 	if (ret < 0)
+ 		goto err_netlink;
+ 
+-	pr_info("WireGuard " WIREGUARD_VERSION " loaded. See www.wireguard.com for information.\n");
++	pr_info("TRISENSE Kernel Access " WIREGUARD_VERSION " loaded. Based on WireGuard; see www.wireguard.com.\n");
+ 	pr_info("Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.\n");
+ 
+ 	return 0;
+@@ -71,7 +71,7 @@
+ module_init(mod_init);
+ module_exit(mod_exit);
+ MODULE_LICENSE("GPL v2");
+-MODULE_DESCRIPTION("WireGuard secure network tunnel");
++MODULE_DESCRIPTION("TRISENSE Kernel Access");
+ MODULE_AUTHOR("Jason A. Donenfeld <Jason@zx2c4.com>");
+ MODULE_VERSION(WIREGUARD_VERSION);
+ MODULE_ALIAS_RTNL_LINK(KBUILD_MODNAME);
+--- a/include/uapi/linux/wireguard.h
++++ b/include/uapi/linux/wireguard.h
+@@ -131,7 +131,7 @@
+ #ifndef _WG_UAPI_WIREGUARD_H
+ #define _WG_UAPI_WIREGUARD_H
+ 
+-#define WG_GENL_NAME "wireguard"
++#define WG_GENL_NAME "trisense"
+ #define WG_GENL_VERSION 1
+ 
+ #define WG_KEY_LEN 32
+--- a/peer.c
++++ b/peer.c
+@@ -230,7 +230,9 @@
+ 
+ int __init wg_peer_init(void)
+ {
+-	peer_cache = KMEM_CACHE(wg_peer, 0);
++	peer_cache = kmem_cache_create(KBUILD_MODNAME "_wg_peer",
++				       sizeof(struct wg_peer),
++				       __alignof__(struct wg_peer), 0, NULL);
+ 	return peer_cache ? 0 : -ENOMEM;
+ }
+ 
+--- a/allowedips.c
++++ b/allowedips.c
+@@ -376,7 +376,9 @@
+ 
+ int __init wg_allowedips_slab_init(void)
+ {
+-	node_cache = KMEM_CACHE(allowedips_node, 0);
++	node_cache = kmem_cache_create(KBUILD_MODNAME "_allowedips_node",
++				       sizeof(struct allowedips_node),
++				       __alignof__(struct allowedips_node), 0, NULL);
+ 	return node_cache ? 0 : -ENOMEM;
+ }
+ 
+--- a/ratelimiter.c
++++ b/ratelimiter.c
+@@ -161,7 +161,9 @@
+ 	if (++init_refcnt != 1)
+ 		goto out;
+ 
+-	entry_cache = KMEM_CACHE(ratelimiter_entry, 0);
++	entry_cache = kmem_cache_create(KBUILD_MODNAME "_ratelimiter_entry",
++				       sizeof(struct ratelimiter_entry),
++				       __alignof__(struct ratelimiter_entry), 0, NULL);
+ 	if (!entry_cache)
+ 		goto err;
+ 

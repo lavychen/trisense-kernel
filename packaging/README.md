@@ -1,11 +1,8 @@
 # K03 软件包交付
 
-候选目标：Ubuntu 24.04 / amd64 / 6.8 GA；`6.8.0-155-generic` 构建与静态验证通过。
-独立测试机的 `6.8.0-124-generic` 已真实安装尝试，但 DKMS 因缺少
-`pernet_operations.exit_rtnl` 构建失败；6.8 GA 不同 ABI 不保证内核内部 API 一致。
-经用户单独授权，独立测试机安装官方 155 内核并正常重启后，两个原始 rc3 DEB 的
-安装、加载、加密通信、真实 rc2→rc3 升级、重装、卸载和最终重新安装均已 PASS。
-本轮真实运行验证仅覆盖 `6.8.0-155-generic`，完整证据见 `docs/K03_RESULTS.md`。
+rc4 交付多个固定的 Ubuntu 官方源码快照，通过目标 Headers 和精确 ABI 清单选择。
+支持目标、BUILD/DKMS/RUNTIME 的区别及未知内核处理见 `docs/KERNEL_SUPPORT.md`；
+实际证据见 `docs/K03_1_RESULTS.md`。K03 rc3 的完整历史通过记录不变。
 这是 `0.3.0~rcN` 开发候选包，不是 V1.0 或生产部署声明。
 
 ## 构建
@@ -30,7 +27,7 @@ SHA256 只保证完整性，交付文件须通过可信渠道获取。
 `make package PACKAGE_VERSION=0.3.0~rc2` 构建旧候选；源包 VERSION、DKMS、
 Debian、CLI、BUILD_INFO 同步采用覆盖值。经用户授权采用 6.8 官方源码，保留上游模块版本 `1.0.0`，
 不是产品 V1.0；映射见 BUILD_INFO、Git Commit、来源清单。同源码候选的内核
-srcversion 可以相同，不人为改动核心制造版本差异。旧 K01 7.0 来源已归档，
+srcversion 可以相同，不人为改动核心制造版本差异。K01 7.0 来源已按原 manifest 恢复为独立快照，
 其运行 PASS 不适用于新 6.8 源码。已有 rc2 旧候选保留原始构建记录，
 不得临时改版本制造旧包或将同版本重装视为升级。SDK 继续通过固定 K02 Commit
 `46906590083ae2998fb106543f548a769fe4edf5` 提供，不另发 DEB。
@@ -41,8 +38,8 @@ srcversion 可以相同，不人为改动核心制造版本差异。旧 K01 7.0 
 
 ```sh
 sudo env NEEDRESTART_MODE=l apt-get install --no-install-recommends dkms build-essential python3 patch kmod iproute2 util-linux mokutil linux-headers-$(uname -r)
-sudo scripts/install.sh build/packages --version 0.3.0~rc3
-# 独立交付目录中：sudo scripts/install.sh . --version 0.3.0~rc3
+sudo scripts/install.sh build/packages --version 0.3.0~rc4
+# 独立交付目录中：sudo scripts/install.sh . --version 0.3.0~rc4
 ```
 
 依赖安装使用 `NEEDRESTART_MODE=l` 只列出待重启服务，避免 needrestart 自动重启
@@ -57,13 +54,16 @@ dh_dkms 安装。失败返回非零；保留 apt/dpkg 错误及
 检查 `/usr/bin/trisense-ctl version`；最小 CLI 文档安装在
 `/usr/share/doc/trisense-tools/CLI.md`，不依赖 wg/wg-quick，无独立服务。
 
-DKMS 用标准 BUILD_EXCLUSIVE_KERNEL/ARCH 限定候选系列为 Ubuntu 6.8 GA generic /
-x86_64，不再要求 7.0，也不绑定单一 6.8 ABI。范围外返回 DKMS 标准 skip 77。
-其他 6.8 ABI 的自动重建不等于运行兼容承诺；现有源码只在 6.8.0-155 headers 构建
-并静态检查。6.8.0-124 已证实不兼容（命名空间退出 API 差异），不能用于该候选的
-运行验收。构建失败须保留错误并停止，不能手工修改已安装源码、复制 ko 或强制加载。
-需要切换测试机内核、修改启动配置或重启时，须先得到单独授权。真实跨内核升级为 NOT_TESTED。当前 7.0 VM 不安装此候选包、不切换
-内核、不重启。旧 7.0 源码在 6.8 上的失败及用户授权切换来源见 K03_RESULTS。
+DKMS 使用同一 source selector 核对目标 release、真实 Headers、Ubuntu 版本签名、
+源码包来源、series/ABI/flavor。没有匹配时报告原因并用 BUILD_EXCLUSIVE 标准 77 跳过；
+直接 dkms build/install 返回非零，内核包 autoinstall 明确报告跳过且不会卡住 APT。
+已有可用 ABI 的模块不因另一个未知 ABI 的 autoinstall 被删除。未知内核没有 trisense，
+管理员不得把内核包配置成功等同于 TRISENSE 可用，不应在确认模块前启动新内核。
+项目安装器在调用 APT 前检查候选，当前内核不支持即拒绝，保留已有模块。
+rc3→rc4 使用本交付入口；直接 dpkg 的旧 rc3 prerm 先于新 preinst 执行，不能追溯保护。
+rc4 后续升级还由 prerm 在删除旧版本前再次核查当前内核。
+已知目标编译失败仍保留真实错误，不能复制 ko、强制加载或忽略错误。
+本阶段不切换内核、不修改启动配置、不重启；需要这些操作须另行授权。
 
 ## 升级及恢复
 
@@ -110,12 +110,12 @@ remove 删除包，purge 额外清除 dpkg 管理的配置记录。当前无 con
 
 复用系统 DKMS 签名；系统可能在 `/var/lib/shim-signed/mok/` 生成本地密钥。
 私钥不进入 Git、源码、DEB 或交付目录，不自动登记 MOK，不改变安全策略。
-开发机 7.0 VM 未加载新的 6.8 模块。Secure Boot/Lockdown/强制签名需管理员先配置可信系统
+不同 ABI 模块仅用于对应目标。Secure Boot/Lockdown/强制签名需管理员先配置可信系统
 DKMS 证书，再独立验收；安装器拒绝尚未验证的强制环境，不绕过策略。
 155 测试机无签名强制，未签名外部模块产生预期 taint 12288；
 Secure Boot 与长期稳定性为 NOT_TESTED。
 
-完整模块原始源码、K01 最小补丁、manifest、Ubuntu 来源、GPLv2 与 syscall exception
+全部固定模块原始源码、最小补丁、清单、manifest、Ubuntu 来源、GPLv2 与 syscall exception
 安装于 `/usr/src/trisense-<version>/`；tools 附 wgctrl-go MIT、SDK/CLI 和 Go 依赖许可。
 Ubuntu 源码归档 SHA256 已核对，最终来源范围与正式发布前要求见仓库
 `docs/UPSTREAM.md` 和 `docs/K03_RESULTS.md`。

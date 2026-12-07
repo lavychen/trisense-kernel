@@ -6,7 +6,8 @@ import subprocess
 import sys
 import tempfile
 
-from prepare import ROOT, UPSTREAM, check_sources, stage
+from prepare import ROOT, check_sources, stage
+from source_selector import select
 
 
 def run(*args):
@@ -20,14 +21,18 @@ def require(condition, message):
 
 def main():
     kdir = Path(sys.argv[1]).resolve()
-    sources = check_sources()
+    baseline = select(kdir)
+    UPSTREAM = ROOT / baseline["upstream"]
+    sources = check_sources(baseline)
     print(f'PASS: {len(sources)} pristine source/license files match SHA256 manifest')
     built = ROOT / 'build/module'
     module = built / 'trisense.ko'
+    import json
+    require(json.loads((built / 'SOURCE_SELECTION.json').read_text()) == baseline, 'wrong staged source selection')
     require(module.is_file(), 'missing trisense.ko; run make build first')
     with tempfile.TemporaryDirectory(prefix='trisense-verify-') as tmp:
         expected = Path(tmp) / 'module'
-        stage(expected)
+        stage(expected, baseline)
         for path in expected.rglob('*'):
             if path.is_file():
                 actual = built / path.relative_to(expected)

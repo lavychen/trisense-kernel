@@ -10,14 +10,14 @@ preflight:
 
 build: preflight
 	@case "$(JOBS)" in 1|2|3|4) ;; *) echo 'JOBS must be 1..4' >&2; exit 1;; esac
-	@python3 scripts/prepare.py
+	@python3 scripts/prepare.py --kdir "$(KDIR)" $(if $(KERNELRELEASE),--kernel "$(KERNELRELEASE)")
 	+$(MAKE) -C "$(KDIR)" M="$(MODULE_DIR)" -j$(JOBS) modules
 
 verify:
 	@python3 scripts/verify.py "$(KDIR)"
 
 info:
-	@cat UPSTREAM_VERSION
+	@python3 scripts/source_selector.py --kdir "$(KDIR)" $(if $(KERNELRELEASE),--kernel "$(KERNELRELEASE)")
 	@echo "KDIR=$(KDIR)"
 	@echo "MODULE=$(MODULE_DIR)/trisense.ko"
 	@if test -f "$(MODULE_DIR)/trisense.ko"; then modinfo "$(MODULE_DIR)/trisense.ko"; fi

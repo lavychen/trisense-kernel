@@ -1,0 +1,35 @@
+{
+  "ubuntu_release": "24.04",
+  "repository": "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble",
+  "tag": "Ubuntu-6.8.0-124.124",
+  "commit": "97d6d07ae111bd2656537f792bae578399e75c7a",
+  "source_package": "linux",
+  "source_version": "6.8.0-124.124",
+  "target_kernel": "6.8.0-124-generic",
+  "architecture": "x86_64",
+  "archives": {
+    "linux_6.8.0.orig.tar.gz": {
+      "sha256": "26512115972bdf017a4ac826cc7d3e9b0ba397d4f85cd330e4e4ff54c78061c8",
+      "size": 230060117
+    },
+    "linux_6.8.0-124.124.diff.gz": {
+      "sha256": "5919d89fd68e814db6bb4de07f00b1822f54e291300bdc4642adf47ebab22501",
+      "size": 7994820
+    }
+  },
+  "dsc_sha256": "8712692a875e30fa4d6f75e0f80a8a80716ad9bf72b4c740e7c1c2f9592f3031",
+  "source_package_base_url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/linux/6.8.0-124.124/",
+  "abi": "124",
+  "flavor": "generic",
+  "distribution_diff_scope": [
+    "drivers/net/wireguard/allowedips.c",
+    "drivers/net/wireguard/device.c",
+    "drivers/net/wireguard/netlink.c",
+    "drivers/net/wireguard/queueing.h",
+    "drivers/net/wireguard/receive.c",
+    "drivers/net/wireguard/send.c"
+  ],
+  "file_manifest": "kernel/baselines/noble-124/SOURCES.sha256",
+  "local_patch": "kernel/patches/0001-trisense-identity-and-external-build.patch",
+  "dsc_signature": "NOT_VERIFIED; official HTTPS DSC archive hashes verified"
+}

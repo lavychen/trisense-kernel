@@ -1,5 +1,12 @@
 #!/bin/sh
 set -e
+# Future package upgrades on an unknown running kernel stop before dh_dkms
+# removes a working build. The rc3 -> rc4 wrapper validates the candidate first.
+if [ "$1" = upgrade ]; then
+    version=$(dpkg-query -W -f='${Version}' trisense-kernel-dkms)
+    python3 "/usr/src/trisense-$version/scripts/source_selector.py" \
+        --kdir "/lib/modules/$(uname -r)/build" --kernel "$(uname -r)"
+fi
 case "$1" in
     upgrade|remove|deconfigure|failed-upgrade)
         python3 /usr/lib/trisense/package_guard.py "$1"

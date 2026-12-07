@@ -47,4 +47,5 @@ if not caps & (1 << 16) or not caps & (1 << 12):
 else:
     print('Runtime acceptance: NOT RUN; separate authorized VM required')
 PY
+python3 scripts/source_selector.py --kdir "$kdir"
 echo 'Preflight: PASS (build prerequisites only; no module/network changes)'

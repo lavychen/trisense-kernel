@@ -68,12 +68,10 @@ def checksums(directory):
 def check_system():
     release = dict(line.split('=', 1) for line in Path('/etc/os-release').read_text().splitlines() if '=' in line)
     require(release.get('ID', '').strip('"') == 'ubuntu' and
-            release.get('VERSION_ID', '').strip('"') == '24.04', 'requires Ubuntu 24.04')
+            release.get('VERSION_ID', '').strip('"') in ('22.04', '24.04'), 'requires Ubuntu 22.04 or 24.04')
     require(platform.machine() == 'x86_64' and output('dpkg', '--print-architecture') == 'amd64',
             'requires x86_64 / amd64')
     kernel = platform.release()
-    require(re.fullmatch(r'6\.8\.0-[0-9]+-generic', kernel),
-            'candidate target is Ubuntu 24.04 GA 6.8; no kernel is installed or changed automatically')
     headers = Path('/lib/modules') / kernel / 'build'
     require((headers / 'Module.symvers').is_file() and (headers / 'include').is_dir(),
             f'missing matching kernel headers: linux-headers-{kernel}')
@@ -122,6 +120,14 @@ def install(args):
         require(output('dpkg-deb', '-f', str(artifact), 'Package') == package and
                 output('dpkg-deb', '-f', str(artifact), 'Version') == version and
                 output('dpkg-deb', '-f', str(artifact), 'Architecture') == arch, 'package metadata mismatch')
+    # Inspect the new package BEFORE apt can invoke the old prerm/remove.
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='trisense-candidate-') as temp:
+        subprocess.run(['dpkg-deb', '-x', str(artifacts[0]), temp], check=True)
+        source = Path(temp) / 'usr/src' / f'trisense-{version}'
+        subprocess.run(['python3', str(source / 'scripts/source_selector.py'),
+                        '--kdir', str(Path('/lib/modules') / platform.release() / 'build'),
+                        '--kernel', platform.release()], check=True)
     package_guard.guard('upgrade')
     print('BEFORE_INSTALL', flush=True)
     report()

@@ -16,7 +16,8 @@ spec = importlib.util.spec_from_file_location('lifecycle', ROOT / 'packaging/lif
 lifecycle = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(lifecycle)
 verified = lifecycle.checksums(OUT)
-packages = sorted(OUT.glob('*.deb'))
+current_version = (ROOT / 'VERSION').read_text().strip()
+packages = sorted(OUT.glob(f'*_{current_version}_*.deb'))
 if not packages:
     raise SystemExit('FAIL: no Debian packages')
 for deb in packages:
@@ -47,7 +48,16 @@ for deb in packages:
             for line in (source / 'kernel/SOURCES.sha256').read_text().splitlines():
                 digest, filename = line.split('  ', 1)
                 assert hashlib.sha256((source / 'kernel/upstream' / filename).read_bytes()).hexdigest() == digest
-            subprocess.run(['python3', 'scripts/prepare.py'], cwd=source, check=True)
+            catalog = json.loads((source / 'kernel/baselines.json').read_text())
+            # Verify all snapshots and each branding patch in a Git-independent tree.
+            subprocess.run(['python3', '-c',
+                'import sys,tempfile; from pathlib import Path; sys.path.insert(0,"scripts"); '
+                'import prepare; from source_selector import catalog; prepare.check_sources(); Path("build").mkdir(exist_ok=True); '
+                '[(prepare.stage(Path(t)/b["id"],b)) for t in [tempfile.mkdtemp(dir="build")] for b in catalog()]'],
+                cwd=source, check=True)
+            assert len(catalog) == 5
+            assert '@SOURCE_PREFLIGHT@' not in (tree / 'DEBIAN/preinst').read_text()
+            assert 'SOURCE_SELECTOR=UNSUPPORTED' in (tree / 'DEBIAN/preinst').read_text()
             config = (source / 'dkms.conf').read_text()
             assert f'PACKAGE_VERSION="{version}"' in config
             assert '${kernel_source_dir}' in config and 'AUTOINSTALL="yes"' in config

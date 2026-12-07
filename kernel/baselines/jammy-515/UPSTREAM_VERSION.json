@@ -1,0 +1,43 @@
+{
+  "ubuntu_release": "22.04",
+  "repository": "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/jammy",
+  "tag": "Ubuntu-5.15.0-208.218",
+  "commit": "e0fc2dd84047c26bdbd2ebf50772aac2ab38bd79",
+  "source_package": "linux",
+  "source_version": "5.15.0-208.218",
+  "target_kernel": "5.15.0-208-generic",
+  "architecture": "x86_64",
+  "archives": {
+    "linux_5.15.0.orig.tar.gz": {
+      "sha256": "4d7908da75ad50a70a0141721e259c2589b7bdcc317f7bd885b80c2ffa689211",
+      "size": 194969557
+    },
+    "linux_5.15.0-208.218.diff.gz": {
+      "sha256": "1774000c39c6939c5f55e0cd99dbdce658dedcbaeecd9e67621b22c83381f56b",
+      "size": 14707523
+    }
+  },
+  "dsc_sha256": "98831c3efa05f28d236ea72bca12bfc12287f65ad8fcc21d707abd04a86a12df",
+  "source_package_base_url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/linux/5.15.0-208.218/",
+  "abi": "208",
+  "flavor": "generic",
+  "distribution_diff_scope": [
+    "drivers/net/wireguard/allowedips.c",
+    "drivers/net/wireguard/device.c",
+    "drivers/net/wireguard/device.h",
+    "drivers/net/wireguard/netlink.c",
+    "drivers/net/wireguard/noise.c",
+    "drivers/net/wireguard/queueing.c",
+    "drivers/net/wireguard/queueing.h",
+    "drivers/net/wireguard/ratelimiter.c",
+    "drivers/net/wireguard/receive.c",
+    "drivers/net/wireguard/selftest/allowedips.c",
+    "drivers/net/wireguard/selftest/ratelimiter.c",
+    "drivers/net/wireguard/send.c",
+    "drivers/net/wireguard/socket.c",
+    "drivers/net/wireguard/timers.c"
+  ],
+  "file_manifest": "kernel/baselines/jammy-515/SOURCES.sha256",
+  "local_patch": "kernel/patches/0003-trisense-5.15-identity-and-external-build.patch",
+  "dsc_signature": "NOT_VERIFIED; official HTTPS DSC archive hashes verified"
+}

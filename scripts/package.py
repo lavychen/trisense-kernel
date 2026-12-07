@@ -31,7 +31,7 @@ def main():
             raise SystemExit(f'missing build dependency: {executable}')
     if kind != 'kernel' and not shutil.which('go'):
         raise SystemExit('missing Go >= 1.22')
-    run(sys.executable, '-c', 'import scripts.prepare as p; p.check_sources()', cwd=ROOT)
+    run(sys.executable, '-c', 'import sys; sys.path.insert(0, "scripts"); import prepare; prepare.check_sources()', cwd=ROOT)
     work = ROOT / 'build/package-work' / version
     shutil.rmtree(work, ignore_errors=True)
     source = work / 'source'
@@ -43,6 +43,15 @@ def main():
     for name in ('COPYING', 'UPSTREAM_VERSION', 'go.mod', 'go.sum', 'README.md'):
         shutil.copy2(ROOT / name, source / name)
     shutil.copytree(ROOT / 'packaging/debian', source / 'debian')
+    selector = (ROOT / 'scripts/source_selector.py').read_text()
+    selector = selector.replace("ROOT = Path(__file__).resolve().parents[1]", "ROOT = Path('/')")
+    selector = selector.replace("return json.loads((ROOT / 'kernel/baselines.json').read_text())",
+                                'return ' + repr(json.loads((ROOT / 'kernel/baselines.json').read_text())))
+    selector = selector.replace("sys.exit(main())", "import platform; sys.exit(main())")
+    selector = selector.replace("parser.add_argument('--kdir', required=True)",
+                                "parser.add_argument('--kdir', default='/lib/modules/' + __import__('platform').release() + '/build')")
+    preinst = source / 'debian/trisense-kernel-dkms.preinst'
+    preinst.write_text(preinst.read_text().replace('@SOURCE_PREFLIGHT@', selector))
     (source / 'VERSION').write_text(version + '\n')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     dirty = bool(subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT))
@@ -51,14 +60,15 @@ def main():
             'kernel_module_version': '1.0.0 (frozen upstream WIREGUARD_VERSION)',
             'upstream_commit': json.loads((ROOT / 'UPSTREAM_VERSION').read_text())['commit'],
             'build_time_utc': datetime.now(timezone.utc).isoformat(),
-            'candidate_target': 'Ubuntu 24.04 amd64 / 6.8 GA',
-            'build_verified_kernel': '6.8.0-155-generic (see K03_RESULTS for evidence)',
+            'candidate_target': 'Ubuntu 22.04/24.04 x86_64 generic; exact kernel/baselines.json entries only',
+            'source_baselines': json.loads((ROOT / 'kernel/baselines.json').read_text()),
+            'build_evidence': 'docs/K03_1_RESULTS.md',
             'runtime_validated_target': None,
             'jobs': int(jobs)}
     (source / 'BUILD_INFO.json').write_text(json.dumps(info, indent=2) + '\n')
     (source / 'debian/changelog').write_text(
         f'trisense-kernel ({version}) noble; urgency=medium\n\n'
-        '  * K03 development candidate: official Ubuntu 6.8 GA source and frozen K02 CLI.\n\n'
+        '  * K03.1: exact official Ubuntu source selector, unified DKMS, frozen SDK/CLI.\n\n'
         ' -- TRISENSE Kernel Access maintainers <trisense@localhost>  Mon, 07 Dec 2026 00:00:00 +0800\n')
     (source / 'debian/rules').chmod(0o755)
     env = dict(os.environ, JOBS=jobs, GOMAXPROCS=jobs, DEB_BUILD_OPTIONS=f'parallel={jobs}',

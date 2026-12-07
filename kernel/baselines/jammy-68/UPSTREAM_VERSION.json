@@ -1,0 +1,36 @@
+{
+  "ubuntu_release": "22.04",
+  "repository": "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/jammy",
+  "tag": "Ubuntu-hwe-6.8-6.8.0-151.151_22.04.1",
+  "commit": "6545870c85a076e2113079d64f31b8737e058341",
+  "source_package": "linux-hwe-6.8",
+  "source_version": "6.8.0-151.151~22.04.1",
+  "target_kernel": "6.8.0-151-generic",
+  "architecture": "x86_64",
+  "archives": {
+    "linux-hwe-6.8_6.8.0.orig.tar.gz": {
+      "sha256": "26512115972bdf017a4ac826cc7d3e9b0ba397d4f85cd330e4e4ff54c78061c8",
+      "size": 230060117
+    },
+    "linux-hwe-6.8_6.8.0-151.151~22.04.1.diff.gz": {
+      "sha256": "7f7f8fc14056d55d658819e8949108a3afac164e9ab342f44b5f2560cf459548",
+      "size": 14106261
+    }
+  },
+  "dsc_sha256": "5f00fb2b0deb08f8d9a76a77e326f1cf566b44a2256a2d07ff6decd2bcce0765",
+  "source_package_base_url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/linux-hwe-6.8/6.8.0-151.151~22.04.1/",
+  "abi": "151",
+  "flavor": "generic",
+  "distribution_diff_scope": [
+    "drivers/net/wireguard/allowedips.c",
+    "drivers/net/wireguard/device.c",
+    "drivers/net/wireguard/netlink.c",
+    "drivers/net/wireguard/noise.c",
+    "drivers/net/wireguard/queueing.h",
+    "drivers/net/wireguard/receive.c",
+    "drivers/net/wireguard/send.c"
+  ],
+  "file_manifest": "kernel/baselines/jammy-68/SOURCES.sha256",
+  "local_patch": "kernel/patches/0001-trisense-identity-and-external-build.patch",
+  "dsc_signature": "NOT_VERIFIED; official HTTPS DSC archive hashes verified"
+}

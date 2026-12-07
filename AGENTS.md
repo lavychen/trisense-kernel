@@ -22,3 +22,13 @@
 最小命名/外部构建补丁；不得手工改密码学或数据面。SDK 核心保持 K02 不变。
 不得自动更换当前 VM 的运行内核或重启。6.8 运行验收缺少对应授权环境时记录
 BLOCKED；不把历史 7.0 验收或 6.8 编译当作运行 PASS。完成 K03 后停止。
+
+## K03.1 当前授权范围（2026-12-07）
+
+K03 已 PASS，独立扩展 Ubuntu Jammy 5.15 GA/6.8 HWE、Noble 6.8 GA/7.0 HWE 的
+x86_64 generic 精确源码基线与统一 rc4 DKMS。新增快照置于 kernel/baselines，逐字保留；
+原 kernel/upstream 与 K03 历史保持不变。仅最小命名/外部构建补丁及离线 source selector。
+授权当前测试机 155 的真实 rc3→rc4 升级及最小加密通信；开发机 7.0 仅在正常权限可用且
+不影响 Proj 时做最小运行验收。不得切换运行内核或重启。无 Jammy 环境记录 NOT_TESTED，
+无权限记录 BLOCKED，不修改 SDK/CLI 核心、密码学、Namespace/RTNL/RCU 或数据面逻辑。
+完成 K03.1 后停止，不进入 K04。

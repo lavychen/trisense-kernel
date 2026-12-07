@@ -1,0 +1,57 @@
+[
+  {
+    "id": "noble-124",
+    "kernel_release": "6.8.0-124-generic",
+    "ubuntu_series": "noble",
+    "source_package": "linux",
+    "source_version": "6.8.0-124.124",
+    "upstream": "kernel/baselines/noble-124/upstream",
+    "manifest": "kernel/baselines/noble-124/SOURCES.sha256",
+    "patch": "kernel/patches/0001-trisense-identity-and-external-build.patch",
+    "provenance": "kernel/baselines/noble-124/UPSTREAM_VERSION.json"
+  },
+  {
+    "id": "noble-155",
+    "kernel_release": "6.8.0-155-generic",
+    "ubuntu_series": "noble",
+    "source_package": "linux",
+    "source_version": "6.8.0-155.155",
+    "upstream": "kernel/upstream",
+    "manifest": "kernel/SOURCES.sha256",
+    "patch": "kernel/patches/0001-trisense-identity-and-external-build.patch",
+    "provenance": "UPSTREAM_VERSION"
+  },
+  {
+    "id": "noble-70",
+    "kernel_release": "7.0.0-30-generic",
+    "ubuntu_series": "noble",
+    "source_package": "linux-hwe-7.0",
+    "source_version": "7.0.0-30.30~24.04.1",
+    "upstream": "kernel/baselines/noble-70/upstream",
+    "manifest": "kernel/baselines/noble-70/SOURCES.sha256",
+    "patch": "kernel/patches/0002-trisense-7.0-identity-and-external-build.patch",
+    "provenance": "kernel/baselines/noble-70/UPSTREAM_VERSION.json"
+  },
+  {
+    "id": "jammy-515",
+    "kernel_release": "5.15.0-208-generic",
+    "ubuntu_series": "jammy",
+    "source_package": "linux",
+    "source_version": "5.15.0-208.218",
+    "upstream": "kernel/baselines/jammy-515/upstream",
+    "manifest": "kernel/baselines/jammy-515/SOURCES.sha256",
+    "patch": "kernel/patches/0003-trisense-5.15-identity-and-external-build.patch",
+    "provenance": "kernel/baselines/jammy-515/UPSTREAM_VERSION.json"
+  },
+  {
+    "id": "jammy-68",
+    "kernel_release": "6.8.0-151-generic",
+    "ubuntu_series": "jammy",
+    "source_package": "linux-hwe-6.8",
+    "source_version": "6.8.0-151.151~22.04.1",
+    "upstream": "kernel/baselines/jammy-68/upstream",
+    "manifest": "kernel/baselines/jammy-68/SOURCES.sha256",
+    "patch": "kernel/patches/0001-trisense-identity-and-external-build.patch",
+    "provenance": "kernel/baselines/jammy-68/UPSTREAM_VERSION.json"
+  }
+]

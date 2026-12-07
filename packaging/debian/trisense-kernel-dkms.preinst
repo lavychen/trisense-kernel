@@ -4,4 +4,9 @@ set -e
 if [ "$1" = upgrade ] && [ -f /usr/lib/trisense/package_guard.py ]; then
     python3 /usr/lib/trisense/package_guard.py upgrade
 fi
+# Generated from the same selector/catalog as the shipped source, so direct
+# dpkg installs also reject an unsupported running kernel before unpacking.
+python3 - <<'TRISENSE_PREFLIGHT'
+@SOURCE_PREFLIGHT@
+TRISENSE_PREFLIGHT
 #DEBHELPER#

@@ -4,10 +4,14 @@ BUILT_MODULE_NAME[0]="trisense"
 BUILT_MODULE_LOCATION[0]="build/module"
 DEST_MODULE_LOCATION[0]="/updates/dkms"
 AUTOINSTALL="yes"
-# Candidate target: Ubuntu 24.04 GA 6.8. Other series need separate validation.
-# DKMS returns its standard skip status (77) for out-of-scope kernels.
-BUILD_EXCLUSIVE_KERNEL="^6[.]8[.]0-[0-9]+-generic$"
 BUILD_EXCLUSIVE_ARCH="^x86_64$"
+# DKMS build/install returns 77 for unsupported targets. Kernel-package hooks
+# visibly skip that target instead of leaving APT broken. Never select a neighbor.
+BUILD_EXCLUSIVE_KERNEL="^$"
+if python3 "${BASH_SOURCE[0]%/*}/scripts/source_selector.py" \
+    --kdir "${kernel_source_dir}" --kernel "${kernelver}" >/dev/null; then
+    BUILD_EXCLUSIVE_KERNEL=".*"
+fi
 # Quoted make prevents DKMS injecting unrestricted CPU-count parallelism.
-MAKE[0]="'make' KDIR=${kernel_source_dir} JOBS=2"
+MAKE[0]="'make' KDIR=${kernel_source_dir} KERNELRELEASE=${kernelver} JOBS=2"
 CLEAN="'make' clean"
