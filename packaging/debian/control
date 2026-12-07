@@ -11,9 +11,9 @@ Architecture: all
 Depends: ${misc:Depends}, python3, patch, kmod, iproute2, util-linux, build-essential
 Recommends: linux-headers-generic
 Description: TRISENSE Kernel Access standalone DKMS source
- Fixed Ubuntu WireGuard-derived module with minimal TRISENSE identity changes.
+ Fixed Ubuntu 6.8 GA WireGuard source with minimal TRISENSE identity changes.
  Installation builds through DKMS; it does not load the module or create links.
- Initial runtime validation is limited to Ubuntu 24.04 amd64, 7.0.0-30-generic.
+ Candidate target is Ubuntu 24.04 amd64, 6.8 GA; runtime validation is pending.
 
 Package: trisense-tools
 Section: net

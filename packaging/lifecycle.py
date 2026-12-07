@@ -72,7 +72,8 @@ def check_system():
     require(platform.machine() == 'x86_64' and output('dpkg', '--print-architecture') == 'amd64',
             'requires x86_64 / amd64')
     kernel = platform.release()
-    require(kernel == '7.0.0-30-generic', 'installer validation is limited to 7.0.0-30-generic')
+    require(re.fullmatch(r'6\.8\.0-[0-9]+-generic', kernel),
+            'candidate target is Ubuntu 24.04 GA 6.8; no kernel is installed or changed automatically')
     headers = Path('/lib/modules') / kernel / 'build'
     require((headers / 'Module.symvers').is_file() and (headers / 'include').is_dir(),
             f'missing matching kernel headers: linux-headers-{kernel}')
@@ -92,10 +93,15 @@ def check_system():
     require(not enforced, 'signature enforcement/Secure Boot requires administrator-provisioned trusted '
             'DKMS signing and validation; this deployment environment is not yet validated')
     print('MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change', flush=True)
-    framework = Path('/etc/dkms/framework.conf')
-    if framework.exists():
-        require(not re.search(r'^\s*modprobe_on_install\s*=\s*[\"\x27]?true', framework.read_text(), re.M),
-                'DKMS modprobe_on_install is enabled; automatic loading conflicts with this installer')
+    frameworks = [Path('/etc/dkms/framework.conf'),
+                  *Path('/etc/dkms/framework.conf.d').glob('*.conf')]
+    for framework in frameworks:
+        if framework.exists():
+            for line in framework.read_text().splitlines():
+                key, separator, value = line.partition('#')[0].partition('=')
+                if separator and key.strip() == 'modprobe_on_install':
+                    require(not value.strip().strip('\"\x27'),
+                            'DKMS modprobe_on_install is nonempty; automatic loading conflicts with this installer')
 
 
 def install(args):
@@ -149,7 +155,10 @@ def install(args):
 def uninstall(args):
     package_guard.guard('purge' if args.purge else 'remove')
     report()
-    subprocess.run(['apt-get', 'purge' if args.purge else 'remove', '-y', *PACKAGES], check=True)
+    present = [name for name, status in installed().items()
+               if status != 'absent' and not status.startswith('not-installed')]
+    if present:
+        subprocess.run(['apt-get', 'purge' if args.purge else 'remove', '-y', *present], check=True)
     require(not output('dkms', 'status', '-m', 'trisense'), 'trisense DKMS registration remains')
     require(not any(s.startswith('installed ') for s in installed().values()), 'package removal incomplete')
     report()

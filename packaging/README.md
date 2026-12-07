@@ -1,6 +1,7 @@
 # K03 软件包交付
 
-运行验证范围：Ubuntu 24.04 / amd64 / `7.0.0-30-generic`，仅独立测试 VM。
+候选目标：Ubuntu 24.04 / amd64 / 6.8 GA；`6.8.0-155-generic` 构建与静态验证通过。
+真实安装、加载和通信验收仍需独立 6.8 VM，当前 K03 尚未 PASS。
 这是 `0.3.0~rcN` 开发候选包，不是 V1.0 或生产部署声明。
 
 ## 构建
@@ -22,10 +23,11 @@ BUILD_INFO、独立安装/卸载脚本、本文档。该目录可整体复制，
 SHA256 只保证完整性，交付文件须通过可信渠道获取。
 
 `VERSION` 为默认唯一版本来源。升级验收可显式使用
-`make package PACKAGE_VERSION=0.3.0~rc1` 构建旧候选；源包 VERSION、DKMS、
-Debian、CLI、BUILD_INFO 同步采用覆盖值。冻结 K01 保留上游模块版本 `1.0.0`，
-不是产品 V1.0；映射见 BUILD_INFO、Git Commit、来源清单。不同候选的内核
-srcversion 可以相同，不人为改动核心制造版本差异。SDK 继续通过固定 K02 Commit
+`make package PACKAGE_VERSION=0.3.0~rc2` 构建旧候选；源包 VERSION、DKMS、
+Debian、CLI、BUILD_INFO 同步采用覆盖值。经用户授权采用 6.8 官方源码，保留上游模块版本 `1.0.0`，
+不是产品 V1.0；映射见 BUILD_INFO、Git Commit、来源清单。同源码候选的内核
+srcversion 可以相同，不人为改动核心制造版本差异。旧 K01 7.0 来源已归档，
+其运行 PASS 不适用于新 6.8 源码。SDK 继续通过固定 K02 Commit
 `46906590083ae2998fb106543f548a769fe4edf5` 提供，不另发 DEB。
 
 ## 安装
@@ -34,8 +36,8 @@ srcversion 可以相同，不人为改动核心制造版本差异。SDK 继续�
 
 ```sh
 sudo apt-get install --no-install-recommends dkms build-essential python3 patch kmod iproute2 util-linux mokutil linux-headers-$(uname -r)
-sudo scripts/install.sh build/packages --version 0.3.0~rc2
-# 独立交付目录中：sudo scripts/install.sh . --version 0.3.0~rc2
+sudo scripts/install.sh build/packages --version 0.3.0~rc3
+# 独立交付目录中：sudo scripts/install.sh . --version 0.3.0~rc3
 ```
 
 脚本检查 OS、架构、目标内核、headers、依赖、SHA256、签名限制，通过 apt 与
@@ -47,11 +49,11 @@ dh_dkms 安装。失败返回非零；保留 apt/dpkg 错误及
 检查 `/usr/bin/trisense-ctl version`；最小 CLI 文档安装在
 `/usr/share/doc/trisense-tools/CLI.md`，不依赖 wg/wg-quick，无独立服务。
 
-DKMS 使用标准 BUILD_EXCLUSIVE_KERNEL/ARCH 只自动构建已验证的
-`7.0.0-30-generic` / x86_64。发行版仍会检查最新已安装内核，范围外返回标准
-skip 状态 77。实际发现 `7.0.0-44-generic` 已改变 UDP tunnel API，冻结源码无法
-构建，不能声明支持。其他 KDIR 可通过仓库 K01 入口单独尝试，不能据此扩大交付
-兼容范围。跨内核升级为 NOT_TESTED，不安装新内核，不为此重启。
+DKMS 用标准 BUILD_EXCLUSIVE_KERNEL/ARCH 限定候选系列为 Ubuntu 6.8 GA generic /
+x86_64，不再要求 7.0，也不绑定单一 6.8 ABI。范围外返回 DKMS 标准 skip 77。
+其他 6.8 ABI 的自动重建不等于运行兼容承诺；本次只在 6.8.0-155 headers 构建
+并静态检查，真实跨内核升级为 NOT_TESTED。当前 7.0 VM 不安装此候选包、不切换
+内核、不重启。旧 7.0 源码在 6.8 上的失败及用户授权切换来源见 K03_RESULTS。
 
 ## 升级及恢复
 
@@ -98,7 +100,7 @@ remove 删除包，purge 额外清除 dpkg 管理的配置记录。当前无 con
 
 复用系统 DKMS 签名；系统可能在 `/var/lib/shim-signed/mok/` 生成本地密钥。
 私钥不进入 Git、源码、DEB 或交付目录，不自动登记 MOK，不改变安全策略。
-当前 VM 不强制签名。Secure Boot/Lockdown/强制签名需管理员先配置可信系统
+当前 VM 不强制签名，但并未在该机加载新的 6.8 模块。Secure Boot/Lockdown/强制签名需管理员先配置可信系统
 DKMS 证书，再独立验收；安装器拒绝尚未验证的强制环境，不绕过策略。
 Secure Boot 与长期稳定性为 NOT_TESTED。
 

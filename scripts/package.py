@@ -51,15 +51,18 @@ def main():
             'kernel_module_version': '1.0.0 (frozen upstream WIREGUARD_VERSION)',
             'upstream_commit': json.loads((ROOT / 'UPSTREAM_VERSION').read_text())['commit'],
             'build_time_utc': datetime.now(timezone.utc).isoformat(),
-            'runtime_validated_target': 'Ubuntu 24.04 amd64 / 7.0.0-30-generic',
+            'candidate_target': 'Ubuntu 24.04 amd64 / 6.8 GA',
+            'build_verified_kernel': '6.8.0-155-generic (see K03_RESULTS for evidence)',
+            'runtime_validated_target': None,
             'jobs': int(jobs)}
     (source / 'BUILD_INFO.json').write_text(json.dumps(info, indent=2) + '\n')
     (source / 'debian/changelog').write_text(
         f'trisense-kernel ({version}) noble; urgency=medium\n\n'
-        '  * K03 development candidate: frozen K01 module and K02 CLI.\n\n'
+        '  * K03 development candidate: official Ubuntu 6.8 GA source and frozen K02 CLI.\n\n'
         ' -- TRISENSE Kernel Access maintainers <trisense@localhost>  Mon, 07 Dec 2026 00:00:00 +0800\n')
     (source / 'debian/rules').chmod(0o755)
-    env = dict(os.environ, JOBS=jobs, GOMAXPROCS=jobs, DEB_BUILD_OPTIONS=f'parallel={jobs}')
+    env = dict(os.environ, JOBS=jobs, GOMAXPROCS=jobs, DEB_BUILD_OPTIONS=f'parallel={jobs}',
+               DPKG_DEB_THREADS_MAX=jobs)
     mode = {'all': '-b', 'kernel': '-A', 'tools': '-B'}[kind]
     # Dependencies are checked explicitly above; Go may be installed outside dpkg.
     run('dpkg-buildpackage', mode, '-us', '-uc', '-d', cwd=source, env=env)

@@ -4,9 +4,9 @@ BUILT_MODULE_NAME[0]="trisense"
 BUILT_MODULE_LOCATION[0]="build/module"
 DEST_MODULE_LOCATION[0]="/updates/dkms"
 AUTOINSTALL="yes"
-# Freeze the K01 API baseline. Other kernels require separate source validation.
+# Candidate target: Ubuntu 24.04 GA 6.8. Other series need separate validation.
 # DKMS returns its standard skip status (77) for out-of-scope kernels.
-BUILD_EXCLUSIVE_KERNEL="^7[.]0[.]0-30-generic$"
+BUILD_EXCLUSIVE_KERNEL="^6[.]8[.]0-[0-9]+-generic$"
 BUILD_EXCLUSIVE_ARCH="^x86_64$"
 # Quoted make prevents DKMS injecting unrestricted CPU-count parallelism.
 MAKE[0]="'make' KDIR=${kernel_source_dir} JOBS=2"

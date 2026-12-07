@@ -73,7 +73,10 @@ def main():
     require(re.search(r'\bgenl_family$', symbols, re.M) is not None, 'missing Netlink family')
     require(not re.search(r'\b__ksymtab_', symbols), 'unexpected module symbol exports')
     require(not (built / 'Module.symvers').read_text().strip(), 'unexpected exported symbols')
-    for name in ['.main.o.cmd', '.device.o.cmd', '.netlink.o.cmd', 'generated/.netlink.o.cmd']:
+    commands = ['.main.o.cmd', '.device.o.cmd', '.netlink.o.cmd']
+    if (UPSTREAM / 'drivers/net/wireguard/generated/netlink.c').is_file():
+        commands.append('generated/.netlink.o.cmd')
+    for name in commands:
         cmd = (built / name).read_text()
         require(re.search(r'-include (?:\S*/)?include/uapi/linux/wireguard\.h', cmd),
                 f'local renamed UAPI header was not used: {name}')

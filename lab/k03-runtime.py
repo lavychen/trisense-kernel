@@ -25,7 +25,7 @@ SPEC = importlib.util.spec_from_file_location('k02', ROOT / 'lab/k02-runtime.py'
 k02 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(k02)
 k01 = k02.k01
-OLD, NEW = '0.3.0~rc1', (ROOT / 'VERSION').read_text().strip()
+OLD, NEW = '0.3.0~rc2', (ROOT / 'VERSION').read_text().strip()
 NS_A, NS_B = 'tri-k03-a', 'tri-k03-b'
 FIELDS = ('DKMS_REGISTER_STATUS', 'DKMS_BUILD_STATUS', 'DKMS_INSTALL_STATUS',
           'MODULE_LOAD_STATUS', 'INSTALLED_CLI_STATUS', 'ENCRYPTED_CONNECTIVITY',
@@ -72,7 +72,7 @@ def main():
     log('K03_RUNTIME_DATE=' + datetime.now(ZoneInfo('Asia/Shanghai')).isoformat())
     k02.require(os.geteuid() == 0, 'BLOCKED: explicit normal root authentication required')
     k02.require(run('systemd-detect-virt').strip() == 'vmware', 'not authorized VMware')
-    k02.require(os.uname().release == '7.0.0-30-generic', 'wrong kernel')
+    k02.require(os.uname().release == '6.8.0-155-generic', 'BLOCKED: requires separately authorized 6.8 GA VM')
     k02.require(not Path('/sys/module/trisense').exists() and not Path('/usr/bin/trisense-ctl').exists(),
                 'pre-existing TRISENSE module or CLI; refusing to change')
     k02.require(not run('dkms', 'status', '-m', 'trisense').strip(), 'pre-existing trisense DKMS')
@@ -211,7 +211,7 @@ def main():
             if 'trisense' in k01.modules():
                 run('modprobe', '-r', 'trisense')
             # Restore initially absent packages, even on a failed stage.
-            run('apt-get', 'purge', '-y', 'trisense-kernel-dkms', 'trisense-tools')
+            run(ROOT / 'scripts/uninstall.sh', '--purge')
             for name in k01.MODULES_TO_CLEAN:
                 if name not in baseline['modules'] and name in k01.modules():
                     run('rmmod', name)

@@ -1,0 +1,7 @@
+?   	github.com/lavychen/trisense-kernel/sdk/examples/status	[no test files]
+?   	github.com/lavychen/trisense-kernel/sdk/internal/wginternal	[no test files]
+ok  	github.com/lavychen/trisense-kernel/sdk	(cached)
+?   	github.com/lavychen/trisense-kernel/sdk/internal/wgtest	[no test files]
+ok  	github.com/lavychen/trisense-kernel/sdk/internal/wglinux	(cached)
+ok  	github.com/lavychen/trisense-kernel/sdk/internal/wgtypes	(cached)
+ok  	github.com/lavychen/trisense-kernel/cmd/trisense-ctl	0.015s

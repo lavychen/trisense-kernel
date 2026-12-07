@@ -1,0 +1,18 @@
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+PASS: 35 pristine source/license files match SHA256 manifest
+PASS: applied patch matches build sources; all other upstream files unchanged
+PASS: vermagic release matches KDIR (native module unavailable for full comparison)
+PASS: real ELF trisense.ko; 189 imported symbols exported by target
+MODULE_NAME=trisense
+RTNL_LINK_TYPE=trisense
+NETLINK_FAMILY=trisense
+VERMAGIC=6.8.0-155-generic SMP preempt mod_unload modversions
+DEPENDENCIES=libcurve25519-generic,udp_tunnel,ip6_udp_tunnel,libchacha20poly1305,curve25519-x86_64
+MODULE_LOAD_STATUS=BLOCKED / NOT RUN (static verification only)
+NATIVE_COEXISTENCE=BLOCKED / NOT RUN (requires runtime acceptance)
+Static acceptance: PASS

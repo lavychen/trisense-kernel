@@ -1,0 +1,44 @@
+{
+  "project": "trisense-kernel",
+  "product": "TRISENSE Kernel Access",
+  "repository": "https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble",
+  "tag": "Ubuntu-hwe-7.0-7.0.0-30.30_24.04.1",
+  "commit": "b44290cc0ccc40ae4cd2b736453a66b821021150",
+  "tag_object": "51d49916f3a395a57eb2c1beac04618bd06875cc",
+  "linux_base_version": "7.0",
+  "source_package": "linux-hwe-7.0",
+  "source_version": "7.0.0-30.30~24.04.1",
+  "target_kernel": "7.0.0-30-generic",
+  "architecture": "x86_64",
+  "retrieval": "Official Ubuntu source package (orig + scoped distribution diff); tag confirmed by Git and Launchpad API",
+  "source_publication": "https://api.launchpad.net/devel/ubuntu/+archive/primary/+sourcepub/18688519",
+  "source_package_base_url": "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/linux-hwe-7.0/7.0.0-30.30~24.04.1/",
+  "archives": {
+    "linux-hwe-7.0_7.0.0.orig.tar.gz": {
+      "sha256": "c6343795c8c7e4feff55f5b309365c8e0eaf49cd6abcb412e32315313f149536",
+      "size": 254937830
+    },
+    "linux-hwe-7.0_7.0.0-30.30~24.04.1.diff.gz": {
+      "sha256": "91a45f5cf28f149bee8cfff8a9cefd7f710467535db52eac34c88103ed746809",
+      "size": 1988323
+    }
+  },
+  "source_scope": [
+    "drivers/net/wireguard/**",
+    "include/uapi/linux/wireguard.h",
+    "COPYING",
+    "LICENSES/preferred/GPL-2.0",
+    "LICENSES/exceptions/Linux-syscall-note"
+  ],
+  "distribution_diff_scope": [
+    "drivers/net/wireguard/device.c",
+    "drivers/net/wireguard/send.c"
+  ],
+  "file_manifest": "kernel/SOURCES.sha256",
+  "local_patch": "kernel/patches/0001-trisense-identity-and-external-build.patch",
+  "dsc": {
+    "filename": "linux-hwe-7.0_7.0.0-30.30~24.04.1.dsc",
+    "sha256": "40f75f7cb8ee224d7fdecc6aa470263b389503a50fa0ff048851d646943b4b48",
+    "signature_verification": "not performed; archive hashes checked against official HTTPS dsc"
+  }
+}

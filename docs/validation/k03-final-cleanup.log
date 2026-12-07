@@ -1,0 +1,7 @@
+RESOURCE_CLEANUP=PASS; original module set, stable host links, named namespaces and taint restored
+TRISENSE_PACKAGES=absent
+TRISENSE_MODULE=not loaded
+TRISENSE_DKMS=absent
+TEMP_SECRETS_AND_DELIVERIES=absent
+RUNNING_KERNEL=7.0.0-30-generic
+HEADERS_6.8=downloaded/extracted only, not installed

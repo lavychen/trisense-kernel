@@ -60,22 +60,25 @@ JSON apply 和只读状态，再进行真实双向加密 ping。先建立并验�
 
 ## K03 显式软件包验收
 
-只在本次明确授权的 VMware / Ubuntu 24.04 / `7.0.0-30-generic` 上运行；
-不由 Make 调用。需要正常 root 认证，拒绝已有 trisense 包、CLI 或已加载模块。
+当前候选采用用户授权的 Ubuntu 24.04 6.8 GA 官方源码；仅在另外明确授权且
+运行 `6.8.0-155-generic` 的独立 VMware 测试机执行，不由 Make 调用。
+当前 7.0 VM 不更换内核，不能运行以下真实验收。
 
 ```sh
-make package PACKAGE_VERSION=0.3.0~rc1
+make package PACKAGE_VERSION=0.3.0~rc2
 make package
 make verify-package
-sudo -n python3 lab/k03-runtime.py > docs/validation/k03-runtime.log 2>&1
+sudo -n python3 lab/k03-runtime.py > docs/validation/k03-runtime-6.8.log 2>&1
 ```
 
-脚本将交付目录复制到独立 `/var/tmp/trisense-k03-delivery-*`，从 `/` 运行安装器，
-仅使用 `/usr/bin/trisense-ctl` 与 `modprobe` 选择的 updates/dkms 模块。
-复用 K02 的 namespace transport、双向 ping、握手与计数验证函数，不重复完整
-SDK 验收。实验只拥有 `tri-k03-a/b` namespace 及其中的接口和临时密钥。
-覆盖真实重复安装、rc1→rc2 升级、命名空间内活动接口保护、加载中磁盘更新提示、
-显式维护重载、从已安装源码重新 DKMS build/install、remove 与 purge。
-finally 清理本次资源，恢复原先无 trisense 包/模块的状态，并核对原生 WireGuard、
-宿主接口、Family、Namespace、slab 活动引用及内核日志增量。
-原始 dmesg 保存在忽略目录 `build/k03-runtime/`，不输出或保留实验私钥。
+脚本拒绝已有 trisense 包、CLI 或已加载模块。将交付目录复制到独立
+`/var/tmp/trisense-k03-delivery-*`，从 `/` 运行安装器，只使用 `/usr/bin/trisense-ctl`
+及 modprobe 选择的 updates/dkms 模块。复用 K02 的 namespace transport、双向
+ping、握手与计数函数，不重复完整 SDK 验收。实验只拥有 tri-k03-a/b namespace、
+其中的接口和临时密钥。覆盖真实重复安装、rc2→rc3 升级、活动接口保护、加载中
+磁盘更新提示、显式重载、已安装源码 DKMS 重构建、remove 与 purge。finally
+清理本次资源、恢复初始无包/模块状态，核对原生 WireGuard、宿主接口、Family、
+Namespace、slab 活动引用及内核日志。原始 dmesg 保存在忽略目录 build/k03-runtime。
+
+旧 7.0 候选的 `docs/validation/k03-runtime.log` 是本次切换前的历史尝试，
+不能作为 6.8 运行证据，其中重复 purge 缺陷已修复并补做幂等性核对。

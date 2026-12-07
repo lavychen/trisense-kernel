@@ -1,0 +1,54 @@
+DKMS make.log for trisense-0.3.0~rc1 for kernel 7.0.0-44-generic (x86_64)
+Mon Dec  7 08:48:25 CST 2026
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+make -C "/lib/modules/7.0.0-44-generic/build" M="/var/lib/dkms/trisense/0.3.0~rc1/build/build/module" -j2 modules
+make[1]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: 进入目录“/var/lib/dkms/trisense/0.3.0~rc1/build/build/module”
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+warning: pahole version differs from the one used to build the kernel
+  The kernel was built with: 125
+  You are using:             0
+  CC [M]  main.o
+  CC [M]  noise.o
+  CC [M]  device.o
+  CC [M]  peer.o
+  CC [M]  timers.o
+  CC [M]  queueing.o
+  CC [M]  send.o
+  CC [M]  receive.o
+  CC [M]  socket.o
+  CC [M]  peerlookup.o
+socket.c: In function ‘wg_socket_init’:
+socket.c:393:36: error: passing argument 2 of ‘setup_udp_tunnel_sock’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  393 |         setup_udp_tunnel_sock(net, new4, &cfg);
+      |                                    ^~~~
+      |                                    |
+      |                                    struct socket *
+In file included from socket.c:17:
+/usr/src/linux-headers-7.0.0-44-generic/include/net/udp_tunnel.h:98:58: note: expected ‘struct sock *’ but argument is of type ‘struct socket *’
+   98 | void setup_udp_tunnel_sock(struct net *net, struct sock *sk,
+      |                                             ~~~~~~~~~~~~~^~
+socket.c:408:44: error: passing argument 2 of ‘setup_udp_tunnel_sock’ from incompatible pointer type [-Werror=incompatible-pointer-types]
+  408 |                 setup_udp_tunnel_sock(net, new6, &cfg);
+      |                                            ^~~~
+      |                                            |
+      |                                            struct socket *
+/usr/src/linux-headers-7.0.0-44-generic/include/net/udp_tunnel.h:98:58: note: expected ‘struct sock *’ but argument is of type ‘struct socket *’
+   98 | void setup_udp_tunnel_sock(struct net *net, struct sock *sk,
+      |                                             ~~~~~~~~~~~~~^~
+cc1: some warnings being treated as errors
+make[4]: *** [/usr/src/linux-headers-7.0.0-44-generic/scripts/Makefile.build:289：socket.o] 错误 1
+make[4]: *** 正在等待未完成的任务....
+make[3]: *** [/usr/src/linux-headers-7.0.0-44-generic/Makefile:2140：.] 错误 2
+make[2]: *** [/usr/src/linux-headers-7.0.0-44-generic/Makefile:248：__sub-make] 错误 2
+make[2]: 离开目录“/var/lib/dkms/trisense/0.3.0~rc1/build/build/module”
+make[1]: *** [Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make: *** [Makefile:10: all] Error 2

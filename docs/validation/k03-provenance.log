@@ -1,0 +1,10 @@
+ARCHIVE_SHA256 PASS linux-hwe-7.0_7.0.0.orig.tar.gz c6343795c8c7e4feff55f5b309365c8e0eaf49cd6abcb412e32315313f149536
+ARCHIVE_SHA256 PASS linux-hwe-7.0_7.0.0-30.30~24.04.1.diff.gz 91a45f5cf28f149bee8cfff8a9cefd7f710467535db52eac34c88103ed746809
+DSC_SHA256 PASS
+SCOPED_SOURCE_RECONSTRUCTION PASS 37 files; no complete Linux tree extracted
+DSC_SIGNATURE NOT_VERIFIED exit=2
+gpgv: Signature made Fri Aug  7 19:54:25 2026 CST
+gpgv:                using RSA key 39D301AC5273897591E5EFAB91D86A5B641A0426
+gpgv: Can't check signature: No public key
+
+GIT_BLOB_COMPARISON NOT_COMPLETED; release prerequisite remains

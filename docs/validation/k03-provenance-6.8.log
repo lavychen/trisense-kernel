@@ -1,0 +1,11 @@
+ARCHIVE_SHA256=PASS linux_6.8.0.orig.tar.gz 26512115972bdf017a4ac826cc7d3e9b0ba397d4f85cd330e4e4ff54c78061c8
+ARCHIVE_SHA256=PASS linux_6.8.0-155.155.diff.gz 9ba4391b6f8e154d6746dd4b3fc64f1e285c9a865c87ed89825a082d246ca778
+SOURCE_RECONSTRUCTION=PASS 35 scoped files, official orig + seven scoped distribution diffs
+GIT_TAG_AND_LAUNCHPAD_API=PASS b8921e0f3aeddc157c710f8a5e4132173a6a7687
+PROJECT_PATCH_SCOPE=Makefile/main.c/UAPI/peer.c/allowedips.c/ratelimiter.c only
+SDK_CORE_UNCHANGED=PASS vs 46906590083ae2998fb106543f548a769fe4edf5
+DSC_SIGNATURE=NOT_VERIFIED exit=2
+gpgv: Signature made Wed Dec  2 19:30:17 2026 CST
+gpgv:                using RSA key DB5D7CCAF3994E3395DA4D3EE8675DEECBEECEA3
+gpgv: Can't check signature: No public key
+GIT_BLOB_COMPARISON=NOT_COMPLETED; formal-release prerequisite

@@ -1,0 +1,307 @@
+make: Entering directory '/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2'
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+make -C "/home/lavy/codex-p/trisense-kernel/build/k03-headers/root/usr/src/linux-headers-6.8.0-155-generic" M="/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module" -j2 modules
+make[1]: Entering directory '/home/lavy/codex-p/trisense-kernel/build/k03-headers/root/usr/src/linux-headers-6.8.0-155-generic'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/main.o
+  CC [M]  /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.o
+In file included from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:8:
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/peer.h:23:38: error: field ‘addr’ has incomplete type
+   23 |                 struct sockaddr_inet addr;     /* Large enough for both address families */
+      |                                      ^~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c: In function ‘wg_noise_init’:
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:36:28: error: storage size of ‘blake’ isn’t known
+   36 |         struct blake2s_ctx blake;
+      |                            ^~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:39:17: warning: passing argument 5 of ‘blake2s’ makes integer from pointer without a cast [-Wint-conversion]
+   39 |                 handshake_init_chaining_key, NOISE_HASH_LEN);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                 |
+      |                 u8 * {aka unsigned char *}
+In file included from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/messages.h:11,
+                 from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.h:8,
+                 from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:6:
+./include/crypto/blake2s.h:90:62: note: expected ‘size_t’ {aka ‘const long unsigned int’} but argument is of type ‘u8 *’ {aka ‘unsigned char *’}
+   90 |                            const size_t outlen, const size_t inlen,
+      |                                                 ~~~~~~~~~~~~~^~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:36:28: warning: unused variable ‘blake’ [-Wunused-variable]
+   36 |         struct blake2s_ctx blake;
+      |                            ^~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c: In function ‘hmac’:
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:307:28: error: storage size of ‘blake’ isn’t known
+  307 |         struct blake2s_ctx blake;
+      |                            ^~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:307:28: warning: unused variable ‘blake’ [-Wunused-variable]
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c: In function ‘mix_hash’:
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:434:28: error: storage size of ‘blake’ isn’t known
+  434 |         struct blake2s_ctx blake;
+      |                            ^~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.c:434:28: warning: unused variable ‘blake’ [-Wunused-variable]
+make[3]: *** [scripts/Makefile.build:243：/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/noise.o] 错误 1
+make[3]: *** 正在等待未完成的任务....
+In file included from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/queueing.h:9,
+                 from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/main.c:9:
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/peer.h:23:38: error: field ‘addr’ has incomplete type
+   23 |                 struct sockaddr_inet addr;     /* Large enough for both address families */
+      |                                      ^~~~
+In file included from /home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/main.c:13:
+./include/uapi/linux/wireguard.h:134: warning: "WG_GENL_NAME" redefined
+  134 | #define WG_GENL_NAME "wireguard"
+      | 
+In file included from <command-line>:
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:10: note: this is the location of the previous definition
+   10 | #define WG_GENL_NAME    "trisense"
+      | 
+./include/uapi/linux/wireguard.h:139:6: error: redeclaration of ‘enum wg_cmd’
+  139 | enum wg_cmd {
+      |      ^~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:72:6: note: originally defined here
+   72 | enum wg_cmd {
+      |      ^~~~~~
+./include/uapi/linux/wireguard.h:140:9: error: redeclaration of enumerator ‘WG_CMD_GET_DEVICE’
+  140 |         WG_CMD_GET_DEVICE,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:73:9: note: previous definition of ‘WG_CMD_GET_DEVICE’ with type ‘enum wg_cmd’
+   73 |         WG_CMD_GET_DEVICE,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:141:9: error: redeclaration of enumerator ‘WG_CMD_SET_DEVICE’
+  141 |         WG_CMD_SET_DEVICE,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:74:9: note: previous definition of ‘WG_CMD_SET_DEVICE’ with type ‘enum wg_cmd’
+   74 |         WG_CMD_SET_DEVICE,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:142:9: error: redeclaration of enumerator ‘__WG_CMD_MAX’
+  142 |         __WG_CMD_MAX
+      |         ^~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:76:9: note: previous definition of ‘__WG_CMD_MAX’ with type ‘enum wg_cmd’
+   76 |         __WG_CMD_MAX
+      |         ^~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:146:6: error: redeclaration of ‘enum wgdevice_flag’
+  146 | enum wgdevice_flag {
+      |      ^~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:15:6: note: originally defined here
+   15 | enum wgdevice_flag {
+      |      ^~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:147:9: error: redeclaration of enumerator ‘WGDEVICE_F_REPLACE_PEERS’
+  147 |         WGDEVICE_F_REPLACE_PEERS = 1U << 0,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:16:9: note: previous definition of ‘WGDEVICE_F_REPLACE_PEERS’ with type ‘enum wgdevice_flag’
+   16 |         WGDEVICE_F_REPLACE_PEERS = 1,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:150:6: error: redeclaration of ‘enum wgdevice_attribute’
+  150 | enum wgdevice_attribute {
+      |      ^~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:29:6: note: originally defined here
+   29 | enum wgdevice_attribute {
+      |      ^~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:151:9: error: redeclaration of enumerator ‘WGDEVICE_A_UNSPEC’
+  151 |         WGDEVICE_A_UNSPEC,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:30:9: note: previous definition of ‘WGDEVICE_A_UNSPEC’ with type ‘enum wgdevice_attribute’
+   30 |         WGDEVICE_A_UNSPEC,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:152:9: error: redeclaration of enumerator ‘WGDEVICE_A_IFINDEX’
+  152 |         WGDEVICE_A_IFINDEX,
+      |         ^~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:31:9: note: previous definition of ‘WGDEVICE_A_IFINDEX’ with type ‘enum wgdevice_attribute’
+   31 |         WGDEVICE_A_IFINDEX,
+      |         ^~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:153:9: error: redeclaration of enumerator ‘WGDEVICE_A_IFNAME’
+  153 |         WGDEVICE_A_IFNAME,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:32:9: note: previous definition of ‘WGDEVICE_A_IFNAME’ with type ‘enum wgdevice_attribute’
+   32 |         WGDEVICE_A_IFNAME,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:154:9: error: redeclaration of enumerator ‘WGDEVICE_A_PRIVATE_KEY’
+  154 |         WGDEVICE_A_PRIVATE_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:33:9: note: previous definition of ‘WGDEVICE_A_PRIVATE_KEY’ with type ‘enum wgdevice_attribute’
+   33 |         WGDEVICE_A_PRIVATE_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:155:9: error: redeclaration of enumerator ‘WGDEVICE_A_PUBLIC_KEY’
+  155 |         WGDEVICE_A_PUBLIC_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:34:9: note: previous definition of ‘WGDEVICE_A_PUBLIC_KEY’ with type ‘enum wgdevice_attribute’
+   34 |         WGDEVICE_A_PUBLIC_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:156:9: error: redeclaration of enumerator ‘WGDEVICE_A_FLAGS’
+  156 |         WGDEVICE_A_FLAGS,
+      |         ^~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:35:9: note: previous definition of ‘WGDEVICE_A_FLAGS’ with type ‘enum wgdevice_attribute’
+   35 |         WGDEVICE_A_FLAGS,
+      |         ^~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:157:9: error: redeclaration of enumerator ‘WGDEVICE_A_LISTEN_PORT’
+  157 |         WGDEVICE_A_LISTEN_PORT,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:36:9: note: previous definition of ‘WGDEVICE_A_LISTEN_PORT’ with type ‘enum wgdevice_attribute’
+   36 |         WGDEVICE_A_LISTEN_PORT,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:158:9: error: redeclaration of enumerator ‘WGDEVICE_A_FWMARK’
+  158 |         WGDEVICE_A_FWMARK,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:37:9: note: previous definition of ‘WGDEVICE_A_FWMARK’ with type ‘enum wgdevice_attribute’
+   37 |         WGDEVICE_A_FWMARK,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:159:9: error: redeclaration of enumerator ‘WGDEVICE_A_PEERS’
+  159 |         WGDEVICE_A_PEERS,
+      |         ^~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:38:9: note: previous definition of ‘WGDEVICE_A_PEERS’ with type ‘enum wgdevice_attribute’
+   38 |         WGDEVICE_A_PEERS,
+      |         ^~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:160:9: error: redeclaration of enumerator ‘__WGDEVICE_A_LAST’
+  160 |         __WGDEVICE_A_LAST
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:40:9: note: previous definition of ‘__WGDEVICE_A_LAST’ with type ‘enum wgdevice_attribute’
+   40 |         __WGDEVICE_A_LAST
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:164:6: error: redeclaration of ‘enum wgpeer_flag’
+  164 | enum wgpeer_flag {
+      |      ^~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:19:6: note: originally defined here
+   19 | enum wgpeer_flag {
+      |      ^~~~~~~~~~~
+./include/uapi/linux/wireguard.h:165:9: error: redeclaration of enumerator ‘WGPEER_F_REMOVE_ME’
+  165 |         WGPEER_F_REMOVE_ME = 1U << 0,
+      |         ^~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:20:9: note: previous definition of ‘WGPEER_F_REMOVE_ME’ with type ‘enum wgpeer_flag’
+   20 |         WGPEER_F_REMOVE_ME = 1,
+      |         ^~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:166:9: error: redeclaration of enumerator ‘WGPEER_F_REPLACE_ALLOWEDIPS’
+  166 |         WGPEER_F_REPLACE_ALLOWEDIPS = 1U << 1,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:21:9: note: previous definition of ‘WGPEER_F_REPLACE_ALLOWEDIPS’ with type ‘enum wgpeer_flag’
+   21 |         WGPEER_F_REPLACE_ALLOWEDIPS = 2,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:167:9: error: redeclaration of enumerator ‘WGPEER_F_UPDATE_ONLY’
+  167 |         WGPEER_F_UPDATE_ONLY = 1U << 2,
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:22:9: note: previous definition of ‘WGPEER_F_UPDATE_ONLY’ with type ‘enum wgpeer_flag’
+   22 |         WGPEER_F_UPDATE_ONLY = 4,
+      |         ^~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:171:6: error: redeclaration of ‘enum wgpeer_attribute’
+  171 | enum wgpeer_attribute {
+      |      ^~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:44:6: note: originally defined here
+   44 | enum wgpeer_attribute {
+      |      ^~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:172:9: error: redeclaration of enumerator ‘WGPEER_A_UNSPEC’
+  172 |         WGPEER_A_UNSPEC,
+      |         ^~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:45:9: note: previous definition of ‘WGPEER_A_UNSPEC’ with type ‘enum wgpeer_attribute’
+   45 |         WGPEER_A_UNSPEC,
+      |         ^~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:173:9: error: redeclaration of enumerator ‘WGPEER_A_PUBLIC_KEY’
+  173 |         WGPEER_A_PUBLIC_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:46:9: note: previous definition of ‘WGPEER_A_PUBLIC_KEY’ with type ‘enum wgpeer_attribute’
+   46 |         WGPEER_A_PUBLIC_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:174:9: error: redeclaration of enumerator ‘WGPEER_A_PRESHARED_KEY’
+  174 |         WGPEER_A_PRESHARED_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:47:9: note: previous definition of ‘WGPEER_A_PRESHARED_KEY’ with type ‘enum wgpeer_attribute’
+   47 |         WGPEER_A_PRESHARED_KEY,
+      |         ^~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:175:9: error: redeclaration of enumerator ‘WGPEER_A_FLAGS’
+  175 |         WGPEER_A_FLAGS,
+      |         ^~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:48:9: note: previous definition of ‘WGPEER_A_FLAGS’ with type ‘enum wgpeer_attribute’
+   48 |         WGPEER_A_FLAGS,
+      |         ^~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:176:9: error: redeclaration of enumerator ‘WGPEER_A_ENDPOINT’
+  176 |         WGPEER_A_ENDPOINT,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:49:9: note: previous definition of ‘WGPEER_A_ENDPOINT’ with type ‘enum wgpeer_attribute’
+   49 |         WGPEER_A_ENDPOINT,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:177:9: error: redeclaration of enumerator ‘WGPEER_A_PERSISTENT_KEEPALIVE_INTERVAL’
+  177 |         WGPEER_A_PERSISTENT_KEEPALIVE_INTERVAL,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:50:9: note: previous definition of ‘WGPEER_A_PERSISTENT_KEEPALIVE_INTERVAL’ with type ‘enum wgpeer_attribute’
+   50 |         WGPEER_A_PERSISTENT_KEEPALIVE_INTERVAL,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:178:9: error: redeclaration of enumerator ‘WGPEER_A_LAST_HANDSHAKE_TIME’
+  178 |         WGPEER_A_LAST_HANDSHAKE_TIME,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:51:9: note: previous definition of ‘WGPEER_A_LAST_HANDSHAKE_TIME’ with type ‘enum wgpeer_attribute’
+   51 |         WGPEER_A_LAST_HANDSHAKE_TIME,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:179:9: error: redeclaration of enumerator ‘WGPEER_A_RX_BYTES’
+  179 |         WGPEER_A_RX_BYTES,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:52:9: note: previous definition of ‘WGPEER_A_RX_BYTES’ with type ‘enum wgpeer_attribute’
+   52 |         WGPEER_A_RX_BYTES,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:180:9: error: redeclaration of enumerator ‘WGPEER_A_TX_BYTES’
+  180 |         WGPEER_A_TX_BYTES,
+      |         ^~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:53:9: note: previous definition of ‘WGPEER_A_TX_BYTES’ with type ‘enum wgpeer_attribute’
+   53 |         WGPEER_A_TX_BYTES,
+      |         ^~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:181:9: error: redeclaration of enumerator ‘WGPEER_A_ALLOWEDIPS’
+  181 |         WGPEER_A_ALLOWEDIPS,
+      |         ^~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:54:9: note: previous definition of ‘WGPEER_A_ALLOWEDIPS’ with type ‘enum wgpeer_attribute’
+   54 |         WGPEER_A_ALLOWEDIPS,
+      |         ^~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:182:9: error: redeclaration of enumerator ‘WGPEER_A_PROTOCOL_VERSION’
+  182 |         WGPEER_A_PROTOCOL_VERSION,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:55:9: note: previous definition of ‘WGPEER_A_PROTOCOL_VERSION’ with type ‘enum wgpeer_attribute’
+   55 |         WGPEER_A_PROTOCOL_VERSION,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:183:9: error: redeclaration of enumerator ‘__WGPEER_A_LAST’
+  183 |         __WGPEER_A_LAST
+      |         ^~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:57:9: note: previous definition of ‘__WGPEER_A_LAST’ with type ‘enum wgpeer_attribute’
+   57 |         __WGPEER_A_LAST
+      |         ^~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:187:6: error: redeclaration of ‘enum wgallowedip_attribute’
+  187 | enum wgallowedip_attribute {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:61:6: note: originally defined here
+   61 | enum wgallowedip_attribute {
+      |      ^~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:188:9: error: redeclaration of enumerator ‘WGALLOWEDIP_A_UNSPEC’
+  188 |         WGALLOWEDIP_A_UNSPEC,
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:62:9: note: previous definition of ‘WGALLOWEDIP_A_UNSPEC’ with type ‘enum wgallowedip_attribute’
+   62 |         WGALLOWEDIP_A_UNSPEC,
+      |         ^~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:189:9: error: redeclaration of enumerator ‘WGALLOWEDIP_A_FAMILY’
+  189 |         WGALLOWEDIP_A_FAMILY,
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:63:9: note: previous definition of ‘WGALLOWEDIP_A_FAMILY’ with type ‘enum wgallowedip_attribute’
+   63 |         WGALLOWEDIP_A_FAMILY,
+      |         ^~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:190:9: error: redeclaration of enumerator ‘WGALLOWEDIP_A_IPADDR’
+  190 |         WGALLOWEDIP_A_IPADDR,
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:64:9: note: previous definition of ‘WGALLOWEDIP_A_IPADDR’ with type ‘enum wgallowedip_attribute’
+   64 |         WGALLOWEDIP_A_IPADDR,
+      |         ^~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:191:9: error: redeclaration of enumerator ‘WGALLOWEDIP_A_CIDR_MASK’
+  191 |         WGALLOWEDIP_A_CIDR_MASK,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:65:9: note: previous definition of ‘WGALLOWEDIP_A_CIDR_MASK’ with type ‘enum wgallowedip_attribute’
+   65 |         WGALLOWEDIP_A_CIDR_MASK,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~
+./include/uapi/linux/wireguard.h:192:9: error: redeclaration of enumerator ‘__WGALLOWEDIP_A_LAST’
+  192 |         __WGALLOWEDIP_A_LAST
+      |         ^~~~~~~~~~~~~~~~~~~~
+/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/include/uapi/linux/wireguard.h:68:9: note: previous definition of ‘__WGALLOWEDIP_A_LAST’ with type ‘enum wgallowedip_attribute’
+   68 |         __WGALLOWEDIP_A_LAST
+      |         ^~~~~~~~~~~~~~~~~~~~
+make[3]: *** [scripts/Makefile.build:243：/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module/main.o] 错误 1
+make[2]: *** [/home/lavy/codex-p/trisense-kernel/build/k03-headers/root/usr/src/linux-headers-6.8.0-155-generic/Makefile:1961：/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2/build/module] 错误 2
+make[1]: *** [Makefile:240: __sub-make] Error 2
+make[1]: Leaving directory '/home/lavy/codex-p/trisense-kernel/build/k03-headers/root/usr/src/linux-headers-6.8.0-155-generic'
+make: *** [Makefile:10: all] Error 2
+make: Leaving directory '/home/lavy/codex-p/trisense-kernel/build/k03-compat/usr/src/trisense-0.3.0~rc2'

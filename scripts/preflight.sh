@@ -7,8 +7,8 @@ printf '\nBuild tools:\n'
 for tool in gcc make python3 patch modinfo nm readelf strings sha256sum rg; do
     command -v "$tool" || { echo "BLOCKED: missing $tool" >&2; exit 1; }
 done
-gcc --version | head -1
-make --version | head -1
+gcc --version | sed -n '1p'
+make --version | sed -n '1p'
 if command -v go >/dev/null; then go version; else echo 'Go: absent (not needed for K01)'; fi
 for file in Makefile Module.symvers include/generated/utsrelease.h include/generated/autoconf.h; do
     test -s "$kdir/$file" || { echo "BLOCKED: missing $kdir/$file" >&2; exit 1; }

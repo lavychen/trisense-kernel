@@ -1,0 +1,5 @@
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+UNINSTALL_STATUS=PASS; shared dependencies and customer configuration retained

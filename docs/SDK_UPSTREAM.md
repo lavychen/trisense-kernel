@@ -53,3 +53,12 @@ SDK 使用现有追加或明确替换整份 AllowedIPs 的上游语义，不改�
 仅首批设置 REPLACE_PEERS，同一 Peer 仅首批设置 REPLACE_ALLOWEDIPS。
 Multipart 回读按公钥合并 Peer 和 AllowedIPs。真实测试使用 40 Peer、600 AllowedIPs，
 这只是功能验证，不属于压力、吞吐或长期稳定性验收。
+
+## K03 授权切换至 6.8 GA
+
+K03 经用户授权将模块源码更换为 Ubuntu `linux 6.8.0-155.155`。SDK 目录逐字
+保持 K02 Commit 不变。重新核对 6.8 UAPI：GET/SET、Device 与 Peer 属性、
+AllowedIP FAMILY/IPADDR/CIDR_MASK、key length、Family version 及 SDK 使用的
+flags 与上表一致。6.8 不包含后来的 AllowedIP FLAGS=4/REMOVE_ME，SDK 本来
+不使用该功能。没有从原生 Family 回退；新基线的真实 SDK/CLI 运行需 6.8 VM
+重新验收，历史 K02 PASS 不替代此项。

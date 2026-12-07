@@ -1,0 +1,808 @@
+K03_RUNTIME_DATE=2026-12-07T08:52:05.746309+08:00
+$ systemd-detect-virt
+vmware
+$ dkms status -m trisense
+$ ip netns list
+$ ip -j -d link show
+LINKS={"br-229131d05883": {"address": "5e:e6:f1:e6:3b:d6", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 71, "ifname": "br-229131d05883", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-2b17e2e80034": {"address": "de:39:ae:8b:f1:d5", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1360, "ifname": "br-2b17e2e80034", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-2db6afad4cc2": {"address": "c6:eb:7b:73:10:08", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1057, "ifname": "br-2db6afad4cc2", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-34e9433ebb69": {"address": "12:19:f6:82:80:d3", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1958, "ifname": "br-34e9433ebb69", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-435af543102c": {"address": "9a:58:5d:c7:20:91", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1362, "ifname": "br-435af543102c", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-70c8c9ef8a1c": {"address": "66:c8:9e:52:56:b3", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1967, "ifname": "br-70c8c9ef8a1c", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-85d4da393b05": {"address": "ce:09:ca:a6:a7:65", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1475, "ifname": "br-85d4da393b05", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-89556217c29b": {"address": "ce:a5:c2:ee:e2:a9", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1547, "ifname": "br-89556217c29b", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-8fd30756609f": {"address": "c2:32:9e:e3:34:d7", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1787, "ifname": "br-8fd30756609f", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-9ce3fe49a5d2": {"address": "6a:46:30:cb:a5:71", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 6, "ifname": "br-9ce3fe49a5d2", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-9f5880321e61": {"address": "b2:dc:04:17:70:27", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 4, "ifname": "br-9f5880321e61", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-a23d9b9fffc9": {"address": "9e:02:7d:fe:df:05", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 886, "ifname": "br-a23d9b9fffc9", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-c2efb88bfff9": {"address": "02:7b:be:7b:1f:98", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1988, "ifname": "br-c2efb88bfff9", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-c4c3e9914e21": {"address": "1e:4a:83:61:22:60", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1871, "ifname": "br-c4c3e9914e21", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-c7f11c912575": {"address": "2e:00:e1:aa:98:f0", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1761, "ifname": "br-c7f11c912575", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-d8683abe0bc6": {"address": "2a:36:ab:45:a5:20", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 778, "ifname": "br-d8683abe0bc6", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-e89ba14e93e0": {"address": "ae:c8:92:76:57:7a", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1872, "ifname": "br-e89ba14e93e0", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-f0fc28a96b6e": {"address": "66:3d:57:e4:ae:27", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1873, "ifname": "br-f0fc28a96b6e", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-f30ebe69ce66": {"address": "36:c2:c1:3a:ca:c8", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1789, "ifname": "br-f30ebe69ce66", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "br-fdad8c616633": {"address": "f6:53:4a:8a:d7:a5", "flags": ["NO-CARRIER", "BROADCAST", "MULTICAST", "UP"], "ifindex": 1537, "ifname": "br-fdad8c616633", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "docker0": {"address": "a2:20:cb:49:7a:e2", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 3, "ifname": "docker0", "kind": "bridge", "link_index": null, "master": null, "mtu": 1500}, "ens160": {"address": "00:50:56:bc:75:98", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 2, "ifname": "ens160", "kind": null, "link_index": null, "master": null, "mtu": 1500}, "ens192": {"address": "00:0c:29:f8:09:b0", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1326, "ifname": "ens192", "kind": null, "link_index": null, "master": null, "mtu": 1500}, "lo": {"address": "00:00:00:00:00:00", "flags": ["LOOPBACK", "UP", "LOWER_UP"], "ifindex": 1, "ifname": "lo", "kind": null, "link_index": null, "master": null, "mtu": 65536}, "veth2c760ab": {"address": "a2:1d:83:f4:2c:ce", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1725, "ifname": "veth2c760ab", "kind": "veth", "link_index": 2, "master": "br-d8683abe0bc6", "mtu": 1500}, "veth83e740a": {"address": "5e:61:23:f5:fe:af", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1977, "ifname": "veth83e740a", "kind": "veth", "link_index": 2, "master": "br-c7f11c912575", "mtu": 1500}, "vethcb0266d": {"address": "d2:ca:c0:96:40:27", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1724, "ifname": "vethcb0266d", "kind": "veth", "link_index": 2, "master": "br-d8683abe0bc6", "mtu": 1500}, "vethcb9d7c3": {"address": "06:33:30:40:c5:18", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1978, "ifname": "vethcb9d7c3", "kind": "veth", "link_index": 2, "master": "br-c7f11c912575", "mtu": 1500}, "vethde27a53": {"address": "ce:01:d1:a9:44:f0", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1713, "ifname": "vethde27a53", "kind": "veth", "link_index": 2, "master": "docker0", "mtu": 1500}, "vethfcf0076": {"address": "3a:50:33:7b:7e:a8", "flags": ["BROADCAST", "MULTICAST", "UP", "LOWER_UP"], "ifindex": 1983, "ifname": "vethfcf0076", "kind": "veth", "link_index": 2, "master": "br-c7f11c912575", "mtu": 1500}}
+KERNEL_LOG_BEFORE_SHA256=fc96ee23e2af828b874ce228acb6449da9d2459793393594cdfcee7d2c49067e
+$ modinfo -n wireguard
+/lib/modules/7.0.0-30-generic/kernel/drivers/net/wireguard/wireguard.ko.zst
+BASELINE_TAINT=12288
+INDEPENDENT_DELIVERY=/var/tmp/trisense-k03-delivery-mk6nvaf2
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/install.sh /var/tmp/trisense-k03-delivery-mk6nvaf2 --version 0.3.0~rc1
+LOCKDOWN=[none] integrity confidentiality
+SECURE_BOOT=EFI variables are not supported on this system
+MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+BEFORE_INSTALL
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  gyp handlebars libjs-async libjs-events libjs-inherits libjs-is-typedarray
+  libjs-prettify libjs-regenerate libjs-source-map libjs-sprintf-js
+  libjs-typedarray-to-buffer libssl-dev libuv1-dev node-abbrev
+  node-ampproject-remapping node-ansi-escapes node-ansi-regex node-ansi-styles
+  node-aproba node-are-we-there-yet node-argparse node-arrify node-async
+  node-async-each node-auto-bind node-babel-plugin-add-module-exports
+  node-babel7-runtime node-balanced-match node-base64-js
+  node-binary-extensions node-brace-expansion node-busboy node-camelcase
+  node-caniuse-lite node-chownr node-chrome-trace-event node-ci-info
+  node-cjs-module-lexer node-cli-boxes node-cli-cursor node-clone
+  node-clone-deep node-collection-visit node-color-convert node-color-name
+  node-colors node-commander node-commondir node-concat-stream
+  node-console-control-strings node-convert-source-map node-core-js
+  node-core-js-pure node-core-util-is node-data-uri-to-buffer
+  node-decompress-response node-deep-is node-defaults node-define-property
+  node-delegates node-depd node-diff node-electron-to-chromium node-encoding
+  node-end-of-stream node-err-code node-error-ex node-es-module-lexer
+  node-escape-string-regexp node-eslint-utils node-eslint-visitor-keys
+  node-esquery node-estraverse node-esutils node-events node-fancy-log
+  node-fast-deep-equal node-fast-levenshtein node-fetch node-find-up
+  node-flatted node-for-in node-for-own node-foreground-child
+  node-fs-readdir-recursive node-fs-write-stream-atomic node-fs.realpath
+  node-function-bind node-functional-red-black-tree node-get-caller-file
+  node-get-stream node-get-value node-glob node-globals node-got
+  node-graceful-fs node-growl node-has-flag node-has-unicode node-has-value
+  node-has-values node-hosted-git-info node-iconv-lite node-ieee754 node-iferr
+  node-imurmurhash node-indent-string node-inflight node-inherits node-ini
+  node-interpret node-ip node-ip-regex node-is-arrayish node-is-binary-path
+  node-is-buffer node-is-descriptor node-is-extendable node-is-extglob
+  node-is-path-cwd node-is-plain-obj node-is-plain-object node-is-stream
+  node-is-typedarray node-is-windows node-isarray node-isexe node-isobject
+  node-js-tokens node-jsesc node-json-buffer node-json-parse-better-errors
+  node-json-schema node-json-schema-traverse node-json-stable-stringify
+  node-jsonify node-jsonparse node-kind-of node-levn node-loader-runner
+  node-locate-path node-lodash-packages node-log-driver node-lowercase-keys
+  node-lru-cache node-map-visit node-memfs node-merge-stream
+  node-mimic-response node-minimatch node-minimist node-minipass
+  node-mixin-deep node-mute-stream node-n3 node-negotiator node-neo-async
+  node-npm-run-path node-object-inspect node-object-visit node-once
+  node-optimist node-optionator node-osenv node-p-cancelable node-p-limit
+  node-p-locate node-p-map node-pascalcase node-path-dirname node-path-exists
+  node-path-is-absolute node-path-is-inside node-path-type node-pify
+  node-pkg-dir node-postcss-value-parser node-prelude-ls
+  node-process-nextick-args node-promise-inflight node-promise-retry
+  node-promzard node-prr node-pump node-punycode node-quick-lru
+  node-randombytes node-read node-readable-stream node-rechoir node-regenerate
+  node-regenerate-unicode-properties node-regenerator-runtime
+  node-regenerator-transform node-regexpp node-regjsgen node-repeat-string
+  node-require-directory node-require-from-string node-resolve
+  node-resolve-cwd node-resolve-from node-restore-cursor node-resumer
+  node-retry node-run-queue node-safe-buffer node-sellside-emitter
+  node-serialize-javascript node-set-blocking node-set-immediate-shim
+  node-shebang-command node-shebang-regex node-shell-quote node-signal-exit
+  node-slash node-slice-ansi node-source-list-map node-source-map
+  node-source-map-support node-spdx-correct node-spdx-exceptions
+  node-spdx-expression-parse node-spdx-license-ids node-sprintf-js node-ssri
+  node-stack-utils node-string-decoder node-strip-bom node-strip-json-comments
+  node-supports-color node-tapable node-terser node-text-table node-through
+  node-time-stamp node-to-fast-properties node-tslib node-type-check
+  node-typedarray node-typedarray-to-buffer node-undici
+  node-unicode-canonical-property-names-ecmascript
+  node-unicode-match-property-value-ecmascript
+  node-unicode-property-aliases-ecmascript node-unique-filename
+  node-unset-value node-uri-js node-util-deprecate node-uuid node-v8flags
+  node-validate-npm-package-license node-wcwidth.js node-webpack-sources
+  node-wordwrap node-wrappy node-write-file-atomic node-xtend node-y18n
+  node-yallist node-yaml
+Use 'sudo apt autoremove' to remove them.
+Recommended packages:
+  linux-headers-generic
+The following NEW packages will be installed:
+  trisense-kernel-dkms trisense-tools
+0 upgraded, 2 newly installed, 0 to remove and 158 not upgraded.
+Need to get 0 B/1141 kB of archives.
+After this operation, 3140 kB of additional disk space will be used.
+Get:1 /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-kernel-dkms_0.3.0~rc1_all.deb trisense-kernel-dkms all 0.3.0~rc1 [66.4 kB]
+Get:2 /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-tools_0.3.0~rc1_amd64.deb trisense-tools amd64 0.3.0~rc1 [1075 kB]
+Selecting previously unselected package trisense-kernel-dkms.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 239450 files and directories currently installed.)
+Preparing to unpack .../trisense-kernel-dkms_0.3.0~rc1_all.deb ...
+Unpacking trisense-kernel-dkms (0.3.0~rc1) ...
+Selecting previously unselected package trisense-tools.
+Preparing to unpack .../trisense-tools_0.3.0~rc1_amd64.deb ...
+Unpacking trisense-tools (0.3.0~rc1) ...
+Setting up trisense-tools (0.3.0~rc1) ...
+Setting up trisense-kernel-dkms (0.3.0~rc1) ...
+Loading new trisense-0.3.0~rc1 DKMS files...
+Building for 7.0.0-30-generic 7.0.0-44-generic
+Building initial module for 7.0.0-30-generic
+Done.
+
+trisense.ko.zst:
+Running module version sanity check.
+ - Original module
+   - No original module exists within this kernel
+ - Installation
+   - Installing to /lib/modules/7.0.0-30-generic/updates/dkms/
+depmod....
+Building initial module for 7.0.0-44-generic
+Error! The /var/lib/dkms/trisense/0.3.0~rc1/7.0.0-44-generic/x86_64/dkms.conf for module trisense includes a BUILD_EXCLUSIVE directive which does not match this kernel/arch/config.
+This indicates that it should not be built.
+Skipped.
+DKMS_STATUS=trisense/0.3.0~rc1, 7.0.0-30-generic, x86_64: installed
+DISK_MODULE=/lib/modules/7.0.0-30-generic/updates/dkms/trisense.ko.zst
+DISK_MODULE_VERSION=1.0.0
+DISK_MODULE_SRCVERSION=8C40458D05C792237780797
+DISK_MODULE_SIGNER=
+trisense-ctl 0.3.0~rc1 (243405646b74f58da8500aa862a04f4663b5d017+dirty)
+DISK_PACKAGES={"trisense-kernel-dkms": "installed 0.3.0~rc1", "trisense-tools": "installed 0.3.0~rc1"}
+RUNNING_MODULE=not loaded
+INSTALL_STATUS=PASS; module loading and interface creation require explicit separate commands
+$ dkms status -m trisense -v 0.3.0~rc1 -k 7.0.0-30-generic
+trisense/0.3.0~rc1, 7.0.0-30-generic, x86_64: installed
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-kernel-dkms
+installed 0.3.0~rc1
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-tools
+installed 0.3.0~rc1
+$ /usr/bin/trisense-ctl version
+trisense-ctl 0.3.0~rc1 (243405646b74f58da8500aa862a04f4663b5d017+dirty)
+$ apt-get install --reinstall -y --no-install-recommends /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-kernel-dkms_0.3.0~rc1_all.deb /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-tools_0.3.0~rc1_amd64.deb
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  gyp handlebars libjs-async libjs-events libjs-inherits libjs-is-typedarray
+  libjs-prettify libjs-regenerate libjs-source-map libjs-sprintf-js
+  libjs-typedarray-to-buffer libssl-dev libuv1-dev node-abbrev
+  node-ampproject-remapping node-ansi-escapes node-ansi-regex node-ansi-styles
+  node-aproba node-are-we-there-yet node-argparse node-arrify node-async
+  node-async-each node-auto-bind node-babel-plugin-add-module-exports
+  node-babel7-runtime node-balanced-match node-base64-js
+  node-binary-extensions node-brace-expansion node-busboy node-camelcase
+  node-caniuse-lite node-chownr node-chrome-trace-event node-ci-info
+  node-cjs-module-lexer node-cli-boxes node-cli-cursor node-clone
+  node-clone-deep node-collection-visit node-color-convert node-color-name
+  node-colors node-commander node-commondir node-concat-stream
+  node-console-control-strings node-convert-source-map node-core-js
+  node-core-js-pure node-core-util-is node-data-uri-to-buffer
+  node-decompress-response node-deep-is node-defaults node-define-property
+  node-delegates node-depd node-diff node-electron-to-chromium node-encoding
+  node-end-of-stream node-err-code node-error-ex node-es-module-lexer
+  node-escape-string-regexp node-eslint-utils node-eslint-visitor-keys
+  node-esquery node-estraverse node-esutils node-events node-fancy-log
+  node-fast-deep-equal node-fast-levenshtein node-fetch node-find-up
+  node-flatted node-for-in node-for-own node-foreground-child
+  node-fs-readdir-recursive node-fs-write-stream-atomic node-fs.realpath
+  node-function-bind node-functional-red-black-tree node-get-caller-file
+  node-get-stream node-get-value node-glob node-globals node-got
+  node-graceful-fs node-growl node-has-flag node-has-unicode node-has-value
+  node-has-values node-hosted-git-info node-iconv-lite node-ieee754 node-iferr
+  node-imurmurhash node-indent-string node-inflight node-inherits node-ini
+  node-interpret node-ip node-ip-regex node-is-arrayish node-is-binary-path
+  node-is-buffer node-is-descriptor node-is-extendable node-is-extglob
+  node-is-path-cwd node-is-plain-obj node-is-plain-object node-is-stream
+  node-is-typedarray node-is-windows node-isarray node-isexe node-isobject
+  node-js-tokens node-jsesc node-json-buffer node-json-parse-better-errors
+  node-json-schema node-json-schema-traverse node-json-stable-stringify
+  node-jsonify node-jsonparse node-kind-of node-levn node-loader-runner
+  node-locate-path node-lodash-packages node-log-driver node-lowercase-keys
+  node-lru-cache node-map-visit node-memfs node-merge-stream
+  node-mimic-response node-minimatch node-minimist node-minipass
+  node-mixin-deep node-mute-stream node-n3 node-negotiator node-neo-async
+  node-npm-run-path node-object-inspect node-object-visit node-once
+  node-optimist node-optionator node-osenv node-p-cancelable node-p-limit
+  node-p-locate node-p-map node-pascalcase node-path-dirname node-path-exists
+  node-path-is-absolute node-path-is-inside node-path-type node-pify
+  node-pkg-dir node-postcss-value-parser node-prelude-ls
+  node-process-nextick-args node-promise-inflight node-promise-retry
+  node-promzard node-prr node-pump node-punycode node-quick-lru
+  node-randombytes node-read node-readable-stream node-rechoir node-regenerate
+  node-regenerate-unicode-properties node-regenerator-runtime
+  node-regenerator-transform node-regexpp node-regjsgen node-repeat-string
+  node-require-directory node-require-from-string node-resolve
+  node-resolve-cwd node-resolve-from node-restore-cursor node-resumer
+  node-retry node-run-queue node-safe-buffer node-sellside-emitter
+  node-serialize-javascript node-set-blocking node-set-immediate-shim
+  node-shebang-command node-shebang-regex node-shell-quote node-signal-exit
+  node-slash node-slice-ansi node-source-list-map node-source-map
+  node-source-map-support node-spdx-correct node-spdx-exceptions
+  node-spdx-expression-parse node-spdx-license-ids node-sprintf-js node-ssri
+  node-stack-utils node-string-decoder node-strip-bom node-strip-json-comments
+  node-supports-color node-tapable node-terser node-text-table node-through
+  node-time-stamp node-to-fast-properties node-tslib node-type-check
+  node-typedarray node-typedarray-to-buffer node-undici
+  node-unicode-canonical-property-names-ecmascript
+  node-unicode-match-property-value-ecmascript
+  node-unicode-property-aliases-ecmascript node-unique-filename
+  node-unset-value node-uri-js node-util-deprecate node-uuid node-v8flags
+  node-validate-npm-package-license node-wcwidth.js node-webpack-sources
+  node-wordwrap node-wrappy node-write-file-atomic node-xtend node-y18n
+  node-yallist node-yaml
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 2 reinstalled, 0 to remove and 158 not upgraded.
+Need to get 0 B/1141 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-kernel-dkms_0.3.0~rc1_all.deb trisense-kernel-dkms all 0.3.0~rc1 [66.4 kB]
+Get:2 /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-tools_0.3.0~rc1_amd64.deb trisense-tools amd64 0.3.0~rc1 [1075 kB]
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 239565 files and directories currently installed.)
+Preparing to unpack .../trisense-kernel-dkms_0.3.0~rc1_all.deb ...
+Module trisense-0.3.0~rc1 for kernel 7.0.0-30-generic (x86_64).
+Before uninstall, this module version was ACTIVE on this kernel.
+
+trisense.ko.zst:
+ - Uninstallation
+   - Deleting from: /lib/modules/7.0.0-30-generic/updates/dkms/
+ - Original module
+   - No original module was found for this module on this kernel.
+   - Use the dkms install command to reinstall any previous module version.
+depmod....
+Deleting module trisense-0.3.0~rc1 completely from the DKMS tree.
+Unpacking trisense-kernel-dkms (0.3.0~rc1) over (0.3.0~rc1) ...
+Preparing to unpack .../trisense-tools_0.3.0~rc1_amd64.deb ...
+Unpacking trisense-tools (0.3.0~rc1) over (0.3.0~rc1) ...
+Setting up trisense-tools (0.3.0~rc1) ...
+Setting up trisense-kernel-dkms (0.3.0~rc1) ...
+Loading new trisense-0.3.0~rc1 DKMS files...
+Building for 7.0.0-30-generic 7.0.0-44-generic
+Building initial module for 7.0.0-30-generic
+Done.
+
+trisense.ko.zst:
+Running module version sanity check.
+ - Original module
+   - No original module exists within this kernel
+ - Installation
+   - Installing to /lib/modules/7.0.0-30-generic/updates/dkms/
+depmod....
+Building initial module for 7.0.0-44-generic
+Error! The /var/lib/dkms/trisense/0.3.0~rc1/7.0.0-44-generic/x86_64/dkms.conf for module trisense includes a BUILD_EXCLUSIVE directive which does not match this kernel/arch/config.
+This indicates that it should not be built.
+Skipped.
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/install.sh /var/tmp/trisense-k03-delivery-mk6nvaf2 --version 0.3.0~rc1
+LOCKDOWN=[none] integrity confidentiality
+SECURE_BOOT=EFI variables are not supported on this system
+MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+BEFORE_INSTALL
+DISK_PACKAGES={"trisense-kernel-dkms": "installed 0.3.0~rc1", "trisense-tools": "installed 0.3.0~rc1"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+trisense-kernel-dkms is already the newest version (0.3.0~rc1).
+trisense-tools is already the newest version (0.3.0~rc1).
+The following packages were automatically installed and are no longer required:
+  gyp handlebars libjs-async libjs-events libjs-inherits libjs-is-typedarray
+  libjs-prettify libjs-regenerate libjs-source-map libjs-sprintf-js
+  libjs-typedarray-to-buffer libssl-dev libuv1-dev node-abbrev
+  node-ampproject-remapping node-ansi-escapes node-ansi-regex node-ansi-styles
+  node-aproba node-are-we-there-yet node-argparse node-arrify node-async
+  node-async-each node-auto-bind node-babel-plugin-add-module-exports
+  node-babel7-runtime node-balanced-match node-base64-js
+  node-binary-extensions node-brace-expansion node-busboy node-camelcase
+  node-caniuse-lite node-chownr node-chrome-trace-event node-ci-info
+  node-cjs-module-lexer node-cli-boxes node-cli-cursor node-clone
+  node-clone-deep node-collection-visit node-color-convert node-color-name
+  node-colors node-commander node-commondir node-concat-stream
+  node-console-control-strings node-convert-source-map node-core-js
+  node-core-js-pure node-core-util-is node-data-uri-to-buffer
+  node-decompress-response node-deep-is node-defaults node-define-property
+  node-delegates node-depd node-diff node-electron-to-chromium node-encoding
+  node-end-of-stream node-err-code node-error-ex node-es-module-lexer
+  node-escape-string-regexp node-eslint-utils node-eslint-visitor-keys
+  node-esquery node-estraverse node-esutils node-events node-fancy-log
+  node-fast-deep-equal node-fast-levenshtein node-fetch node-find-up
+  node-flatted node-for-in node-for-own node-foreground-child
+  node-fs-readdir-recursive node-fs-write-stream-atomic node-fs.realpath
+  node-function-bind node-functional-red-black-tree node-get-caller-file
+  node-get-stream node-get-value node-glob node-globals node-got
+  node-graceful-fs node-growl node-has-flag node-has-unicode node-has-value
+  node-has-values node-hosted-git-info node-iconv-lite node-ieee754 node-iferr
+  node-imurmurhash node-indent-string node-inflight node-inherits node-ini
+  node-interpret node-ip node-ip-regex node-is-arrayish node-is-binary-path
+  node-is-buffer node-is-descriptor node-is-extendable node-is-extglob
+  node-is-path-cwd node-is-plain-obj node-is-plain-object node-is-stream
+  node-is-typedarray node-is-windows node-isarray node-isexe node-isobject
+  node-js-tokens node-jsesc node-json-buffer node-json-parse-better-errors
+  node-json-schema node-json-schema-traverse node-json-stable-stringify
+  node-jsonify node-jsonparse node-kind-of node-levn node-loader-runner
+  node-locate-path node-lodash-packages node-log-driver node-lowercase-keys
+  node-lru-cache node-map-visit node-memfs node-merge-stream
+  node-mimic-response node-minimatch node-minimist node-minipass
+  node-mixin-deep node-mute-stream node-n3 node-negotiator node-neo-async
+  node-npm-run-path node-object-inspect node-object-visit node-once
+  node-optimist node-optionator node-osenv node-p-cancelable node-p-limit
+  node-p-locate node-p-map node-pascalcase node-path-dirname node-path-exists
+  node-path-is-absolute node-path-is-inside node-path-type node-pify
+  node-pkg-dir node-postcss-value-parser node-prelude-ls
+  node-process-nextick-args node-promise-inflight node-promise-retry
+  node-promzard node-prr node-pump node-punycode node-quick-lru
+  node-randombytes node-read node-readable-stream node-rechoir node-regenerate
+  node-regenerate-unicode-properties node-regenerator-runtime
+  node-regenerator-transform node-regexpp node-regjsgen node-repeat-string
+  node-require-directory node-require-from-string node-resolve
+  node-resolve-cwd node-resolve-from node-restore-cursor node-resumer
+  node-retry node-run-queue node-safe-buffer node-sellside-emitter
+  node-serialize-javascript node-set-blocking node-set-immediate-shim
+  node-shebang-command node-shebang-regex node-shell-quote node-signal-exit
+  node-slash node-slice-ansi node-source-list-map node-source-map
+  node-source-map-support node-spdx-correct node-spdx-exceptions
+  node-spdx-expression-parse node-spdx-license-ids node-sprintf-js node-ssri
+  node-stack-utils node-string-decoder node-strip-bom node-strip-json-comments
+  node-supports-color node-tapable node-terser node-text-table node-through
+  node-time-stamp node-to-fast-properties node-tslib node-type-check
+  node-typedarray node-typedarray-to-buffer node-undici
+  node-unicode-canonical-property-names-ecmascript
+  node-unicode-match-property-value-ecmascript
+  node-unicode-property-aliases-ecmascript node-unique-filename
+  node-unset-value node-uri-js node-util-deprecate node-uuid node-v8flags
+  node-validate-npm-package-license node-wcwidth.js node-webpack-sources
+  node-wordwrap node-wrappy node-write-file-atomic node-xtend node-y18n
+  node-yallist node-yaml
+Use 'sudo apt autoremove' to remove them.
+0 upgraded, 0 newly installed, 0 to remove and 158 not upgraded.
+DKMS_STATUS=trisense/0.3.0~rc1, 7.0.0-30-generic, x86_64: installed
+DISK_MODULE=/lib/modules/7.0.0-30-generic/updates/dkms/trisense.ko.zst
+DISK_MODULE_VERSION=1.0.0
+DISK_MODULE_SRCVERSION=8C40458D05C792237780797
+DISK_MODULE_SIGNER=
+trisense-ctl 0.3.0~rc1 (243405646b74f58da8500aa862a04f4663b5d017+dirty)
+DISK_PACKAGES={"trisense-kernel-dkms": "installed 0.3.0~rc1", "trisense-tools": "installed 0.3.0~rc1"}
+RUNNING_MODULE=not loaded
+INSTALL_STATUS=PASS; module loading and interface creation require explicit separate commands
+$ dkms status -m trisense -v 0.3.0~rc1 -k 7.0.0-30-generic
+trisense/0.3.0~rc1, 7.0.0-30-generic, x86_64: installed
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-kernel-dkms
+installed 0.3.0~rc1
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-tools
+installed 0.3.0~rc1
+$ modprobe wireguard
+$ modprobe trisense
+$ modinfo -n trisense
+/lib/modules/7.0.0-30-generic/updates/dkms/trisense.ko.zst
+$ ip netns add tri-k03-a
+$ ip -n tri-k03-a link set lo up
+$ ip netns add tri-k03-b
+$ ip -n tri-k03-b link set lo up
+$ ip -n tri-k03-a link add wg-k03 type wireguard
+$ ip -n tri-k03-a -j -d link show wg-k03
+[{"ifindex":2,"ifname":"wg-k03","flags":["POINTOPOINT","NOARP"],"mtu":1420,"qdisc":"noop","operstate":"DOWN","linkmode":"DEFAULT","group":"default","txqlen":1000,"link_type":"none","promiscuity":0,"allmulti":0,"min_mtu":0,"max_mtu":2147483552,"linkinfo":{"info_kind":"wireguard"},"inet6_addr_gen_mode":"eui64","num_tx_queues":1,"num_rx_queues":1,"gso_max_size":65536,"gso_max_segs":65535,"tso_max_size":524280,"tso_max_segs":65535,"gro_max_size":65536}]
+PING 198.18.0.2 (198.18.0.2) from 198.18.0.1 tri-sec0: 56(84) bytes of data.
+64 bytes from 198.18.0.2: icmp_seq=1 ttl=64 time=0.533 ms
+64 bytes from 198.18.0.2: icmp_seq=2 ttl=64 time=0.512 ms
+64 bytes from 198.18.0.2: icmp_seq=3 ttl=64 time=0.528 ms
+
+--- 198.18.0.2 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2026ms
+rtt min/avg/max/mdev = 0.512/0.524/0.533/0.009 ms
+PING 198.18.0.1 (198.18.0.1) from 198.18.0.2 tri-sec0: 56(84) bytes of data.
+64 bytes from 198.18.0.1: icmp_seq=1 ttl=64 time=0.461 ms
+64 bytes from 198.18.0.1: icmp_seq=2 ttl=64 time=1.42 ms
+64 bytes from 198.18.0.1: icmp_seq=3 ttl=64 time=0.654 ms
+
+--- 198.18.0.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2011ms
+rtt min/avg/max/mdev = 0.461/0.843/1.415/0.411 ms
+PUBLIC_STATUS_tri-k03-a={"fwmark": 0, "index": 3, "listen_port": 43201, "name": "tri-sec0", "oper_state": "unknown", "peers": [{"allowed_ips": ["198.18.0.2/32"], "endpoint": "192.0.2.2:43202", "last_handshake_time": "2026-12-07T08:53:39.227713026+08:00", "persistent_keepalive": 5, "public_key": "tJ3KDwp8rePbyJXIGgoutll5hoSw1WKYJxbDBsNToRQ=", "rx_bytes": 860, "tx_bytes": 948}], "public_key": "5q8+V/Qq6iotTYbqS/AVmfWru+haw3i2wzPbphMI0VU=", "up": true}
+PUBLIC_STATUS_tri-k03-b={"fwmark": 0, "index": 2, "listen_port": 43202, "name": "tri-sec0", "oper_state": "unknown", "peers": [{"allowed_ips": ["198.18.0.1/32"], "endpoint": "192.0.2.1:43201", "last_handshake_time": "2026-12-07T08:53:39.22792815+08:00", "persistent_keepalive": 0, "public_key": "5q8+V/Qq6iotTYbqS/AVmfWru+haw3i2wzPbphMI0VU=", "rx_bytes": 948, "tx_bytes": 860}], "public_key": "tJ3KDwp8rePbyJXIGgoutll5hoSw1WKYJxbDBsNToRQ=", "up": true}
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/install.sh /var/tmp/trisense-k03-delivery-mk6nvaf2 --version 0.3.0~rc2
+LOCKDOWN=[none] integrity confidentiality
+SECURE_BOOT=EFI variables are not supported on this system
+MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+RuntimeError: active trisense interfaces; maintenance window required: /run/netns/tri-k03-b:tri-sec0, /run/netns/tri-k03-a:tri-sec0
+LIFECYCLE_STATUS=FAIL; package/DKMS errors are retained, inspect apt and DKMS logs
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/uninstall.sh
+RuntimeError: active trisense interfaces; maintenance window required: /run/netns/tri-k03-b:tri-sec0, /run/netns/tri-k03-a:tri-sec0
+LIFECYCLE_STATUS=FAIL; package/DKMS errors are retained, inspect apt and DKMS logs
+$ dpkg --remove trisense-kernel-dkms
+(Reading database ... 239565 files and directories currently installed.)
+Removing trisense-kernel-dkms (0.3.0~rc1) ...
+REFUSED: active trisense interfaces; maintenance window required: /run/netns/tri-k03-b:tri-sec0, /run/netns/tri-k03-a:tri-sec0
+dpkg: error processing package trisense-kernel-dkms (--remove):
+ installed trisense-kernel-dkms package pre-removal script subprocess returned error exit status 1
+Errors were encountered while processing:
+ trisense-kernel-dkms
+$ dkms status -m trisense -v 0.3.0~rc1 -k 7.0.0-30-generic
+trisense/0.3.0~rc1, 7.0.0-30-generic, x86_64: installed
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-kernel-dkms
+installed 0.3.0~rc1
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-tools
+installed 0.3.0~rc1
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/install.sh /var/tmp/trisense-k03-delivery-mk6nvaf2 --version 0.3.0~rc2
+LOCKDOWN=[none] integrity confidentiality
+SECURE_BOOT=EFI variables are not supported on this system
+MODULE_SIGNING=system DKMS mechanism; no key enrollment or policy change
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+trisense remains loaded: disk package update does not replace the running module; explicit reload or reboot required in a maintenance window.
+BEFORE_INSTALL
+DISK_PACKAGES={"trisense-kernel-dkms": "installed 0.3.0~rc1", "trisense-tools": "installed 0.3.0~rc1"}
+RUNNING_MODULE={"version": "1.0.0", "srcversion": "8C40458D05C792237780797"} (upstream metadata; exact package origin is not exposed by the frozen module)
+RELOAD_REQUIRED: disk upgrades do not replace the running module.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  gyp handlebars libjs-async libjs-events libjs-inherits libjs-is-typedarray
+  libjs-prettify libjs-regenerate libjs-source-map libjs-sprintf-js
+  libjs-typedarray-to-buffer libssl-dev libuv1-dev node-abbrev
+  node-ampproject-remapping node-ansi-escapes node-ansi-regex node-ansi-styles
+  node-aproba node-are-we-there-yet node-argparse node-arrify node-async
+  node-async-each node-auto-bind node-babel-plugin-add-module-exports
+  node-babel7-runtime node-balanced-match node-base64-js
+  node-binary-extensions node-brace-expansion node-busboy node-camelcase
+  node-caniuse-lite node-chownr node-chrome-trace-event node-ci-info
+  node-cjs-module-lexer node-cli-boxes node-cli-cursor node-clone
+  node-clone-deep node-collection-visit node-color-convert node-color-name
+  node-colors node-commander node-commondir node-concat-stream
+  node-console-control-strings node-convert-source-map node-core-js
+  node-core-js-pure node-core-util-is node-data-uri-to-buffer
+  node-decompress-response node-deep-is node-defaults node-define-property
+  node-delegates node-depd node-diff node-electron-to-chromium node-encoding
+  node-end-of-stream node-err-code node-error-ex node-es-module-lexer
+  node-escape-string-regexp node-eslint-utils node-eslint-visitor-keys
+  node-esquery node-estraverse node-esutils node-events node-fancy-log
+  node-fast-deep-equal node-fast-levenshtein node-fetch node-find-up
+  node-flatted node-for-in node-for-own node-foreground-child
+  node-fs-readdir-recursive node-fs-write-stream-atomic node-fs.realpath
+  node-function-bind node-functional-red-black-tree node-get-caller-file
+  node-get-stream node-get-value node-glob node-globals node-got
+  node-graceful-fs node-growl node-has-flag node-has-unicode node-has-value
+  node-has-values node-hosted-git-info node-iconv-lite node-ieee754 node-iferr
+  node-imurmurhash node-indent-string node-inflight node-inherits node-ini
+  node-interpret node-ip node-ip-regex node-is-arrayish node-is-binary-path
+  node-is-buffer node-is-descriptor node-is-extendable node-is-extglob
+  node-is-path-cwd node-is-plain-obj node-is-plain-object node-is-stream
+  node-is-typedarray node-is-windows node-isarray node-isexe node-isobject
+  node-js-tokens node-jsesc node-json-buffer node-json-parse-better-errors
+  node-json-schema node-json-schema-traverse node-json-stable-stringify
+  node-jsonify node-jsonparse node-kind-of node-levn node-loader-runner
+  node-locate-path node-lodash-packages node-log-driver node-lowercase-keys
+  node-lru-cache node-map-visit node-memfs node-merge-stream
+  node-mimic-response node-minimatch node-minimist node-minipass
+  node-mixin-deep node-mute-stream node-n3 node-negotiator node-neo-async
+  node-npm-run-path node-object-inspect node-object-visit node-once
+  node-optimist node-optionator node-osenv node-p-cancelable node-p-limit
+  node-p-locate node-p-map node-pascalcase node-path-dirname node-path-exists
+  node-path-is-absolute node-path-is-inside node-path-type node-pify
+  node-pkg-dir node-postcss-value-parser node-prelude-ls
+  node-process-nextick-args node-promise-inflight node-promise-retry
+  node-promzard node-prr node-pump node-punycode node-quick-lru
+  node-randombytes node-read node-readable-stream node-rechoir node-regenerate
+  node-regenerate-unicode-properties node-regenerator-runtime
+  node-regenerator-transform node-regexpp node-regjsgen node-repeat-string
+  node-require-directory node-require-from-string node-resolve
+  node-resolve-cwd node-resolve-from node-restore-cursor node-resumer
+  node-retry node-run-queue node-safe-buffer node-sellside-emitter
+  node-serialize-javascript node-set-blocking node-set-immediate-shim
+  node-shebang-command node-shebang-regex node-shell-quote node-signal-exit
+  node-slash node-slice-ansi node-source-list-map node-source-map
+  node-source-map-support node-spdx-correct node-spdx-exceptions
+  node-spdx-expression-parse node-spdx-license-ids node-sprintf-js node-ssri
+  node-stack-utils node-string-decoder node-strip-bom node-strip-json-comments
+  node-supports-color node-tapable node-terser node-text-table node-through
+  node-time-stamp node-to-fast-properties node-tslib node-type-check
+  node-typedarray node-typedarray-to-buffer node-undici
+  node-unicode-canonical-property-names-ecmascript
+  node-unicode-match-property-value-ecmascript
+  node-unicode-property-aliases-ecmascript node-unique-filename
+  node-unset-value node-uri-js node-util-deprecate node-uuid node-v8flags
+  node-validate-npm-package-license node-wcwidth.js node-webpack-sources
+  node-wordwrap node-wrappy node-write-file-atomic node-xtend node-y18n
+  node-yallist node-yaml
+Use 'sudo apt autoremove' to remove them.
+Recommended packages:
+  linux-headers-generic
+The following packages will be upgraded:
+  trisense-kernel-dkms trisense-tools
+2 upgraded, 0 newly installed, 0 to remove and 158 not upgraded.
+Need to get 0 B/1141 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Get:1 /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-kernel-dkms_0.3.0~rc2_all.deb trisense-kernel-dkms all 0.3.0~rc2 [66.4 kB]
+Get:2 /var/tmp/trisense-k03-delivery-mk6nvaf2/trisense-tools_0.3.0~rc2_amd64.deb trisense-tools amd64 0.3.0~rc2 [1075 kB]
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 239565 files and directories currently installed.)
+Preparing to unpack .../trisense-kernel-dkms_0.3.0~rc2_all.deb ...
+trisense remains loaded: disk package update does not replace the running module; explicit reload or reboot required in a maintenance window.
+Module trisense-0.3.0~rc1 for kernel 7.0.0-30-generic (x86_64).
+Before uninstall, this module version was ACTIVE on this kernel.
+
+trisense.ko.zst:
+ - Uninstallation
+   - Deleting from: /lib/modules/7.0.0-30-generic/updates/dkms/
+ - Original module
+   - No original module was found for this module on this kernel.
+   - Use the dkms install command to reinstall any previous module version.
+depmod....
+Deleting module trisense-0.3.0~rc1 completely from the DKMS tree.
+trisense remains loaded: disk package update does not replace the running module; explicit reload or reboot required in a maintenance window.
+Unpacking trisense-kernel-dkms (0.3.0~rc2) over (0.3.0~rc1) ...
+Preparing to unpack .../trisense-tools_0.3.0~rc2_amd64.deb ...
+Unpacking trisense-tools (0.3.0~rc2) over (0.3.0~rc1) ...
+Setting up trisense-tools (0.3.0~rc2) ...
+Setting up trisense-kernel-dkms (0.3.0~rc2) ...
+Loading new trisense-0.3.0~rc2 DKMS files...
+Building for 7.0.0-30-generic 7.0.0-44-generic
+Building initial module for 7.0.0-30-generic
+Done.
+
+trisense.ko.zst:
+Running module version sanity check.
+ - Original module
+   - No original module exists within this kernel
+ - Installation
+   - Installing to /lib/modules/7.0.0-30-generic/updates/dkms/
+depmod....
+Building initial module for 7.0.0-44-generic
+Error! The /var/lib/dkms/trisense/0.3.0~rc2/7.0.0-44-generic/x86_64/dkms.conf for module trisense includes a BUILD_EXCLUSIVE directive which does not match this kernel/arch/config.
+This indicates that it should not be built.
+Skipped.
+Disk module installed; running trisense is unchanged. Maintenance reload/reboot required.
+DKMS_STATUS=trisense/0.3.0~rc2, 7.0.0-30-generic, x86_64: installed
+DISK_MODULE=/lib/modules/7.0.0-30-generic/updates/dkms/trisense.ko.zst
+DISK_MODULE_VERSION=1.0.0
+DISK_MODULE_SRCVERSION=8C40458D05C792237780797
+DISK_MODULE_SIGNER=
+trisense-ctl 0.3.0~rc2 (243405646b74f58da8500aa862a04f4663b5d017+dirty)
+DISK_PACKAGES={"trisense-kernel-dkms": "installed 0.3.0~rc2", "trisense-tools": "installed 0.3.0~rc2"}
+RUNNING_MODULE={"version": "1.0.0", "srcversion": "8C40458D05C792237780797"} (upstream metadata; exact package origin is not exposed by the frozen module)
+RELOAD_REQUIRED: disk upgrades do not replace the running module.
+INSTALL_STATUS=PASS; module loading and interface creation require explicit separate commands
+$ dkms status -m trisense -v 0.3.0~rc2 -k 7.0.0-30-generic
+trisense/0.3.0~rc2, 7.0.0-30-generic, x86_64: installed
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-kernel-dkms
+installed 0.3.0~rc2
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-tools
+installed 0.3.0~rc2
+$ dkms status -m trisense -v 0.3.0~rc1
+$ modprobe -r trisense
+$ modprobe trisense
+$ modprobe -r trisense
+$ dkms remove -m trisense -v 0.3.0~rc2 -k 7.0.0-30-generic
+Module trisense-0.3.0~rc2 for kernel 7.0.0-30-generic (x86_64).
+Before uninstall, this module version was ACTIVE on this kernel.
+
+trisense.ko.zst:
+ - Uninstallation
+   - Deleting from: /lib/modules/7.0.0-30-generic/updates/dkms/
+ - Original module
+   - No original module was found for this module on this kernel.
+   - Use the dkms install command to reinstall any previous module version.
+depmod....
+Deleting module trisense-0.3.0~rc2 completely from the DKMS tree.
+$ dkms build -m trisense -v 0.3.0~rc2 -k 7.0.0-30-generic -j 2
+Sign command: /usr/bin/kmodsign
+Binary update-secureboot-policy not found, modules won't be signed
+Creating symlink /var/lib/dkms/trisense/0.3.0~rc2/source -> /usr/src/trisense-0.3.0~rc2
+
+Building module:
+Cleaning build area...
+'make' KDIR=/lib/modules/7.0.0-30-generic/build JOBS=2..........
+Cleaning build area...
+$ dkms install -m trisense -v 0.3.0~rc2 -k 7.0.0-30-generic
+
+trisense.ko.zst:
+Running module version sanity check.
+ - Original module
+   - No original module exists within this kernel
+ - Installation
+   - Installing to /lib/modules/7.0.0-30-generic/updates/dkms/
+depmod....
+$ dkms status -m trisense -v 0.3.0~rc2 -k 7.0.0-30-generic
+trisense/0.3.0~rc2, 7.0.0-30-generic, x86_64: installed
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-kernel-dkms
+installed 0.3.0~rc2
+$ dpkg-query -W -f=${db:Status-Status} ${Version} trisense-tools
+installed 0.3.0~rc2
+$ modprobe trisense
+$ modprobe -r trisense
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/uninstall.sh
+DISK_PACKAGES={"trisense-kernel-dkms": "installed 0.3.0~rc2", "trisense-tools": "installed 0.3.0~rc2"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  gyp handlebars libjs-async libjs-events libjs-inherits libjs-is-typedarray
+  libjs-prettify libjs-regenerate libjs-source-map libjs-sprintf-js
+  libjs-typedarray-to-buffer libssl-dev libuv1-dev node-abbrev
+  node-ampproject-remapping node-ansi-escapes node-ansi-regex node-ansi-styles
+  node-aproba node-are-we-there-yet node-argparse node-arrify node-async
+  node-async-each node-auto-bind node-babel-plugin-add-module-exports
+  node-babel7-runtime node-balanced-match node-base64-js
+  node-binary-extensions node-brace-expansion node-busboy node-camelcase
+  node-caniuse-lite node-chownr node-chrome-trace-event node-ci-info
+  node-cjs-module-lexer node-cli-boxes node-cli-cursor node-clone
+  node-clone-deep node-collection-visit node-color-convert node-color-name
+  node-colors node-commander node-commondir node-concat-stream
+  node-console-control-strings node-convert-source-map node-core-js
+  node-core-js-pure node-core-util-is node-data-uri-to-buffer
+  node-decompress-response node-deep-is node-defaults node-define-property
+  node-delegates node-depd node-diff node-electron-to-chromium node-encoding
+  node-end-of-stream node-err-code node-error-ex node-es-module-lexer
+  node-escape-string-regexp node-eslint-utils node-eslint-visitor-keys
+  node-esquery node-estraverse node-esutils node-events node-fancy-log
+  node-fast-deep-equal node-fast-levenshtein node-fetch node-find-up
+  node-flatted node-for-in node-for-own node-foreground-child
+  node-fs-readdir-recursive node-fs-write-stream-atomic node-fs.realpath
+  node-function-bind node-functional-red-black-tree node-get-caller-file
+  node-get-stream node-get-value node-glob node-globals node-got
+  node-graceful-fs node-growl node-has-flag node-has-unicode node-has-value
+  node-has-values node-hosted-git-info node-iconv-lite node-ieee754 node-iferr
+  node-imurmurhash node-indent-string node-inflight node-inherits node-ini
+  node-interpret node-ip node-ip-regex node-is-arrayish node-is-binary-path
+  node-is-buffer node-is-descriptor node-is-extendable node-is-extglob
+  node-is-path-cwd node-is-plain-obj node-is-plain-object node-is-stream
+  node-is-typedarray node-is-windows node-isarray node-isexe node-isobject
+  node-js-tokens node-jsesc node-json-buffer node-json-parse-better-errors
+  node-json-schema node-json-schema-traverse node-json-stable-stringify
+  node-jsonify node-jsonparse node-kind-of node-levn node-loader-runner
+  node-locate-path node-lodash-packages node-log-driver node-lowercase-keys
+  node-lru-cache node-map-visit node-memfs node-merge-stream
+  node-mimic-response node-minimatch node-minimist node-minipass
+  node-mixin-deep node-mute-stream node-n3 node-negotiator node-neo-async
+  node-npm-run-path node-object-inspect node-object-visit node-once
+  node-optimist node-optionator node-osenv node-p-cancelable node-p-limit
+  node-p-locate node-p-map node-pascalcase node-path-dirname node-path-exists
+  node-path-is-absolute node-path-is-inside node-path-type node-pify
+  node-pkg-dir node-postcss-value-parser node-prelude-ls
+  node-process-nextick-args node-promise-inflight node-promise-retry
+  node-promzard node-prr node-pump node-punycode node-quick-lru
+  node-randombytes node-read node-readable-stream node-rechoir node-regenerate
+  node-regenerate-unicode-properties node-regenerator-runtime
+  node-regenerator-transform node-regexpp node-regjsgen node-repeat-string
+  node-require-directory node-require-from-string node-resolve
+  node-resolve-cwd node-resolve-from node-restore-cursor node-resumer
+  node-retry node-run-queue node-safe-buffer node-sellside-emitter
+  node-serialize-javascript node-set-blocking node-set-immediate-shim
+  node-shebang-command node-shebang-regex node-shell-quote node-signal-exit
+  node-slash node-slice-ansi node-source-list-map node-source-map
+  node-source-map-support node-spdx-correct node-spdx-exceptions
+  node-spdx-expression-parse node-spdx-license-ids node-sprintf-js node-ssri
+  node-stack-utils node-string-decoder node-strip-bom node-strip-json-comments
+  node-supports-color node-tapable node-terser node-text-table node-through
+  node-time-stamp node-to-fast-properties node-tslib node-type-check
+  node-typedarray node-typedarray-to-buffer node-undici
+  node-unicode-canonical-property-names-ecmascript
+  node-unicode-match-property-value-ecmascript
+  node-unicode-property-aliases-ecmascript node-unique-filename
+  node-unset-value node-uri-js node-util-deprecate node-uuid node-v8flags
+  node-validate-npm-package-license node-wcwidth.js node-webpack-sources
+  node-wordwrap node-wrappy node-write-file-atomic node-xtend node-y18n
+  node-yallist node-yaml
+Use 'sudo apt autoremove' to remove them.
+The following packages will be REMOVED:
+  trisense-kernel-dkms trisense-tools
+0 upgraded, 0 newly installed, 2 to remove and 158 not upgraded.
+After this operation, 3140 kB disk space will be freed.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 239565 files and directories currently installed.)
+Removing trisense-kernel-dkms (0.3.0~rc2) ...
+Module trisense-0.3.0~rc2 for kernel 7.0.0-30-generic (x86_64).
+Before uninstall, this module version was ACTIVE on this kernel.
+
+trisense.ko.zst:
+ - Uninstallation
+   - Deleting from: /lib/modules/7.0.0-30-generic/updates/dkms/
+ - Original module
+   - No original module was found for this module on this kernel.
+   - Use the dkms install command to reinstall any previous module version.
+depmod....
+Deleting module trisense-0.3.0~rc2 completely from the DKMS tree.
+Removing trisense-tools (0.3.0~rc2) ...
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+UNINSTALL_STATUS=PASS; shared dependencies and customer configuration retained
+$ dkms status -m trisense
+$ /var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/uninstall.sh --purge
+DISK_PACKAGES={"trisense-kernel-dkms": "absent", "trisense-tools": "absent"}
+RUNNING_MODULE=not loaded
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package trisense-kernel-dkms
+E: Unable to locate package trisense-tools
+CalledProcessError: Command '['apt-get', 'purge', '-y', 'trisense-kernel-dkms', 'trisense-tools']' returned non-zero exit status 100.
+LIFECYCLE_STATUS=FAIL; package/DKMS errors are retained, inspect apt and DKMS logs
+RUNTIME_FAILURE=/var/tmp/trisense-k03-delivery-mk6nvaf2/scripts/uninstall.sh unexpected exit 1
+$ ip netns pids tri-k03-b
+$ ip netns del tri-k03-b
+$ ip netns pids tri-k03-a
+$ ip netns del tri-k03-a
+$ apt-get purge -y trisense-kernel-dkms trisense-tools
+Reading package lists...
+Building dependency tree...
+Reading state information...
+E: Unable to locate package trisense-kernel-dkms
+E: Unable to locate package trisense-tools
+KERNEL_LOG_AFTER_SHA256=0b957976c626d7734401abccebb82a12c2ccd163875a35ed703c6c18dcbe16e0
+KERNEL_LOG_DELTA_BEGIN
+<6>[8294524.819654] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+<6>[8294524.819675] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+<6>[8294524.854923] trisense: TRISENSE Kernel Access 1.0.0 loaded. Based on WireGuard; see www.wireguard.com.
+<6>[8294524.854935] trisense: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+<6>[8294581.880466] trisense: TRISENSE Kernel Access 1.0.0 loaded. Based on WireGuard; see www.wireguard.com.
+<6>[8294581.880481] trisense: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+<6>[8294614.964690] trisense: TRISENSE Kernel Access 1.0.0 loaded. Based on WireGuard; see www.wireguard.com.
+<6>[8294614.964705] trisense: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+KERNEL_LOG_DELTA_END
+FINAL_TAINT=12288
+RUNTIME_RESULTS={"ACTIVE_INTERFACE_PROTECTION": "PASS", "DKMS_BUILD_STATUS": "PASS", "DKMS_INSTALL_STATUS": "PASS", "DKMS_REBUILD_STATUS": "PASS", "DKMS_REGISTER_STATUS": "PASS", "ENCRYPTED_CONNECTIVITY": "PASS", "INSTALLED_CLI_STATUS": "PASS", "KERNEL_HEALTH": "PASS", "MODULE_LOAD_STATUS": "PASS", "NATIVE_ISOLATION": "NOT_RUN", "REINSTALL_STATUS": "PASS", "RESOURCE_CLEANUP": "FAIL: apt-get unexpected exit 100", "UNINSTALL_STATUS": "NOT_RUN", "UPGRADE_STATUS": "PASS"}
+K03_RUNTIME_STATUS=FAIL
