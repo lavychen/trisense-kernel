@@ -253,4 +253,8 @@ if __name__ == '__main__':
     def terminate(signum, frame):
         raise KeyboardInterrupt('termination signal')
     signal.signal(signal.SIGTERM, terminate)
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RuntimeError as exc:
+        log('K03_RUNTIME_STATUS=BLOCKED: ' + str(exc))
+        sys.exit(2)

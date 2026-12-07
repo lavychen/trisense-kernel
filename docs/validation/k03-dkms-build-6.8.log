@@ -1,0 +1,14 @@
+Creating symlink /home/lavy/codex-p/trisense-kernel/build/k03-dkms/tree/trisense/0.3.0~rc3/source -> /home/lavy/codex-p/trisense-kernel/build/k03-dkms/source/usr/src/trisense-0.3.0~rc3
+Sign command: /usr/bin/kmodsign
+Binary update-secureboot-policy not found, modules won't be signed
+
+Building module:
+Cleaning build area...
+'make' KDIR=/home/lavy/codex-p/trisense-kernel/build/k03-headers/root/usr/src/linux-headers-6.8.0-155-generic JOBS=2.........
+Cleaning build area...
+Module trisense 0.3.0~rc3 is not installed for kernel 6.8.0-155-generic (x86_64). Skipping...
+Deleting module trisense-0.3.0~rc3 completely from the DKMS tree.
+VERIFIED_STATUS_BEFORE_CLEANUP=trisense/0.3.0~rc3, 6.8.0-155-generic, x86_64: built
+ISOLATED_REGISTRATION_CLEANUP=PASS
+SYSTEM_DKMS_REGISTRATION=unchanged (no trisense)
+SYSTEM_MODULE_INSTALL=NOT_RUN

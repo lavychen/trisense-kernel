@@ -1,0 +1,17 @@
+CHECKSUM_STATUS=PASS (integrity only; use a trusted distribution channel)
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+patching file Makefile
+patching file main.c
+patching file include/uapi/linux/wireguard.h
+patching file peer.c
+patching file allowedips.c
+patching file ratelimiter.c
+PACKAGE_VERIFY=PASS trisense-kernel-dkms_0.3.0~rc2_all.deb
+PACKAGE_VERIFY=PASS trisense-kernel-dkms_0.3.0~rc3_all.deb
+PACKAGE_VERIFY=PASS trisense-tools_0.3.0~rc2_amd64.deb
+PACKAGE_VERIFY=PASS trisense-tools_0.3.0~rc3_amd64.deb

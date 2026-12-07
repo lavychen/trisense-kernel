@@ -1,0 +1,9 @@
+INSTALLER_EXPECTED_BLOCK=PASS exit=1
+RuntimeError: candidate target is Ubuntu 24.04 GA 6.8; no kernel is installed or changed automatically
+LIFECYCLE_STATUS=FAIL; package/DKMS errors are retained, inspect apt and DKMS logs
+
+RUNTIME_EXPECTED_BLOCK=PASS exit=2
+K03_RUNTIME_DATE=2026-12-07T09:06:05.572557+08:00
+$ systemd-detect-virt
+vmware
+K03_RUNTIME_STATUS=BLOCKED: BLOCKED: requires separately authorized 6.8 GA VM

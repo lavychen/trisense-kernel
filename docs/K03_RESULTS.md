@@ -9,13 +9,13 @@
 | --- | --- |
 | BASELINE_COMMIT | `46906590083ae2998fb106543f548a769fe4edf5` |
 | PACKAGE_VERSION | `0.3.0~rc3`；升级验收旧候选为同一 6.8 源码的 `0.3.0~rc2` |
-| KERNEL_PACKAGE_BUILD | 待最终 DEB 校验；6.8 模块 Kbuild 与静态检查 PASS |
-| TOOLS_PACKAGE_BUILD | 待最终 DEB 校验；SDK/CLI 单元测试 PASS |
+| KERNEL_PACKAGE_BUILD | PASS：真实 all DEB；源码独立 DKMS build、Kbuild 与静态检查均通过 |
+| TOOLS_PACKAGE_BUILD | PASS：真实 amd64 DEB；解包 CLI 版本执行与 SDK/CLI 单元测试通过 |
 | PACKAGE_ARTIFACTS | `build/packages/`，最终候选及旧候选、SHA256SUMS、BUILD_INFO、独立安装/卸载脚本 |
-| CHECKSUM_STATUS | 待最终交付目录校验 |
+| CHECKSUM_STATUS | PASS：四个 DEB 及交付文件的 SHA256 校验通过 |
 | SOURCE_PROVENANCE | PASS（限定范围）：官方 HTTPS dsc 归档哈希、35 项重建一致性、Git tag 与 Launchpad API；dsc 签名和 Git blob 对照未完成 |
-| DKMS_REGISTER_STATUS | 6.8 系统真实注册 BLOCKED；独立目录构建验证待完成 |
-| DKMS_BUILD_STATUS | 待最终包的隔离 DKMS 构建；普通 6.8 Kbuild PASS |
+| DKMS_REGISTER_STATUS | 隔离 DKMS 注册 PASS 并已清理；真实 6.8 系统注册 BLOCKED |
+| DKMS_BUILD_STATUS | PASS（构建限定）：从 rc3 DEB 解出的源码，经 DKMS 对 6.8 headers 实际 build 成功，未安装或加载 |
 | DKMS_INSTALL_STATUS | BLOCKED：没有运行 6.8 的授权 VM |
 | MODULE_LOAD_STATUS | BLOCKED：不在当前 7.0 内核加载 6.8 模块 |
 | INSTALLED_CLI_STATUS | BLOCKED：最终包尚未在 6.8 VM 安装；解包执行将单独验证 |
@@ -25,7 +25,7 @@
 | ACTIVE_INTERFACE_PROTECTION | 代码已实现；最终 6.8 运行验证 BLOCKED。旧 7.0 命名空间保护曾实际通过 |
 | DKMS_REBUILD_STATUS | 最终 6.8 当前内核清理重建验收 BLOCKED；隔离构建单独记录 |
 | CROSS_KERNEL_UPGRADE_STATUS | NOT_TESTED；不自动安装其他内核或重启 |
-| MODULE_SIGNING_STATUS | 系统标准 DKMS 机制；当前 VM 不强制签名；6.8 Secure Boot/MOK 部署 NOT_TESTED |
+| MODULE_SIGNING_STATUS | 标准 DKMS 报本机缺 update-secureboot-policy，构建模块未签名；无私钥生成/入包，6.8 Secure Boot/MOK 部署 NOT_TESTED |
 | UNINSTALL_STATUS | 最终 6.8 生命周期 BLOCKED；旧 7.0 remove 成功，重复 purge 缺陷已修复，幂等 purge 验证 PASS |
 | NATIVE_ISOLATION | 最终 6.8 共存验收 BLOCKED；原 VM 模块/网络资源已恢复基线 |
 | KERNEL_HEALTH | 当前 VM 旧测试日志增量无实际 Warning/Oops/Panic，taint 12288 未变；6.8 NOT_TESTED |
@@ -85,6 +85,45 @@ dsc 签名仍未验证，Git blob 逐文件核对也未完成；正式发布前�
 
 [SDK/CLI 测试](validation/k03-tools-6.8-source.log)退出 0，SDK 使用的 6.8 UAPI
 子集一致。未重复完整 K02 真实运行验收，也未将这些单元测试作为 6.8 运行证据。
+
+## 最终 DEB 与独立 DKMS 构建
+
+两个候选均来自干净源码提交 `1ae610db36cd18091b4573ddf217c5d13ca556be`，
+BUILD_INFO 中 `git_dirty=false`。此提交包含所有最终模块、CLI 与打包实现；
+后续提交只记录结果并完善未满足环境时的验收脚本输出。产品版本 rc3，旧升级候选
+rc2 也使用相同官方 6.8 源码，未人为修改模块核心制造差异。
+
+| 最终候选 | SHA256 |
+| --- | --- |
+| trisense-kernel-dkms_0.3.0~rc3_all.deb | `8e1ed730fa44608f74db3e2456049a9fc1f1b896829a9ac1b83e6ba7db1474a3` |
+| trisense-tools_0.3.0~rc3_amd64.deb | `06120d1af2b497f567815ff466cee04f5d4312c9ecb45eedd1e5951329e8074d` |
+
+交付目录 `build/packages/` 包含上述最终包、rc2 同源旧候选、SHA256SUMS、两个
+BUILD_INFO、独立 scripts/install.sh / uninstall.sh、其 Python 实现和说明。
+旧 7.0 候选保留在忽略目录 `build/k03-legacy-packages-7.0/`，不与当前交付混放。
+[完整校验清单](validation/k03-package-SHA256SUMS.txt)。
+
+[rc2 构建](validation/k03-package-build-6.8-rc2.log)、
+[rc3 构建](validation/k03-package-build-6.8-rc3.log)均为真实 dpkg-buildpackage。
+另外单独执行 [package-kernel](validation/k03-package-kernel-6.8.log) 和
+[package-tools](validation/k03-package-tools-6.8.log)成功，验证新增入口。
+[最终 verify-package](validation/k03-package-verify-6.8.log)通过 SHA256、元数据、
+原始源码清单、补丁可应用性、GPL/MIT/链接依赖许可、maintainer guard 顺序、
+解包 CLI version，并确认 DEB 无私钥、临时构建文件或开发机绝对路径。
+CLI 实际输出 `trisense-ctl 0.3.0~rc3 (1ae610db36cd18091b4573ddf217c5d13ca556be)`。
+
+从 rc3 DEB 解出 `/usr/src/trisense-0.3.0~rc3/` 后，用独立的 dkms tree、source
+和 installtree，指定仅解包的 6.8 headers，执行真实 dkms add/build，结果为
+`trisense/0.3.0~rc3, 6.8.0-155-generic, x86_64: built`。
+[DKMS 命令记录](validation/k03-dkms-build-6.8.log)与
+[make.log](validation/k03-dkms-make-6.8.log)保留。这验证软件包源码独立于 Git
+工作目录完成构建；没有执行系统安装或加载，也不能替代当前运行 6.8 的 DKMS
+安装/重构建验收。隔离注册已用 DKMS 正常 remove 清理，系统 DKMS 没有新注册。
+
+标准 DKMS 在本机报告缺少 update-secureboot-policy，因此构建模块未签名；
+未为此安装签名设施、生成/导入 MOK、提交私钥或降低安全策略。当前未签名候选
+不能宣称通过 Secure Boot 部署。安装器及验收脚本在当前 7.0 VM 上均明确拒绝，
+[目标保护检查](validation/k03-target-protection-6.8.log)确认无包安装或模块加载。
 
 ## 旧 7.0 候选的历史尝试与修复
 
